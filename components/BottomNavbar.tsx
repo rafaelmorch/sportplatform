@@ -36,7 +36,7 @@ const tabs: TabItem[] = [
   },
 
   {
-    href: "/performance-ai/coach",
+    href: "/performance-ai",
     label: "Coach IA",
     icon: Sparkles,
     coach: true,
