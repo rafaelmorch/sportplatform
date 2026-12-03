@@ -8,6 +8,7 @@ import {
   UsersRound,
   CalendarDays,
   CircleUserRound,
+  Sparkles,
 } from "lucide-react";
 
 type TabItem = {
@@ -34,6 +35,12 @@ const tabs: TabItem[] = [
     icon: CalendarDays,
   },
 
+  {
+    href: "/performance-ai/coach",
+    label: "Coach IA",
+    icon: Sparkles,
+    coach: true,
+  },
   {
     href: "/profile",
     label: "Profile",
