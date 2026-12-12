@@ -79,7 +79,7 @@ export default function RunningEventPage() {
       .race27 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
       .race27 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
       .race27 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;letter-spacing:-.04em}
-      .race27 .brand img{width:86px;height:48px;object-fit:contain}
+      .race27 .brand img{width:86px;height:48px;object-fit:contain;background:#071629;border-radius:6px;padding:6px}
       .race27 .nav-links{display:flex;gap:24px;align-items:center;font-size:13px;font-weight:700}
       .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c31;color:#fff;min-height:590px;display:flex;align-items:center}
       .race27 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/groups/run-club-header.png') center 43%/cover no-repeat;opacity:.64}
@@ -89,6 +89,7 @@ export default function RunningEventPage() {
       .race27 .eyebrow:before{content:"";width:27px;height:3px;background:currentColor}
       .race27 h1{font-size:clamp(60px,10vw,126px);font-weight:950;letter-spacing:-.085em;line-height:.82;margin:26px 0 24px;text-transform:uppercase}
       .race27 h1 span{color:var(--bright)}
+      .race27 h1 .event-brand{display:block;color:#fff;font-size:clamp(25px,4.6vw,57px);letter-spacing:-.045em;line-height:1.05;margin-bottom:12px}
       .race27 .lead{font-size:clamp(17px,2vw,22px);max-width:540px;color:#e2eaf1;margin:0 0 28px}
       .race27 .hero-details{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 32px}
       .race27 .tag{border:1px solid #ffffff42;background:#ffffff0f;padding:8px 13px;font-size:13px;font-weight:700;border-radius:4px}
@@ -140,15 +141,15 @@ export default function RunningEventPage() {
       @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{height:64px}.race27 .nav-links a:first-child{display:none}.race27 .brand img{width:65px}.race27 .hero{min-height:560px}.race27 .hero:after{background:linear-gradient(90deg,#071629e8,#07162970)}.race27 .hero-inner{padding-top:45px;padding-bottom:45px}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .brand{font-size:13px}}
       `}</style>
       <header className="wrap nav">
-        <Link href="/" className="brand"><img src="/logo-sports-platform.png" alt="" /> PLATAFORMA ESPORTES</Link>
+        <Link href="/" className="brand"><img src="/logo-sports-platform.png" alt="" /> PLATAFORMA SPORTS</Link>
         <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#inscricao">Pré-inscrição ↗</a></nav>
       </header>
       <div className="hero">
         <div className="wrap hero-inner">
           <p className="eyebrow">Running event • 2027</p>
-          <h1>Sports<br/><span>Run 2027.</span></h1>
+          <h1><span className="event-brand">Plataforma Sports</span><span>Run 2027.</span></h1>
           <p className="lead">Comece o ano em movimento. Corra com a nossa comunidade em Orlando ou participe de onde estiver.</p>
-          <div className="hero-details"><span className="tag">13 de janeiro de 2027</span><span className="tag">10h · Orlando, FL</span><span className="tag">Presencial + virtual</span></div>
+          <div className="hero-details"><span className="tag">3 de janeiro de 2027</span><span className="tag">10h · Orlando, FL</span><span className="tag">Presencial + virtual</span></div>
           <a className="cta" href="#inscricao">Quero participar <span aria-hidden="true">↗</span></a>
           <p className="note">Pré-inscrição gratuita. Detalhes e abertura das inscrições oficiais em breve.</p>
         </div>
@@ -165,13 +166,13 @@ export default function RunningEventPage() {
         </div>
       </section>
       <section className="content dark"><div className="wrap">
-        <p className="label">A experiência Sports</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da Plataforma Esportes para continuar conectado à comunidade. Conheça também o Coach A, seu parceiro de treinamento com inteligência artificial.</p>
+        <p className="label">A experiência Sports</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da Plataforma Sports para continuar conectado à comunidade. Conheça também o Coach A, seu parceiro de treinamento com inteligência artificial.</p>
         <div className="steps"><div className="step"><b>01</b><h3>Crie sua conta</h3><p>Utilize a conta Sports que você já tem ou faça um novo cadastro.</p></div><div className="step"><b>02</b><h3>Conecte seu dispositivo</h3><p>Garmin, Strava, Apple Health e Health Connect, conforme disponibilidade.</p></div><div className="step"><b>03</b><h3>Conquiste novos desafios</h3><p>Planejamos disponibilizar resultados, certificados e medalhas conforme o regulamento de cada evento.</p></div></div>
         <Link className="cta" href="/intro">Conhecer a plataforma ↗</Link>
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
         <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
-          <div className="facts"><div className="fact"><span>Data prevista</span><strong>13/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância / valor / medalha</span><strong>Em definição</strong></div></div>
+          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância / valor / medalha</span><strong>Em definição</strong></div></div>
           <p className="small">Registrar interesse não garante vaga, pagamento ou medalha. O local exato, o regulamento e as condições do evento serão divulgados antes da abertura das inscrições.</p>
         </div>
         <div className="form-card">
@@ -195,7 +196,7 @@ export default function RunningEventPage() {
           <p className="small">Seus dados serão utilizados para o gerenciamento deste evento. Consulte a <Link href="/privacy">política de privacidade</Link>.</p>
         </div>
       </div></section>
-      <footer><div className="wrap"><strong>PLATAFORMA ESPORTES · 2027</strong><span><Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
+      <footer><div className="wrap"><strong>PLATAFORMA SPORTS · 2027</strong><span><Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
     </main>
   );
 }
