@@ -34,6 +34,7 @@ export default function RunningEventPage() {
   const [paymentMode,setPaymentMode] = useState<Mode | null>(null);
   const [checkoutReturn,setCheckoutReturn] = useState<string | null>(null);
   const [paymentBusy,setPaymentBusy] = useState(false);
+  const [appAcknowledged,setAppAcknowledged] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -86,6 +87,7 @@ export default function RunningEventPage() {
     return ()=>{active=false;window.clearInterval(timer)};
   },[user?.id]);
   async function startCheckout(){
+    if(!appAcknowledged){setError("Confirme que utilizará o aplicativo com sua conta Sports.");return;}
     setPaymentBusy(true);setError("");setMessage("");
     try{
       const {data:{session}}=await supabaseBrowser.auth.getSession();
@@ -207,6 +209,9 @@ export default function RunningEventPage() {
       .race27 .download-card{margin:18px 0 0;padding:16px;background:#f3f6ef;border:1px solid #d9e6cd;border-radius:9px;color:#071629}
       .race27 .download-card h4{font-size:19px;line-height:1.15;margin:0 0 7px}
       .race27 .download-card p{font-size:13px;color:#506176;margin:0 0 8px}
+      .race27 .app-consent{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-size:13px;font-weight:700;line-height:1.35;cursor:pointer}
+      .race27 .app-consent input{appearance:auto;width:18px;min-width:18px;height:18px;min-height:18px;margin:1px 0 0;accent-color:#3d7200}
+      .race27 .form-card .cta:disabled{opacity:.5;cursor:not-allowed}
       .race27 .download-card .store-badges{gap:4px}
       .race27 .download-card .store-link{max-width:100%}
       .race27 .download-card .apple-store img{height:40px}
@@ -264,7 +269,9 @@ export default function RunningEventPage() {
             {saved && <p className="alert" role="status">Interesse registrado: {saved==="presencial"?"Presencial":"Virtual"}.</p>}
             {paymentStatus==="paid" ? <p className="alert" role="status"><strong>Pagamento confirmado.</strong> Inscrição {paymentMode==="virtual"?"virtual":"presencial"} confirmada — US$ 26,63.</p> : paymentStatus==="processing" || (checkoutReturn==="success" && paymentStatus!=="failed" && paymentStatus!=="expired") ? <p className="alert" role="status">Aguardando a confirmação do pagamento pelo Stripe. Não pague novamente.</p> : paymentModes.includes(mode) ? <>
               <div className="facts"><div className="fact"><span>Inscrição</span><strong>US$ 25,00</strong></div><div className="fact"><span>Sales tax (6,5%)</span><strong>US$ 1,63</strong></div><div className="fact"><span>Total</span><strong>US$ 26,63</strong></div></div>
-              <button type="button" className="cta" onClick={startCheckout} disabled={paymentBusy}>{paymentBusy?"Abrindo Stripe…":"Pagar inscrição com Stripe"} ↗</button>
+              <div className="download-card"><h4>1. Baixe o aplicativo</h4><p>Antes de finalizar, instale o app Sports e use a mesma conta para acompanhar o evento.</p><DownloadBadges/></div>
+              <label className="app-consent"><input type="checkbox" checked={appAcknowledged} onChange={e=>setAppAcknowledged(e.target.checked)} />Confirmo que vou utilizar o aplicativo Sports com a mesma conta da inscrição.</label>
+              <button type="button" className="cta" onClick={startCheckout} disabled={paymentBusy||!appAcknowledged}>{paymentBusy?"Abrindo Stripe…":"2. Pagar inscrição com Stripe"} ↗</button>
               <p className="small">Pagamento único, em ambiente seguro do Stripe. A inscrição será confirmada somente após o pagamento.</p>
             </> : <button type="button" className="cta" onClick={saveInterest} disabled={busy}>{busy?"Salvando…":saved?"Atualizar interesse":"Registrar interesse"} ↗</button>}
             <p className="small"><button type="button" onClick={async()=>{await supabaseBrowser.auth.signOut();setMessage("");setError("");}} style={{background:"none",border:0,padding:0,color:"#075485",textDecoration:"underline",cursor:"pointer"}}>Trocar de conta</button></p>
@@ -278,12 +285,12 @@ export default function RunningEventPage() {
             <p className="small">Depois do cadastro, volte a esta página para registrar seu interesse.</p>
           </form>}
           {error && <p className="alert error" role="alert">{error}</p>}{message && <p className="alert" role="status">{message}</p>}
-          <div className="download-card" role="region" aria-label="Download do aplicativo">
+          {(!paymentModes.includes(mode)||!user||paymentStatus==="paid"||paymentStatus==="processing"||checkoutReturn==="success")&&<div className="download-card" role="region" aria-label="Download do aplicativo">
             <h4>{paymentStatus==="paid"?"Próximo passo: baixe o aplicativo":(saved||checkoutReturn==="success")?"Continue no aplicativo":"Baixe o aplicativo agora"}</h4>
             <p>{mode==="virtual"?"Para a prova virtual, use o aplicativo e conecte um dispositivo compatível para acompanhar e validar sua atividade.":"Use o aplicativo para acompanhar os desafios e fazer parte da comunidade. A conexão do dispositivo é opcional no evento presencial."}</p>
             <DownloadBadges/>
             <p style={{margin:"8px 0 0"}}><strong>Importante:</strong> entre no app com a mesma conta utilizada nesta inscrição. O download é gratuito.</p>
-          </div>
+          </div>}
           <p className="small">Seus dados serão utilizados para o gerenciamento deste evento. Consulte a <Link href="/privacy">política de privacidade</Link>.</p>
         </div>
       </div></section>
