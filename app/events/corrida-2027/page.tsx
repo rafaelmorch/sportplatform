@@ -1,0 +1,201 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { supabaseBrowser } from "@/lib/supabase-browser";
+import type { User } from "@supabase/supabase-js";
+
+type Mode = "presencial" | "virtual";
+const slug = "corrida-2027";
+
+export default function RunningEventPage() {
+  const [user, setUser] = useState<User | null>(null);
+  const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState<Mode>("presencial");
+  const [saved, setSaved] = useState<Mode | null>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    void supabaseBrowser.auth.getUser().then(({ data }) => {
+      if (active) { setUser(data.user); setReady(true); }
+    }).catch(() => { if (active) setReady(true); });
+    const { data: { subscription } } = supabaseBrowser.auth.onAuthStateChange((_event, session) => {
+      if (active) { setUser(session?.user ?? null); setReady(true); }
+    });
+    return () => { active = false; subscription.unsubscribe(); };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    setSaved(null);
+    if (user?.id) {
+      void supabaseBrowser.from("running_event_interest").select("participation_mode")
+        .eq("event_slug", slug).eq("user_id", user.id).maybeSingle()
+        .then(({ data }) => {
+          if (active && (data?.participation_mode === "presencial" || data?.participation_mode === "virtual")) {
+            setMode(data.participation_mode); setSaved(data.participation_mode);
+          }
+        });
+    }
+    return () => { active = false; };
+  }, [user?.id]);
+
+  async function signIn(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const { data, error: err } = await supabaseBrowser.auth.signInWithPassword({ email: email.trim(), password });
+      if (err || !data.user) throw new Error("Não foi possível entrar. Confira seu e-mail e senha.");
+      setPassword(""); setUser(data.user);
+    } catch (err) { setError(err instanceof Error ? err.message : "Não foi possível entrar."); }
+    finally { setBusy(false); }
+  }
+
+  async function saveInterest() {
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const { data, error: authError } = await supabaseBrowser.auth.getUser();
+      if (authError || !data.user) throw new Error("Entre novamente com sua conta Sports.");
+      const { error: err } = await supabaseBrowser.from("running_event_interest")
+        .upsert({ event_slug: slug, user_id: data.user.id, participation_mode: mode }, { onConflict: "event_slug,user_id" });
+      if (err) throw new Error("Não foi possível salvar. Tente novamente em instantes.");
+      setSaved(mode); setMessage("Pronto! Seu interesse foi registrado. Não há cobrança nem vaga confirmada nesta etapa.");
+    } catch (err) { setError(err instanceof Error ? err.message : "Não foi possível salvar."); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <main className="race27">
+      <style>{`
+      .race27{--ink:#071629;--blue:#0b4c89;--bright:#b8f527;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
+      .race27 *{box-sizing:border-box}
+      .race27 a{color:inherit;text-decoration:none}
+      .race27 button,.race27 input{font:inherit}
+      .race27 button,.race27 a{touch-action:manipulation}
+      .race27 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+      .race27 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+      .race27 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;letter-spacing:-.04em}
+      .race27 .brand img{width:86px;height:48px;object-fit:contain}
+      .race27 .nav-links{display:flex;gap:24px;align-items:center;font-size:13px;font-weight:700}
+      .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c31;color:#fff;min-height:590px;display:flex;align-items:center}
+      .race27 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/groups/run-club-header.png') center 43%/cover no-repeat;opacity:.64}
+      .race27 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071629 1%,rgba(7,22,41,.94) 22%,rgba(7,22,41,.66) 60%,rgba(7,22,41,.33))}
+      .race27 .hero-inner{padding-top:60px;padding-bottom:70px;width:100%}
+      .race27 .eyebrow{color:#b8f527;text-transform:uppercase;font-size:12px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;gap:10px}
+      .race27 .eyebrow:before{content:"";width:27px;height:3px;background:currentColor}
+      .race27 h1{font-size:clamp(60px,10vw,126px);font-weight:950;letter-spacing:-.085em;line-height:.82;margin:26px 0 24px;text-transform:uppercase}
+      .race27 h1 span{color:var(--bright)}
+      .race27 .lead{font-size:clamp(17px,2vw,22px);max-width:540px;color:#e2eaf1;margin:0 0 28px}
+      .race27 .hero-details{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 32px}
+      .race27 .tag{border:1px solid #ffffff42;background:#ffffff0f;padding:8px 13px;font-size:13px;font-weight:700;border-radius:4px}
+      .race27 .cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--bright);color:#0a1b12;border:0;min-height:48px;padding:13px 23px;border-radius:5px;font-weight:900;cursor:pointer;transition:filter .2s}
+      .race27 .cta:hover{filter:brightness(.91)}
+      .race27 button:disabled{opacity:.6;cursor:wait}
+      .race27 .note{font-size:12px;color:#dbe5ec;margin:12px 0 0}
+      .race27 .strip{background:#b8f527;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
+      .race27 .strip .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+      .race27 section.content{padding:70px 0}
+      .race27 .label{font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#0b608c;margin:0 0 12px}
+      .race27 h2{font-size:clamp(31px,5vw,59px);line-height:1.02;letter-spacing:-.055em;margin:0 0 17px;font-weight:900}
+      .race27 .sub{max-width:650px;color:var(--muted);font-size:17px;margin:0 0 30px}
+      .race27 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+      .race27 .choice{border:1px solid #d8e0de;border-radius:12px;background:white;padding:29px;position:relative;min-height:210px}
+      .race27 .choice .num{font-size:12px;color:#0b608c;font-weight:900;letter-spacing:.1em}
+      .race27 .choice h3{font-size:28px;margin:12px 0 8px;letter-spacing:-.04em}
+      .race27 .choice p{color:var(--muted);margin:0 0 20px}
+      .race27 .choice a{font-weight:900;color:#075485;font-size:14px}
+      .race27 .dark{background:#081c31;color:white}
+      .race27 .dark .sub{color:#c3d0db}
+      .race27 .dark .label{color:var(--bright)}
+      .race27 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+      .race27 .step{border-top:1px solid #4c6377;padding:20px 0}
+      .race27 .step b{display:block;color:var(--bright);font-size:13px;margin-bottom:8px}
+      .race27 .step h3{font-size:20px;margin:0 0 7px}
+      .race27 .step p{color:#c3d0db;font-size:14px;margin:0}
+      .race27 .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+      .race27 .form-card{background:#fff;border:1px solid #d8e0de;border-radius:12px;padding:28px;box-shadow:0 14px 50px #14283b0c}
+      .race27 .form-card h3{font-size:24px;letter-spacing:-.04em;margin:0 0 12px}
+      .race27 label{display:block;font-size:13px;font-weight:800;margin:0 0 6px}
+      .race27 input{color:#071629;background:#f8fafb;border:1px solid #c6d1d8;border-radius:6px;padding:12px;width:100%;margin-bottom:14px;min-height:45px}
+      .race27 .form-card .cta{width:100%}
+      .race27 .mode-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+      .race27 .mode-select button{border:1px solid #c6d1d8;background:#f8fafb;border-radius:6px;padding:12px;font-weight:700;color:#13283d;cursor:pointer}
+      .race27 .mode-select button[aria-pressed=true]{background:#e7f8ce;border:2px solid #51830c;color:#234400}
+      .race27 .small{font-size:13px;color:#506176;margin:10px 0}
+      .race27 .form-card a{color:#075485;font-weight:800;text-decoration:underline}
+      .race27 .alert{margin:14px 0 0;padding:12px;border-radius:6px;background:#eaf6df;color:#254a13;font-size:13px}
+      .race27 .error{background:#ffe9e9;color:#962324}
+      .race27 .facts{display:grid;gap:10px;margin:24px 0}
+      .race27 .fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d4dbd6;padding:12px 0;font-size:14px}
+      .race27 .fact span{color:var(--muted)}
+      .race27 .fact strong{text-align:right}
+      .race27 footer{padding:28px 0;background:#071629;color:#c3d0db;font-size:12px}
+      .race27 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+      .race27 footer a{text-decoration:underline}
+      .race27 a:focus-visible,.race27 button:focus-visible,.race27 input:focus-visible{outline:3px solid #2582d0;outline-offset:3px}
+      @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{height:64px}.race27 .nav-links a:first-child{display:none}.race27 .brand img{width:65px}.race27 .hero{min-height:560px}.race27 .hero:after{background:linear-gradient(90deg,#071629e8,#07162970)}.race27 .hero-inner{padding-top:45px;padding-bottom:45px}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .brand{font-size:13px}}
+      `}</style>
+      <header className="wrap nav">
+        <Link href="/" className="brand"><img src="/logo-sports-platform.png" alt="" /> PLATAFORMA ESPORTES</Link>
+        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#inscricao">Pré-inscrição ↗</a></nav>
+      </header>
+      <div className="hero">
+        <div className="wrap hero-inner">
+          <p className="eyebrow">Running event • 2027</p>
+          <h1>Sports<br/><span>Run 2027.</span></h1>
+          <p className="lead">Comece o ano em movimento. Corra com a nossa comunidade em Orlando ou participe de onde estiver.</p>
+          <div className="hero-details"><span className="tag">13 de janeiro de 2027</span><span className="tag">10h · Orlando, FL</span><span className="tag">Presencial + virtual</span></div>
+          <a className="cta" href="#inscricao">Quero participar <span aria-hidden="true">↗</span></a>
+          <p className="note">Pré-inscrição gratuita. Detalhes e abertura das inscrições oficiais em breve.</p>
+        </div>
+      </div>
+      <div className="strip"><div className="wrap"><span>01 / CORRIDA</span><span>02 / COMUNIDADE</span><span>03 / CONQUISTAS</span></div></div>
+      <section className="content" id="evento">
+        <div className="wrap">
+          <p className="label">Escolha seu desafio</p><h2>Duas formas de correr.<br/>Uma só comunidade.</h2>
+          <p className="sub">O evento é para quem quer se movimentar, encontrar outras pessoas e começar 2027 com um novo objetivo.</p>
+          <div className="choices">
+            <article className="choice"><span className="num">01 / ORLANDO</span><h3>Presencial</h3><p>Encontre a comunidade Sports na região de Westside. Conectar seu relógio ou aplicativo esportivo será opcional.</p><a href="#inscricao" onClick={()=>setMode("presencial")}>Tenho interesse no presencial ↗</a></article>
+            <article className="choice"><span className="num">02 / EM QUALQUER LUGAR</span><h3>Virtual</h3><p>Corra no seu próprio percurso. A proposta é usar as atividades sincronizadas para validar a conclusão do desafio.</p><a href="#inscricao" onClick={()=>setMode("virtual")}>Tenho interesse no virtual ↗</a></article>
+          </div>
+        </div>
+      </section>
+      <section className="content dark"><div className="wrap">
+        <p className="label">A experiência Sports</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da Plataforma Esportes para continuar conectado à comunidade. Conheça também o Coach A, seu parceiro de treinamento com inteligência artificial.</p>
+        <div className="steps"><div className="step"><b>01</b><h3>Crie sua conta</h3><p>Utilize a conta Sports que você já tem ou faça um novo cadastro.</p></div><div className="step"><b>02</b><h3>Conecte seu dispositivo</h3><p>Garmin, Strava, Apple Health e Health Connect, conforme disponibilidade.</p></div><div className="step"><b>03</b><h3>Conquiste novos desafios</h3><p>Planejamos disponibilizar resultados, certificados e medalhas conforme o regulamento de cada evento.</p></div></div>
+        <Link className="cta" href="/intro">Conhecer a plataforma ↗</Link>
+      </div></section>
+      <section className="content" id="inscricao"><div className="wrap reg-grid">
+        <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
+          <div className="facts"><div className="fact"><span>Data prevista</span><strong>13/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância / valor / medalha</span><strong>Em definição</strong></div></div>
+          <p className="small">Registrar interesse não garante vaga, pagamento ou medalha. O local exato, o regulamento e as condições do evento serão divulgados antes da abertura das inscrições.</p>
+        </div>
+        <div className="form-card">
+          <h3>Pré-inscrição</h3><label>Como você quer participar?</label>
+          <div className="mode-select"><button type="button" aria-pressed={mode==="presencial"} onClick={()=>setMode("presencial")}>Presencial</button><button type="button" aria-pressed={mode==="virtual"} onClick={()=>setMode("virtual")}>Virtual</button></div>
+          {!ready ? <p className="small">Verificando sua conta…</p> : user ? <>
+            <p className="small">Conta conectada: <strong>{user.email ?? "Sports"}</strong></p>
+            {saved && <p className="alert" role="status">Interesse registrado: {saved==="presencial"?"Presencial":"Virtual"}.</p>}
+            <button type="button" className="cta" onClick={saveInterest} disabled={busy}>{busy?"Salvando…":saved?"Atualizar interesse":"Registrar interesse"} ↗</button>
+            <p className="small"><button type="button" onClick={async()=>{await supabaseBrowser.auth.signOut();setMessage("");setError("");}} style={{background:"none",border:0,padding:0,color:"#075485",textDecoration:"underline",cursor:"pointer"}}>Trocar de conta</button></p>
+          </> : <form onSubmit={signIn}>
+            <p className="small">Entre com sua conta Sports para registrar seu interesse.</p>
+            <label htmlFor="race-email">E-mail</label><input id="race-email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} />
+            <label htmlFor="race-password">Senha</label><input id="race-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} />
+            <button className="cta" type="submit" disabled={busy}>{busy?"Entrando…":"Entrar na conta Sports"} ↗</button>
+            <p className="small">Ainda não tem conta? <Link href="/signup">Criar conta</Link>.</p>
+            <p className="small"><Link href="/forgot-password">Esqueci minha senha</Link> · <Link href="/login">Outras opções de login</Link></p>
+            <p className="small">Depois do cadastro, volte a esta página para registrar seu interesse.</p>
+          </form>}
+          {error && <p className="alert error" role="alert">{error}</p>}{message && <p className="alert" role="status">{message}</p>}
+          <p className="small">Seus dados serão utilizados para o gerenciamento deste evento. Consulte a <Link href="/privacy">política de privacidade</Link>.</p>
+        </div>
+      </div></section>
+      <footer><div className="wrap"><strong>PLATAFORMA ESPORTES · 2027</strong><span><Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
+    </main>
+  );
+}
