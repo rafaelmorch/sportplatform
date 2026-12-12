@@ -7,6 +7,22 @@ import type { User } from "@supabase/supabase-js";
 
 type Mode = "presencial" | "virtual";
 const slug = "corrida-2027";
+const IOS_STORE = "https://apps.apple.com/us/app/run-club-community/id6758588667";
+const ANDROID_STORE = "https://play.google.com/store/apps/details?id=com.platformsports.app";
+
+function StoreBadge({store}:{store:"apple"|"google"}){
+  const [failed,setFailed]=useState(false);
+  const apple=store==="apple";
+  const url=apple?IOS_STORE:ANDROID_STORE;
+  const label=apple?"Download on the App Store":"Get it on Google Play";
+  const src=apple?"https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83":"https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png";
+  return <a className={"store-link "+(apple?"apple-store":"google-store")} href={url} target="_blank" rel="noopener noreferrer" aria-label={apple?"Baixar no iPhone pela App Store":"Baixar no Android pela Google Play"}>
+    {failed?<span className="store-fallback">{label} ↗</span>:<img src={src} alt={label} onError={()=>setFailed(true)} />}
+  </a>;
+}
+function DownloadBadges(){
+  return <div className="store-badges"><StoreBadge store="apple"/><StoreBadge store="google"/></div>;
+}
 
 export default function RunningEventPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -103,7 +119,7 @@ export default function RunningEventPage() {
       const { error: err } = await supabaseBrowser.from("running_event_interest")
         .upsert({ event_slug: slug, user_id: data.user.id, participation_mode: mode }, { onConflict: "event_slug,user_id" });
       if (err) throw new Error("Não foi possível salvar. Tente novamente em instantes.");
-      setSaved(mode); setMessage("Pronto! Seu interesse foi registrado. Não há cobrança nem vaga confirmada nesta etapa.");
+      setSaved(mode); setMessage("Pronto! Seu interesse foi registrado. Não há cobrança nem vaga confirmada nesta etapa. Baixe o aplicativo abaixo para continuar.");
     } catch (err) { setError(err instanceof Error ? err.message : "Não foi possível salvar."); }
     finally { setBusy(false); }
   }
@@ -182,7 +198,24 @@ export default function RunningEventPage() {
       .race27 .fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d4dbd6;padding:12px 0;font-size:14px}
       .race27 .fact span{color:var(--muted)}
       .race27 .fact strong{text-align:right}
-      .race27 footer{padding:28px 0;background:#071629;color:#c3d0db;font-size:12px}
+      .race27 .store-badges{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;min-height:55px}
+      .race27 .store-link{display:inline-flex;align-items:center;justify-content:center;min-height:45px;flex-shrink:0;text-decoration:none}
+      .race27 .store-link img{display:block;width:auto;max-width:100%;object-fit:contain}
+      .race27 .apple-store img{height:45px}
+      .race27 .google-store img{height:64px}
+      .race27 .store-fallback{display:inline-flex;align-items:center;min-height:45px;padding:8px 12px;background:#000;color:#fff;border:1px solid #999;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none}
+      .race27 .download-card{margin:18px 0 0;padding:16px;background:#f3f6ef;border:1px solid #d9e6cd;border-radius:9px;color:#071629}
+      .race27 .download-card h4{font-size:19px;line-height:1.15;margin:0 0 7px}
+      .race27 .download-card p{font-size:13px;color:#506176;margin:0 0 8px}
+      .race27 .download-card .store-badges{gap:4px}
+      .race27 .download-card .store-link{max-width:100%}
+      .race27 .download-card .apple-store img{height:40px}
+      .race27 .download-card .google-store img{height:57px}
+      .race27 .download-section{background:#071629;color:#fff;padding:42px 0;border-top:1px solid #ffffff20}
+      .race27 .download-section .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+      .race27 .download-section h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
+      .race27 .download-section p{color:#c3d0db;font-size:15px;max-width:580px;margin:0}
+      .race27 footer{padding:22px 0;background:#000;color:#c3d0db;font-size:12px}
       .race27 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
       .race27 footer a{text-decoration:underline}
       .race27 a:focus-visible,.race27 button:focus-visible,.race27 input:focus-visible{outline:3px solid #2582d0;outline-offset:3px}
@@ -190,7 +223,7 @@ export default function RunningEventPage() {
       `}</style>
       <header className="site-header"><div className="wrap nav">
         <Link href="/intro" className="brand" aria-label="Abrir Plataforma Sports"><img src="/logo-sports-platform.png" alt="Plataforma Sports" /></Link>
-        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#experiencia">Aplicativo</a><Link href="/performance-ai/coach">Coach A</Link><a className="nav-cta" href="#inscricao">Pré-inscrição ↗</a></nav>
+        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#baixar-app">Baixar app</a><Link href="/performance-ai/coach">Coach A</Link><a className="nav-cta" href="#inscricao">Pré-inscrição ↗</a></nav>
       </div></header>
       <div className="hero">
         <div className="wrap hero-inner">
@@ -216,7 +249,7 @@ export default function RunningEventPage() {
       <section className="content dark" id="experiencia"><div className="wrap">
         <p className="label">A experiência Sports</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da Plataforma Sports para continuar conectado à comunidade. Conheça também o Coach A, seu parceiro de treinamento com inteligência artificial.</p>
         <div className="steps"><div className="step"><b>01</b><h3>Crie sua conta</h3><p>Utilize a conta Sports que você já tem ou faça um novo cadastro.</p><Link href={user ? "/intro" : "/signup"}>{user ? "Acessar minha conta" : "Criar conta"} ↗</Link></div><div className="step"><b>02</b><h3>Conecte seu dispositivo</h3><p>Garmin, Strava, Apple Health e Health Connect, conforme disponibilidade.</p><Link href="/integrations">Conectar dispositivo ↗</Link></div><div className="step"><b>03</b><h3>Conquiste novos desafios</h3><p>Planejamos disponibilizar resultados, certificados e medalhas conforme o regulamento de cada evento.</p><Link href="/events">Ver eventos Sports ↗</Link></div></div>
-        <div className="action-row"><Link className="cta" href="/intro">Abrir Plataforma Sports ↗</Link><Link className="cta secondary" href="/performance-ai/coach">Conhecer o Coach A ↗</Link></div>
+        <div className="action-row"><a className="cta" href="#baixar-app">Baixar o aplicativo agora ↗</a><Link className="cta secondary" href="/performance-ai/coach">Conhecer o Coach A ↗</Link></div>
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
         <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
@@ -245,8 +278,18 @@ export default function RunningEventPage() {
             <p className="small">Depois do cadastro, volte a esta página para registrar seu interesse.</p>
           </form>}
           {error && <p className="alert error" role="alert">{error}</p>}{message && <p className="alert" role="status">{message}</p>}
+          <div className="download-card" role="region" aria-label="Download do aplicativo">
+            <h4>{paymentStatus==="paid"?"Próximo passo: baixe o aplicativo":(saved||checkoutReturn==="success")?"Continue no aplicativo":"Baixe o aplicativo agora"}</h4>
+            <p>{mode==="virtual"?"Para a prova virtual, use o aplicativo e conecte um dispositivo compatível para acompanhar e validar sua atividade.":"Use o aplicativo para acompanhar os desafios e fazer parte da comunidade. A conexão do dispositivo é opcional no evento presencial."}</p>
+            <DownloadBadges/>
+            <p style={{margin:"8px 0 0"}}><strong>Importante:</strong> entre no app com a mesma conta utilizada nesta inscrição. O download é gratuito.</p>
+          </div>
           <p className="small">Seus dados serão utilizados para o gerenciamento deste evento. Consulte a <Link href="/privacy">política de privacidade</Link>.</p>
         </div>
+      </div></section>
+      <section id="baixar-app" className="download-section"><div className="wrap">
+        <div><p className="label" style={{color:"#b8f527"}}>PLATAFORMA SPORTS · RUN CLUB</p><h2>Baixe agora. Corra com a gente.</h2><p>Disponível para iPhone e Android. Entre com a mesma conta da inscrição, conecte seu dispositivo e acompanhe sua evolução.</p></div>
+        <DownloadBadges/>
       </div></section>
       <footer><div className="wrap"><strong>PLATAFORMA SPORTS · 2027</strong><span><Link href="/intro">Plataforma Sports</Link> · <Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
     </main>
