@@ -13,6 +13,11 @@ export default function RunningEventPage() {
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<Mode>("presencial");
   const [saved, setSaved] = useState<Mode | null>(null);
+  const [paymentModes,setPaymentModes] = useState<Mode[]>([]);
+  const [paymentStatus,setPaymentStatus] = useState<string | null>(null);
+  const [paymentMode,setPaymentMode] = useState<Mode | null>(null);
+  const [checkoutReturn,setCheckoutReturn] = useState<string | null>(null);
+  const [paymentBusy,setPaymentBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,6 +48,41 @@ export default function RunningEventPage() {
     }
     return () => { active = false; };
   }, [user?.id]);
+
+  useEffect(()=>{
+    let active=true;
+    setCheckoutReturn(new URLSearchParams(window.location.search).get("checkout"));
+    void fetch("/api/race-2027/checkout",{cache:"no-store"}).then(r=>r.json()).then(data=>{
+      if(active && data.enabled && Array.isArray(data.modes)) setPaymentModes(data.modes);
+    }).catch(()=>{});
+    return ()=>{active=false};
+  },[]);
+  useEffect(()=>{
+    let active=true;
+    setPaymentStatus(null); setPaymentMode(null);
+    if(!user?.id) return;
+    async function readPayment(){
+      const {data}=await supabaseBrowser.from("running_event_payments").select("status,participation_mode").eq("event_slug",slug).eq("user_id",user!.id).maybeSingle();
+      if(active && data){setPaymentStatus(data.status);setPaymentMode(data.participation_mode);}
+    }
+    void readPayment();
+    const timer=window.setInterval(readPayment,5000);
+    return ()=>{active=false;window.clearInterval(timer)};
+  },[user?.id]);
+  async function startCheckout(){
+    setPaymentBusy(true);setError("");setMessage("");
+    try{
+      const {data:{session}}=await supabaseBrowser.auth.getSession();
+      if(!session) throw new Error("Entre novamente com sua conta Sports.");
+      const res=await fetch("/api/race-2027/checkout",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({mode})});
+      const data=await res.json();
+      if(!res.ok) throw new Error(data.error||"Não foi possível abrir o pagamento.");
+      if(data.status==="paid"||data.status==="processing"){setPaymentStatus(data.status);return;}
+      if(typeof data.url!=="string"||!data.url.startsWith("https://checkout.stripe.com/")) throw new Error("Pagamento indisponível.");
+      window.location.assign(data.url);
+    }catch(err){setError(err instanceof Error?err.message:"Não foi possível iniciar o pagamento.");}
+    finally{setPaymentBusy(false);}
+  }
 
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
@@ -159,7 +199,7 @@ export default function RunningEventPage() {
           <p className="lead">Comece o ano em movimento. Corra com a nossa comunidade em Orlando ou participe de onde estiver.</p>
           <div className="hero-details"><span className="tag">3 de janeiro de 2027</span><span className="tag">10h · Orlando, FL</span><span className="tag">Presencial + virtual</span></div>
           <a className="cta" href="#inscricao">Quero participar <span aria-hidden="true">↗</span></a>
-          <p className="note">Pré-inscrição gratuita. Detalhes e abertura das inscrições oficiais em breve.</p>
+          <p className="note">{paymentModes.length ? "Inscrição: US$ 25,00 + 6,5% de imposto (US$ 26,63). Consulte as modalidades disponíveis." : "Pré-inscrição gratuita. Valor previsto da inscrição: US$ 25,00 + imposto. Pagamento em breve."}</p>
         </div>
       </div>
       <div className="strip"><div className="wrap"><span>01 / CORRIDA</span><span>02 / COMUNIDADE</span><span>03 / CONQUISTAS</span></div></div>
@@ -180,16 +220,20 @@ export default function RunningEventPage() {
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
         <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
-          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância / valor / medalha</span><strong>Em definição</strong></div></div>
-          <p className="small">Registrar interesse não garante vaga, pagamento ou medalha. O local exato, o regulamento e as condições do evento serão divulgados antes da abertura das inscrições.</p>
+          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância / medalha</span><strong>Em definição</strong></div><div className="fact"><span>{paymentModes.length?"Inscrição":"Valor previsto"}</span><strong>US$ 25,00 + imposto</strong></div></div>
+          <p className="small">{paymentModes.length?"A inscrição é confirmada após o pagamento. Confira os detalhes e condições do evento antes de pagar.":"Registrar interesse não garante vaga, pagamento ou medalha. O local exato, o regulamento e as condições do evento serão divulgados antes da abertura das inscrições."}</p>
         </div>
         <div className="form-card">
-          <h3>Pré-inscrição</h3><label>Como você quer participar?</label>
-          <div className="mode-select"><button type="button" aria-pressed={mode==="presencial"} onClick={()=>setMode("presencial")}>Presencial</button><button type="button" aria-pressed={mode==="virtual"} onClick={()=>setMode("virtual")}>Virtual</button></div>
+          <h3>{paymentModes.includes(mode)?"Inscrição":"Pré-inscrição"}</h3><label>Como você quer participar?</label>
+          <div className="mode-select"><button type="button" disabled={paymentStatus==="paid"||paymentStatus==="processing"} aria-pressed={mode==="presencial"} onClick={()=>setMode("presencial")}>Presencial</button><button type="button" disabled={paymentStatus==="paid"||paymentStatus==="processing"} aria-pressed={mode==="virtual"} onClick={()=>setMode("virtual")}>Virtual</button></div>
           {!ready ? <p className="small">Verificando sua conta…</p> : user ? <>
             <p className="small">Conta conectada: <strong>{user.email ?? "Sports"}</strong></p>
             {saved && <p className="alert" role="status">Interesse registrado: {saved==="presencial"?"Presencial":"Virtual"}.</p>}
-            <button type="button" className="cta" onClick={saveInterest} disabled={busy}>{busy?"Salvando…":saved?"Atualizar interesse":"Registrar interesse"} ↗</button>
+            {paymentStatus==="paid" ? <p className="alert" role="status"><strong>Pagamento confirmado.</strong> Inscrição {paymentMode==="virtual"?"virtual":"presencial"} confirmada — US$ 26,63.</p> : paymentStatus==="processing" || (checkoutReturn==="success" && paymentStatus!=="failed" && paymentStatus!=="expired") ? <p className="alert" role="status">Aguardando a confirmação do pagamento pelo Stripe. Não pague novamente.</p> : paymentModes.includes(mode) ? <>
+              <div className="facts"><div className="fact"><span>Inscrição</span><strong>US$ 25,00</strong></div><div className="fact"><span>Sales tax (6,5%)</span><strong>US$ 1,63</strong></div><div className="fact"><span>Total</span><strong>US$ 26,63</strong></div></div>
+              <button type="button" className="cta" onClick={startCheckout} disabled={paymentBusy}>{paymentBusy?"Abrindo Stripe…":"Pagar inscrição com Stripe"} ↗</button>
+              <p className="small">Pagamento único, em ambiente seguro do Stripe. A inscrição será confirmada somente após o pagamento.</p>
+            </> : <button type="button" className="cta" onClick={saveInterest} disabled={busy}>{busy?"Salvando…":saved?"Atualizar interesse":"Registrar interesse"} ↗</button>}
             <p className="small"><button type="button" onClick={async()=>{await supabaseBrowser.auth.signOut();setMessage("");setError("");}} style={{background:"none",border:0,padding:0,color:"#075485",textDecoration:"underline",cursor:"pointer"}}>Trocar de conta</button></p>
           </> : <form onSubmit={signIn}>
             <p className="small">Entre com sua conta Sports para registrar seu interesse.</p>
