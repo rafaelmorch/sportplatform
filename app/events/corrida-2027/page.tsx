@@ -77,10 +77,15 @@ export default function RunningEventPage() {
       .race27 button,.race27 input{font:inherit}
       .race27 button,.race27 a{touch-action:manipulation}
       .race27 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-      .race27 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-      .race27 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;letter-spacing:-.04em}
-      .race27 .brand img{width:86px;height:48px;object-fit:contain;background:#071629;border-radius:6px;padding:6px}
-      .race27 .nav-links{display:flex;gap:24px;align-items:center;font-size:13px;font-weight:700}
+      .race27 .site-header{width:100%;background:#000;color:#fff;border-bottom:1px solid #ffffff18}
+      .race27 .nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
+      .race27 .brand{display:flex;align-items:center;flex-shrink:0}
+      .race27 .brand img{display:block;width:clamp(180px,22vw,258px);height:auto;max-height:64px;object-fit:contain}
+      .race27 .nav-links{display:flex;gap:25px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:700;color:#fff}
+      .race27 .nav-links a{white-space:nowrap}
+      .race27 .nav-links a:hover{color:var(--bright)}
+      .race27 .nav-links .nav-cta{background:var(--bright);color:#071629;padding:12px 18px;border-radius:5px;font-weight:900}
+      .race27 .nav-links .nav-cta:hover{color:#071629;filter:brightness(.92)}
       .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c31;color:#fff;min-height:590px;display:flex;align-items:center}
       .race27 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/groups/run-club-header.png') center 43%/cover no-repeat;opacity:.64}
       .race27 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071629 1%,rgba(7,22,41,.94) 22%,rgba(7,22,41,.66) 60%,rgba(7,22,41,.33))}
@@ -116,7 +121,10 @@ export default function RunningEventPage() {
       .race27 .step{border-top:1px solid #4c6377;padding:20px 0}
       .race27 .step b{display:block;color:var(--bright);font-size:13px;margin-bottom:8px}
       .race27 .step h3{font-size:20px;margin:0 0 7px}
-      .race27 .step p{color:#c3d0db;font-size:14px;margin:0}
+      .race27 .step p{color:#c3d0db;font-size:14px;margin:0 0 12px}
+      .race27 .step a{display:inline-flex;align-items:center;min-height:36px;color:var(--bright);font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+      .race27 .action-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+      .race27 .cta.secondary{background:transparent;color:#fff;border:1px solid #ffffff65}
       .race27 .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
       .race27 .form-card{background:#fff;border:1px solid #d8e0de;border-radius:12px;padding:28px;box-shadow:0 14px 50px #14283b0c}
       .race27 .form-card h3{font-size:24px;letter-spacing:-.04em;margin:0 0 12px}
@@ -138,12 +146,12 @@ export default function RunningEventPage() {
       .race27 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
       .race27 footer a{text-decoration:underline}
       .race27 a:focus-visible,.race27 button:focus-visible,.race27 input:focus-visible{outline:3px solid #2582d0;outline-offset:3px}
-      @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{height:64px}.race27 .nav-links a:first-child{display:none}.race27 .brand img{width:65px}.race27 .hero{min-height:560px}.race27 .hero:after{background:linear-gradient(90deg,#071629e8,#07162970)}.race27 .hero-inner{padding-top:45px;padding-bottom:45px}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .brand{font-size:13px}}
+      @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{min-height:0;align-items:center;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:17px}.race27 .brand img{width:min(228px,76vw);max-height:none}.race27 .nav-links{width:100%;justify-content:center;gap:12px 17px;font-size:12px}.race27 .nav-links .nav-cta{padding:9px 12px}.race27 .hero{min-height:560px}.race27 .hero:after{background:linear-gradient(90deg,#071629e8,#07162970)}.race27 .hero-inner{padding-top:45px;padding-bottom:45px}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .action-row .cta{width:100%}}
       `}</style>
-      <header className="wrap nav">
-        <Link href="/" className="brand"><img src="/logo-sports-platform.png" alt="" /> PLATAFORMA SPORTS</Link>
-        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#inscricao">Pré-inscrição ↗</a></nav>
-      </header>
+      <header className="site-header"><div className="wrap nav">
+        <Link href="/intro" className="brand" aria-label="Abrir Plataforma Sports"><img src="/logo-sports-platform.png" alt="Plataforma Sports" /></Link>
+        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#experiencia">Aplicativo</a><Link href="/performance-ai/coach">Coach A</Link><a className="nav-cta" href="#inscricao">Pré-inscrição ↗</a></nav>
+      </div></header>
       <div className="hero">
         <div className="wrap hero-inner">
           <p className="eyebrow">Running event • 2027</p>
@@ -165,10 +173,10 @@ export default function RunningEventPage() {
           </div>
         </div>
       </section>
-      <section className="content dark"><div className="wrap">
+      <section className="content dark" id="experiencia"><div className="wrap">
         <p className="label">A experiência Sports</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da Plataforma Sports para continuar conectado à comunidade. Conheça também o Coach A, seu parceiro de treinamento com inteligência artificial.</p>
-        <div className="steps"><div className="step"><b>01</b><h3>Crie sua conta</h3><p>Utilize a conta Sports que você já tem ou faça um novo cadastro.</p></div><div className="step"><b>02</b><h3>Conecte seu dispositivo</h3><p>Garmin, Strava, Apple Health e Health Connect, conforme disponibilidade.</p></div><div className="step"><b>03</b><h3>Conquiste novos desafios</h3><p>Planejamos disponibilizar resultados, certificados e medalhas conforme o regulamento de cada evento.</p></div></div>
-        <Link className="cta" href="/intro">Conhecer a plataforma ↗</Link>
+        <div className="steps"><div className="step"><b>01</b><h3>Crie sua conta</h3><p>Utilize a conta Sports que você já tem ou faça um novo cadastro.</p><Link href={user ? "/intro" : "/signup"}>{user ? "Acessar minha conta" : "Criar conta"} ↗</Link></div><div className="step"><b>02</b><h3>Conecte seu dispositivo</h3><p>Garmin, Strava, Apple Health e Health Connect, conforme disponibilidade.</p><Link href="/integrations">Conectar dispositivo ↗</Link></div><div className="step"><b>03</b><h3>Conquiste novos desafios</h3><p>Planejamos disponibilizar resultados, certificados e medalhas conforme o regulamento de cada evento.</p><Link href="/events">Ver eventos Sports ↗</Link></div></div>
+        <div className="action-row"><Link className="cta" href="/intro">Abrir Plataforma Sports ↗</Link><Link className="cta secondary" href="/performance-ai/coach">Conhecer o Coach A ↗</Link></div>
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
         <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
@@ -196,7 +204,7 @@ export default function RunningEventPage() {
           <p className="small">Seus dados serão utilizados para o gerenciamento deste evento. Consulte a <Link href="/privacy">política de privacidade</Link>.</p>
         </div>
       </div></section>
-      <footer><div className="wrap"><strong>PLATAFORMA SPORTS · 2027</strong><span><Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
+      <footer><div className="wrap"><strong>PLATAFORMA SPORTS · 2027</strong><span><Link href="/intro">Plataforma Sports</Link> · <Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
     </main>
   );
 }
