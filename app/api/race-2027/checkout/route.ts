@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     if(!c.modes.includes(mode)) return NextResponse.json({error:"Pagamento ainda indisponível para esta modalidade."},{status:400});
     const {error:interestError}=await db.from("running_event_interest").upsert({event_slug:RACE_SLUG,user_id:user.id,participation_mode:mode},{onConflict:"event_slug,user_id"});
     if(interestError) throw new Error("Interest write failed");
-    const {error:insertError}=await db.from("running_event_payments").upsert({event_slug:RACE_SLUG,user_id:user.id,participation_mode:mode},{onConflict:"event_slug,user_id",ignoreDuplicates:true});
+    const {error:insertError}=await db.from("running_event_payments").upsert({event_slug:RACE_SLUG,user_id:user.id,participation_mode:mode,subtotal_cents:SUBTOTAL,tax_cents:TAX,total_cents:TOTAL},{onConflict:"event_slug,user_id",ignoreDuplicates:true});
     if(insertError) throw new Error("Order initialization failed");
     const {data:order,error:orderError}=await db.from("running_event_payments").select("*").eq("event_slug",RACE_SLUG).eq("user_id",user.id).single();
     if(orderError||!order) throw new Error("Order lookup failed");
