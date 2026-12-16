@@ -147,13 +147,19 @@ export default function RunningEventPage() {
       .race27 .nav-links .nav-cta:hover{color:#071629;filter:brightness(.92)}
       .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c31;color:#fff;min-height:590px;display:flex;align-items:center}
       .race27 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/groups/run-club-header.png') center 43%/cover no-repeat;opacity:.64}
-      .race27 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071629 1%,rgba(7,22,41,.94) 22%,rgba(7,22,41,.66) 60%,rgba(7,22,41,.33))}
-      .race27 .hero-inner{padding-top:60px;padding-bottom:70px;width:100%}
+      .race27 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#071629 0%,rgba(7,22,41,.88) 27%,#071420 48%,#090b08 74%,#090b08 100%)}
+      .race27 .hero-inner{padding-top:60px;padding-bottom:70px;width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:20px}
+      .race27 .hero-copy{position:relative;z-index:1;min-width:0}
+      .race27 .hero-medal{min-width:0;margin:0;position:relative;text-align:center}
+      .race27 .hero-medal img{display:block;width:100%;height:auto;margin:0 auto;filter:drop-shadow(0 16px 25px #0005);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}
+      .race27 .hero-medal figcaption{color:#e4c17a;font-size:14px;font-weight:800;letter-spacing:.06em;margin-top:10px}
+      .race27 .hero-medal figcaption span{display:block;color:#d0cfc5;font-size:11px;letter-spacing:normal;font-weight:400;margin-top:4px}
+      @media(max-width:840px){.race27 .hero-inner{grid-template-columns:1fr;gap:30px}.race27 .hero:after{background:linear-gradient(180deg,#071629e8 0%,#071629d4 32%,#090b08 70%,#090b08 100%)}.race27 .hero-medal{width:min(100%,650px);margin:0 auto}.race27 .hero-medal figcaption{margin-top:6px}}
       .race27 .eyebrow{color:#b8f527;text-transform:uppercase;font-size:12px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;gap:10px}
       .race27 .eyebrow:before{content:"";width:27px;height:3px;background:currentColor}
-      .race27 h1{font-size:clamp(60px,10vw,126px);font-weight:950;letter-spacing:-.085em;line-height:.82;margin:26px 0 24px;text-transform:uppercase}
+      .race27 h1{font-size:clamp(58px,7vw,96px);font-weight:950;letter-spacing:-.085em;line-height:.82;margin:26px 0 24px;text-transform:uppercase}
       .race27 h1 span{color:var(--bright)}
-      .race27 h1 .event-brand{display:block;color:#fff;font-size:clamp(25px,4.6vw,57px);letter-spacing:-.045em;line-height:1.05;margin-bottom:12px}
+      .race27 h1 .event-brand{display:block;color:#fff;font-size:clamp(25px,3.5vw,45px);letter-spacing:-.045em;line-height:1.05;margin-bottom:12px}
       .race27 .lead{font-size:clamp(17px,2vw,22px);max-width:540px;color:#e2eaf1;margin:0 0 28px}
       .race27 .hero-details{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 32px}
       .race27 .tag{border:1px solid #ffffff42;background:#ffffff0f;padding:8px 13px;font-size:13px;font-weight:700;border-radius:4px}
@@ -163,10 +169,6 @@ export default function RunningEventPage() {
       .race27 .note{font-size:12px;color:#dbe5ec;margin:12px 0 0}
       .race27 .strip{background:#b8f527;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
       .race27 .strip .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-      .race27 .medal-section{background:#081c31;color:#fff;text-align:center;padding:52px 0 60px}
-      .race27 .medal-section h2{margin:0 0 24px}
-      .race27 .medal-section .medal-image{display:block;width:100%;max-width:850px;height:auto;margin:0 auto;border-radius:12px;border:1px solid #cfa54a66;box-shadow:0 14px 36px #0005}
-      @media(max-width:680px){.race27 .medal-section{padding:36px 0 42px}.race27 .medal-section h2{margin-bottom:18px}.race27 .medal-section .medal-image{border-radius:8px}}
       .race27 section.content{padding:70px 0}
       .race27 .label{font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#0b608c;margin:0 0 12px}
       .race27 h2{font-size:clamp(31px,5vw,59px);line-height:1.02;letter-spacing:-.055em;margin:0 0 17px;font-weight:900}
@@ -222,7 +224,7 @@ export default function RunningEventPage() {
       .race27 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
       .race27 footer a{text-decoration:underline}
       .race27 a:focus-visible,.race27 button:focus-visible,.race27 input:focus-visible{outline:3px solid #2582d0;outline-offset:3px}
-      @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{min-height:0;align-items:center;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:17px}.race27 .brand img{width:min(228px,76vw);max-height:none}.race27 .nav-links{width:100%;justify-content:center;gap:12px 17px;font-size:12px}.race27 .nav-links .nav-cta{padding:9px 12px}.race27 .hero{min-height:560px}.race27 .hero:after{background:linear-gradient(90deg,#071629e8,#07162970)}.race27 .hero-inner{padding-top:45px;padding-bottom:45px}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .action-row .cta{width:100%}}
+      @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{min-height:0;align-items:center;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:17px}.race27 .brand img{width:min(228px,76vw);max-height:none}.race27 .nav-links{width:100%;justify-content:center;gap:12px 17px;font-size:12px}.race27 .nav-links .nav-cta{padding:9px 12px}.race27 .hero{min-height:560px}.race27 .hero-inner{padding-top:45px;padding-bottom:36px;gap:26px}.race27 .hero-medal{width:calc(100% + 24px);max-width:650px;margin:0 -12px}.race27 .hero-medal img{filter:none}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .action-row .cta{width:100%}}
       `}</style>
       <header className="site-header"><div className="wrap nav">
         <Link href="/intro" className="brand" aria-label="Abrir Platform Sports"><img src="/logo-sports-platform.png" alt="Platform Sports" /></Link>
@@ -230,19 +232,21 @@ export default function RunningEventPage() {
       </div></header>
       <div className="hero">
         <div className="wrap hero-inner">
+          <div className="hero-copy">
           <p className="eyebrow">Running event • 2027</p>
           <h1><span className="event-brand">Platform Sports</span><span>Run 2027.</span></h1>
           <p className="lead">Comece o ano em movimento. Corra com a nossa comunidade em Orlando ou participe de onde estiver.</p>
           <div className="hero-details"><span className="tag">3 de janeiro de 2027</span><span className="tag">10h · Orlando, FL</span><span className="tag">Presencial + virtual</span></div>
           <a className="cta" href="#inscricao">Quero participar <span aria-hidden="true">↗</span></a>
           <p className="note">{paymentModes.length ? "Inscrição: US$ 50,00 + 6,5% de imposto (US$ 53,25). Consulte as modalidades disponíveis." : "Pré-inscrição gratuita. Valor previsto da inscrição: US$ 50,00 + 6,5% de imposto (US$ 53,25). Pagamento em breve."}</p>
+          </div>
+          <figure className="hero-medal" id="medalha">
+            <img src="/events/million-run-medal-gold.webp" alt="Medalha dourada Million Run inspirada na nota de 100 dólares, com fita verde e dourada" width={1535} height={864} fetchPriority="high" decoding="async" />
+            <figcaption>Medalha Million Run <span>Imagem ilustrativa</span></figcaption>
+          </figure>
         </div>
       </div>
       <div className="strip"><div className="wrap"><span>01 / CORRIDA</span><span>02 / COMUNIDADE</span><span>03 / CONQUISTAS</span></div></div>
-      <section className="medal-section" id="medalha" aria-labelledby="medal-title"><div className="wrap">
-        <h2 id="medal-title">Medalha Million Run</h2>
-        <img className="medal-image" src="/events/million-run-medal.webp" alt="Medalha dourada Million Run inspirada na nota de 100 dólares, com fita verde e dourada" width={1536} height={864} loading="lazy" decoding="async" />
-      </div></section>
       <section className="content" id="evento">
         <div className="wrap">
           <p className="label">Escolha seu desafio</p><h2>Duas formas de correr.<br/>Uma só comunidade.</h2>
