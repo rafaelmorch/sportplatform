@@ -163,6 +163,10 @@ export default function RunningEventPage() {
       .race27 .note{font-size:12px;color:#dbe5ec;margin:12px 0 0}
       .race27 .strip{background:#b8f527;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
       .race27 .strip .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+      .race27 .medal-section{background:#081c31;color:#fff;text-align:center;padding:52px 0 60px}
+      .race27 .medal-section h2{margin:0 0 24px}
+      .race27 .medal-section .medal-image{display:block;width:100%;max-width:850px;height:auto;margin:0 auto;border-radius:12px;border:1px solid #cfa54a66;box-shadow:0 14px 36px #0005}
+      @media(max-width:680px){.race27 .medal-section{padding:36px 0 42px}.race27 .medal-section h2{margin-bottom:18px}.race27 .medal-section .medal-image{border-radius:8px}}
       .race27 section.content{padding:70px 0}
       .race27 .label{font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#0b608c;margin:0 0 12px}
       .race27 h2{font-size:clamp(31px,5vw,59px);line-height:1.02;letter-spacing:-.055em;margin:0 0 17px;font-weight:900}
@@ -235,6 +239,10 @@ export default function RunningEventPage() {
         </div>
       </div>
       <div className="strip"><div className="wrap"><span>01 / CORRIDA</span><span>02 / COMUNIDADE</span><span>03 / CONQUISTAS</span></div></div>
+      <section className="medal-section" id="medalha" aria-labelledby="medal-title"><div className="wrap">
+        <h2 id="medal-title">Medalha Million Run</h2>
+        <img className="medal-image" src="/events/million-run-medal.webp" alt="Medalha dourada Million Run inspirada na nota de 100 dólares, com fita verde e dourada" width={1536} height={864} loading="lazy" decoding="async" />
+      </div></section>
       <section className="content" id="evento">
         <div className="wrap">
           <p className="label">Escolha seu desafio</p><h2>Duas formas de correr.<br/>Uma só comunidade.</h2>
@@ -252,7 +260,7 @@ export default function RunningEventPage() {
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
         <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Platform Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
-          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância / medalha</span><strong>Em definição</strong></div><div className="fact"><span>{paymentModes.length?"Inscrição":"Valor previsto"}</span><strong>US$ 50,00 + imposto (US$ 53,25)</strong></div></div>
+          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância</span><strong>Em definição</strong></div><div className="fact"><span>{paymentModes.length?"Inscrição":"Valor previsto"}</span><strong>US$ 50,00 + imposto (US$ 53,25)</strong></div></div>
           <p className="small">{paymentModes.length?"A inscrição é confirmada após o pagamento. Confira os detalhes e condições do evento antes de pagar.":"Registrar interesse não garante vaga, pagamento ou medalha. O local exato, o regulamento e as condições do evento serão divulgados antes da abertura das inscrições."}</p>
         </div>
         <div className="form-card">
