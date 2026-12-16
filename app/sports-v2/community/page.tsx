@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Community(){return <main><h1>Comunidade</h1><p>Participe de grupos, compartilhe experiências e acompanhe seus treinos.</p><section style={{background:"#111827",padding:20,borderRadius:16}}><h2>Seus grupos</h2><p>Vamos aproveitar os grupos já cadastrados no aplicativo.</p><Link href="/groups" style={{color:"#93c5fd"}}>Ver grupos existentes →</Link></section><p>Dentro de cada grupo: Feed, Meus Treinos e Comunicados. O histórico de atividades atual será preservado.</p></main>}
