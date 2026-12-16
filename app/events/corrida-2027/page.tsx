@@ -133,14 +133,15 @@ export default function RunningEventPage() {
   return (
     <main className="race27">
       <style>{`
-      .race27{--ink:#071629;--blue:#0b4c89;--bright:#b8f527;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
+      html:has(.race27),body:has(.race27){margin:0;padding:0;width:100%;max-width:100%;background:#000!important;overflow-x:hidden}
+      .race27{width:100%;max-width:100%;overflow-x:clip;--ink:#071629;--blue:#0b4c89;--bright:#b8f527;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
       .race27 *{box-sizing:border-box}
       @media(prefers-reduced-motion:no-preference){html:has(.race27){scroll-behavior:smooth}}
       .race27 a{color:inherit;text-decoration:none}
       .race27 button,.race27 input{font:inherit}
       .race27 button,.race27 a{touch-action:manipulation}
-      .race27 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-      .race27 .site-header{width:100%;background:#000;color:#fff;border-bottom:1px solid #ffffff18}
+      .race27 .wrap{max-width:1120px;margin:0 auto;padding:0 28px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+      .race27 .site-header{width:100%;background:#000;color:#fff;border-bottom:1px solid #ffffff18;padding-top:env(safe-area-inset-top,0px)}
       .race27 .nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
       .race27 .brand{display:flex;align-items:center;flex-shrink:0}
       .race27 .brand img{display:block;width:clamp(180px,22vw,258px);height:auto;max-height:64px;object-fit:contain}
@@ -234,11 +235,11 @@ export default function RunningEventPage() {
       .race27 .download-section .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
       .race27 .download-section h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
       .race27 .download-section p{color:#c3d0db;font-size:15px;max-width:580px;margin:0}
-      .race27 footer{padding:22px 0;background:#000;color:#c3d0db;font-size:12px}
+      .race27 footer{padding:22px 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));background:#000;color:#c3d0db;font-size:12px}
       .race27 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
       .race27 footer a{text-decoration:underline}
       .race27 a:focus-visible,.race27 button:focus-visible,.race27 input:focus-visible{outline:3px solid #2582d0;outline-offset:3px}
-      @media(max-width:680px){.race27 .wrap{padding-left:20px;padding-right:20px}.race27 .nav{min-height:0;align-items:center;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:17px}.race27 .brand img{width:min(228px,76vw);max-height:none}.race27 .nav-links{width:100%;justify-content:center;gap:12px 17px;font-size:12px}.race27 .nav-links .nav-cta{padding:9px 12px}.race27 .hero{min-height:560px}.race27 .hero-inner{padding-top:45px;padding-bottom:36px;gap:26px}.race27 .hero-medal{width:calc(100% + 24px);max-width:650px;margin:0 -12px}.race27 .hero-medal img{filter:none}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .action-row .cta{width:100%}}
+      @media(max-width:680px){.race27 .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}.race27 .nav{min-height:0;align-items:center;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:17px}.race27 .brand img{width:min(228px,76vw);max-height:none}.race27 .nav-links{width:100%;justify-content:center;gap:12px 17px;font-size:12px}.race27 .nav-links .nav-cta{padding:9px 12px}.race27 .hero{min-height:560px}.race27 .hero-inner{padding-top:45px;padding-bottom:36px;gap:26px}.race27 .hero-medal{width:calc(100% + 24px);max-width:650px;margin:0 -12px}.race27 .hero-medal img{filter:none}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .action-row .cta{width:100%}}
       `}</style>
       <header className="site-header"><div className="wrap nav">
         <Link href="/intro" className="brand" aria-label="Abrir Platform Sports"><img src="/logo-sports-platform.png" alt="Platform Sports" /></Link>
