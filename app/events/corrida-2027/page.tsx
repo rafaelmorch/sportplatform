@@ -7,6 +7,10 @@ import type { User } from "@supabase/supabase-js";
 
 type Mode = "presencial" | "virtual";
 const slug = "corrida-2027";
+const VENUE = "Lakeside Village Park";
+const VENUE_ADDRESS = "10820 Village Lake Rd, Windermere, FL 34786";
+const VENUE_MAP_URL = "https://maps.app.goo.gl/nEYweWXxJ7FT3LAZ6?g_st=ac";
+const VENUE_MAP_EMBED = "https://maps.google.com/maps?q=Lakeside%20Village%20Park%2C%2010820%20Village%20Lake%20Rd%2C%20Windermere%2C%20FL%2034786&z=16&output=embed";
 const IOS_STORE = "https://apps.apple.com/us/app/run-club-community/id6758588667";
 const ANDROID_STORE = "https://play.google.com/store/apps/details?id=com.platformsports.app";
 
@@ -179,6 +183,16 @@ export default function RunningEventPage() {
       .race27 .choice h3{font-size:28px;margin:12px 0 8px;letter-spacing:-.04em}
       .race27 .choice p{color:var(--muted);margin:0 0 20px}
       .race27 .choice a{font-weight:900;color:#075485;font-size:14px}
+      .race27 .location-panel{margin-top:30px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;background:#081c31;color:#fff;border:1px solid #243a4d;border-radius:12px;box-shadow:0 12px 32px #07162914}
+      .race27 .location-copy{padding:clamp(24px,4vw,42px);align-self:center}
+      .race27 .location-copy .label{color:var(--bright)}
+      .race27 .location-copy h3{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.08;margin:0 0 12px;font-weight:900}
+      .race27 .location-copy address{font-style:normal;color:#d7e3eb;font-size:16px;line-height:1.5;margin-bottom:22px}
+      .race27 .location-copy .location-time{color:#fff;font-size:14px;font-weight:700;margin:0 0 18px}
+      .race27 .location-map{display:flex;min-height:310px;padding:10px}
+      .race27 .location-map iframe{display:block;flex:1;width:100%;min-height:290px;border:0;border-radius:8px;background:#dae4dd}
+      .race27 .fact .venue-fact a{color:#075485;text-decoration:underline;text-underline-offset:3px}
+      @media(max-width:680px){.race27 .location-panel{grid-template-columns:1fr;gap:0;margin-top:22px}.race27 .location-copy{padding:24px}.race27 .location-map{padding:0 10px 10px;min-height:275px}.race27 .location-map iframe{min-height:265px}}
       .race27 .dark{background:#081c31;color:white}
       .race27 .dark .sub{color:#c3d0db}
       .race27 .dark .label{color:var(--bright)}
@@ -236,9 +250,9 @@ export default function RunningEventPage() {
           <p className="eyebrow">Running event • 2027</p>
           <h1><span className="event-brand">Platform Sports</span><span>Run 2027.</span></h1>
           <p className="lead">Comece o ano em movimento. Corra com a nossa comunidade em Orlando ou participe de onde estiver.</p>
-          <div className="hero-details"><span className="tag">3 de janeiro de 2027</span><span className="tag">10h · Orlando, FL</span><span className="tag">Presencial + virtual</span></div>
+          <div className="hero-details"><span className="tag">3 de janeiro de 2027</span><a className="tag" href="#local">10h · {VENUE} ↗</a><span className="tag">Presencial + virtual</span></div>
           <a className="cta" href="#inscricao">Quero participar <span aria-hidden="true">↗</span></a>
-          <p className="note">{paymentModes.length ? "Inscrição: US$ 50,00 + 6,5% de imposto (US$ 53,25). Consulte as modalidades disponíveis." : "Pré-inscrição gratuita. Valor previsto da inscrição: US$ 50,00 + 6,5% de imposto (US$ 53,25). Pagamento em breve."}</p>
+          <p className="note">{paymentModes.length ? "Inscrição: US$ 89,90 + 6,5% de imposto (US$ 95,74). Consulte as modalidades disponíveis." : "Pré-inscrição gratuita. Valor previsto da inscrição: US$ 89,90 + 6,5% de imposto (US$ 95,74). Pagamento em breve."}</p>
           </div>
           <figure className="hero-medal" id="medalha">
             <img src="/events/million-run-medal-gold.webp" alt="Medalha dourada Million Run inspirada na nota de 100 dólares, com fita verde e dourada" width={1535} height={864} fetchPriority="high" decoding="async" />
@@ -252,9 +266,21 @@ export default function RunningEventPage() {
           <p className="label">Escolha seu desafio</p><h2>Duas formas de correr.<br/>Uma só comunidade.</h2>
           <p className="sub">O evento é para quem quer se movimentar, encontrar outras pessoas e começar 2027 com um novo objetivo.</p>
           <div className="choices">
-            <article className="choice"><span className="num">01 / ORLANDO</span><h3>Presencial</h3><p>Encontre a comunidade Sports na região de Westside. Conectar seu relógio ou aplicativo esportivo será opcional.</p><a href="#inscricao" onClick={()=>setMode("presencial")}>Tenho interesse no presencial ↗</a></article>
+            <article className="choice"><span className="num">01 / ORLANDO</span><h3>Presencial</h3><p>Encontre a comunidade Sports no Lakeside Village Park, em Windermere. Conectar seu relógio ou aplicativo esportivo será opcional.</p><a href="#inscricao" onClick={()=>setMode("presencial")}>Tenho interesse no presencial ↗</a></article>
             <article className="choice"><span className="num">02 / EM QUALQUER LUGAR</span><h3>Virtual</h3><p>Corra no seu próprio percurso. A proposta é usar as atividades sincronizadas para validar a conclusão do desafio.</p><a href="#inscricao" onClick={()=>setMode("virtual")}>Tenho interesse no virtual ↗</a></article>
           </div>
+          <section className="location-panel" id="local" aria-labelledby="location-title">
+            <div className="location-copy">
+              <p className="label">Local da corrida presencial</p>
+              <h3 id="location-title">{VENUE}</h3>
+              <address>10820 Village Lake Rd<br/>Windermere, FL 34786</address>
+              <p className="location-time">3 de janeiro de 2027 · 10h</p>
+              <a className="cta" href={VENUE_MAP_URL} target="_blank" rel="noopener noreferrer">Como chegar <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="location-map">
+              <iframe title="Mapa do Lakeside Village Park, Windermere" src={VENUE_MAP_EMBED} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            </div>
+          </section>
         </div>
       </section>
       <section className="content dark" id="experiencia"><div className="wrap">
@@ -264,8 +290,8 @@ export default function RunningEventPage() {
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
         <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Platform Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
-          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Orlando</strong></div><div className="fact"><span>Local</span><strong>Região Westside (a confirmar)</strong></div><div className="fact"><span>Distância</span><strong>Em definição</strong></div><div className="fact"><span>{paymentModes.length?"Inscrição":"Valor previsto"}</span><strong>US$ 50,00 + imposto (US$ 53,25)</strong></div></div>
-          <p className="small">{paymentModes.length?"A inscrição é confirmada após o pagamento. Confira os detalhes e condições do evento antes de pagar.":"Registrar interesse não garante vaga, pagamento ou medalha. O local exato, o regulamento e as condições do evento serão divulgados antes da abertura das inscrições."}</p>
+          <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>10h · Windermere, FL</strong></div><div className="fact"><span>Local</span><strong className="venue-fact"><a href={VENUE_MAP_URL} target="_blank" rel="noopener noreferrer">{VENUE}</a><br/>{VENUE_ADDRESS}</strong></div><div className="fact"><span>Distância</span><strong>Em definição</strong></div><div className="fact"><span>{paymentModes.length?"Inscrição":"Valor previsto"}</span><strong>US$ 89,90 + imposto (US$ 95,74)</strong></div></div>
+          <p className="small">{paymentModes.length?"A inscrição é confirmada após o pagamento. Confira os detalhes e condições do evento antes de pagar.":"Registrar interesse não garante vaga, pagamento ou medalha. O regulamento e as condições do evento serão divulgados antes da abertura das inscrições."}</p>
         </div>
         <div className="form-card">
           <h3>{paymentModes.includes(mode)?"Inscrição":"Pré-inscrição"}</h3><label>Como você quer participar?</label>
@@ -273,8 +299,8 @@ export default function RunningEventPage() {
           {!ready ? <p className="small">Verificando sua conta…</p> : user ? <>
             <p className="small">Conta conectada: <strong>{user.email ?? "Sports"}</strong></p>
             {saved && <p className="alert" role="status">Interesse registrado: {saved==="presencial"?"Presencial":"Virtual"}.</p>}
-            {paymentStatus==="paid" ? <p className="alert" role="status"><strong>Pagamento confirmado.</strong> Inscrição {paymentMode==="virtual"?"virtual":"presencial"} confirmada — US$ 53,25.</p> : paymentStatus==="processing" || (checkoutReturn==="success" && paymentStatus!=="failed" && paymentStatus!=="expired") ? <p className="alert" role="status">Aguardando a confirmação do pagamento pelo Stripe. Não pague novamente.</p> : paymentModes.includes(mode) ? <>
-              <div className="facts"><div className="fact"><span>Inscrição</span><strong>US$ 50,00</strong></div><div className="fact"><span>Sales tax (6,5%)</span><strong>US$ 3,25</strong></div><div className="fact"><span>Total</span><strong>US$ 53,25</strong></div></div>
+            {paymentStatus==="paid" ? <p className="alert" role="status"><strong>Pagamento confirmado.</strong> Inscrição {paymentMode==="virtual"?"virtual":"presencial"} confirmada — US$ 95,74.</p> : paymentStatus==="processing" || (checkoutReturn==="success" && paymentStatus!=="failed" && paymentStatus!=="expired") ? <p className="alert" role="status">Aguardando a confirmação do pagamento pelo Stripe. Não pague novamente.</p> : paymentModes.includes(mode) ? <>
+              <div className="facts"><div className="fact"><span>Inscrição</span><strong>US$ 89,90</strong></div><div className="fact"><span>Sales tax (6,5%)</span><strong>US$ 5,84</strong></div><div className="fact"><span>Total</span><strong>US$ 95,74</strong></div></div>
               <p className="small"><strong>1. <a href="#baixar-app">Baixe o aplicativo ↗</a></strong> e entre com a mesma conta da inscrição antes de finalizar.</p>
               <label className="app-consent"><input type="checkbox" checked={appAcknowledged} onChange={e=>setAppAcknowledged(e.target.checked)} />Confirmo que vou utilizar o aplicativo Platform Sports com a mesma conta da inscrição.</label>
               <button type="button" className="cta" onClick={startCheckout} disabled={paymentBusy||!appAcknowledged}>{paymentBusy?"Abrindo Stripe…":"2. Pagar inscrição com Stripe"} ↗</button>
