@@ -2,7 +2,8 @@ import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 
 export const RACE_SLUG = "corrida-2027";
-export const SUBTOTAL = 8990;
+// Registration advertised at US$ 89.90, including the existing 6.5% tax.
+export const SUBTOTAL = 8441;
 export const TAX = Math.round(SUBTOTAL * 65 / 1000);
 export const TOTAL = SUBTOTAL + TAX;
 export const RACE_URL = "https://www.sportsplatform.app/events/corrida-2027";
