@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Events(){return <main><h1>Eventos</h1><p>Um evento, duas formas de participar.</p><article style={{background:"#111827",padding:22,borderRadius:18}}><h2>Plataforma Sports Run 2027</h2><p>3 de janeiro de 2027 · 8h30 · Bay Lake</p><p>Presencial ou virtual · US$ 89,90 (total)</p><p>A inscrição e a confirmação de participação serão integradas ao fluxo de eventos existente.</p><Link href="/events" style={{color:"#93c5fd"}}>Consultar eventos existentes →</Link></article></main>}
