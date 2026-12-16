@@ -46,7 +46,9 @@ export default function AppShell({
     pathname.startsWith("/beachtennis") ||
     pathname.startsWith("/groups/") ||
     pathname.startsWith("/activities/") ||
-    pathname.startsWith("/events/");
+    pathname.startsWith("/events/") ||
+    pathname === "/sports-v2" ||
+    pathname.startsWith("/sports-v2/");
 
   return (
     <>
