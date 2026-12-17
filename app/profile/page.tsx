@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import UserAvatar from "@/components/UserAvatar";
+import SportsV2PreviewToggle from "@/components/SportsV2PreviewToggle";
 
 type ProfileRow = {
   full_name: string | null;
@@ -1146,6 +1147,8 @@ export default function ProfilePage() {
               <span className="chevron">›</span>
             </a>
           </section>
+
+          <SportsV2PreviewToggle />
 
           {/* ACCOUNT */}
           <section className="section">
