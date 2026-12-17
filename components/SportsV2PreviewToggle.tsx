@@ -16,7 +16,7 @@ export default function SportsV2PreviewToggle() {
     (async () => {
       const { data: { user } } = await supabaseBrowser.auth.getUser();
       if (!active) return;
-      if (!user || !["rafael.morch@gmail.com", "rmorch@plataformasports.app"].includes(user.email?.toLowerCase() ?? "")) {
+      if (!user || user.email?.toLowerCase() !== "rmorch@plataformasports.app") {
         setBusy(false);
         return;
       }
@@ -38,7 +38,7 @@ export default function SportsV2PreviewToggle() {
     setBusy(true);
     setError("");
     const { data: { user } } = await supabaseBrowser.auth.getUser();
-    if (!user || !["rafael.morch@gmail.com", "rmorch@plataformasports.app"].includes(user.email?.toLowerCase() ?? "")) {
+    if (!user || user.email?.toLowerCase() !== "rmorch@plataformasports.app") {
       setError("Acesso não autorizado.");
       setBusy(false);
       return;
