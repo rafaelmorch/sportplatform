@@ -77,6 +77,12 @@ export default function CommunityPage() {
                   <Link href={isMember ? `/groups/${group.id}/inside` : `/groups/${group.id}`} style={linkStyle}>
                     {isMember ? "Entrar no grupo →" : "Ver grupo →"}
                   </Link>
+                  {isMember && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16, borderTop: "1px solid #273449", paddingTop: 14 }}>
+                      <Link href={`/groups/${group.id}/inside`} style={linkStyle}>Feed e comunicados →</Link>
+                      <Link href={`/groups/${group.id}/inside/performance`} style={linkStyle}>Meus treinos →</Link>
+                    </div>
+                  )}
                 </article>
               );
             })}
@@ -87,12 +93,12 @@ export default function CommunityPage() {
       </section>
       <section style={{ ...panel, marginTop: 22 }}>
         <h2>Meus treinos</h2>
-        <p style={{ color: "#cbd5e1" }}>Seu histórico de atividades continua disponível no aplicativo atual. A integração direta nesta tela será feita sem apagar seus registros.</p>
+        <p style={{ color: "#cbd5e1" }}>Acesse o histórico e a performance pelo grupo do qual você participa, usando os atalhos acima. Seus registros permanecem preservados.</p>
         <Link href="/groups" style={linkStyle}>Acessar grupos e treinos →</Link>
       </section>
       <section style={{ ...panel, marginTop: 14 }}>
         <h2>Feed e comunicados</h2>
-        <p style={{ color: "#cbd5e1" }}>O feed e os comunicados existentes permanecem dentro dos grupos. A nova visualização integrada está em desenvolvimento; não publicamos mensagens fictícias.</p>
+        <p style={{ color: "#cbd5e1" }}>Use o atalho “Feed e comunicados” no seu grupo para consultar as publicações existentes. A incorporação do conteúdo diretamente nesta página ainda está pendente.</p>
       </section>
     </main>
   );
