@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { VERIFIED_EVENT_POINTS } from "@/lib/sports-v2-ranking";
 
 type Period = "month" | "all";
 const levels = [
@@ -23,7 +24,7 @@ export default function Ranking() {
     <main style={{ paddingBottom: 24 }}>
       <p style={{ color: "#93c5fd", fontSize: 12 }}>NOVA EXPERIÊNCIA · PRÉVIA</p>
       <h1>Ranking Plataforma Sports</h1>
-      <p style={{ color: "#cbd5e1" }}>Acompanhe sua evolução e conquiste pontos participando dos eventos.</p>
+      <p style={{ color: "#cbd5e1" }}>Acompanhe sua evolução e ganhe pontos por eventos concluídos e validados.</p>
       <div role="group" aria-label="Período do ranking" style={{ display: "flex", gap: 8, margin: "22px 0" }}>
         {([{ id: "month", label: "Este mês" }, { id: "all", label: "Geral" }] as const).map(option => (
           <button key={option.id} type="button" aria-pressed={period === option.id} onClick={() => setPeriod(option.id)}
@@ -36,12 +37,17 @@ export default function Ranking() {
         <p style={{ color: "#93c5fd", textTransform: "capitalize" }}>{periodName}</p>
         <h2>Sua classificação</h2>
         <p style={{ fontSize: 28, fontWeight: 800, margin: "10px 0" }}>—</p>
-        <p style={{ color: "#cbd5e1" }}>Sua posição e seus pontos aparecerão quando a apuração de participações validadas estiver conectada.</p>
+        <p style={{ color: "#cbd5e1" }}>Sua posição e seus pontos aparecerão após a integração dos registros reais de participações validadas.</p>
         <Link href="/sports-v2/events" style={{ color: "#93c5fd" }}>Conhecer eventos →</Link>
       </section>
       <section style={{ ...surface, marginTop: 16 }}>
         <h2>Classificação {period === "month" ? "mensal" : "geral"}</h2>
         <p style={{ color: "#cbd5e1" }}>Ainda não há resultados verificados para exibir. Nenhum participante ou pontuação fictícia será publicado.</p>
+      </section>
+      <section style={{ ...surface, marginTop: 16 }}>
+        <h2>Como ganhar pontos</h2>
+        <p><strong>{VERIFIED_EVENT_POINTS} pontos</strong> por evento concluído e validado, presencial ou virtual. Cada evento conta uma única vez por participante.</p>
+        <p style={{ color: "#cbd5e1" }}>Pontos por inscrições vendidas e desempenho da rede multinível serão acrescentados após a definição das regras. Pontos e comissões financeiras são controles separados.</p>
       </section>
       <section style={{ marginTop: 28 }}>
         <h2>Níveis de conquista</h2>
@@ -53,7 +59,7 @@ export default function Ranking() {
             </div>
           ))}
         </div>
-        <p style={{ color: "#94a3b8", fontSize: 13 }}>A pontuação dependerá de participação confirmada em eventos presenciais ou corridas virtuais. Regras e integração com atividades ainda serão definidas.</p>
+        <p style={{ color: "#94a3b8", fontSize: 13 }}>A participação precisa ser validada para pontuar. A integração com os registros de eventos ainda está pendente.</p>
       </section>
     </main>
   );
