@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import CommunityFeed from "@/components/membership/CommunityFeed";
+import CommunityActivityPanel from "@/components/sports-v2/CommunityActivityPanel";
 
 type Community = {
   id: string;
@@ -110,6 +111,7 @@ export default function CommunityPage() {
         {userId && selectedGroupId && approvedIds.includes(selectedGroupId) ? (
           <>
             <p style={{ color: "#cbd5e1" }}>Publicações do grupo selecionado, usando o feed já existente.</p>
+            <CommunityActivityPanel communityId={selectedGroupId} userId={userId} />
             <div style={{ color: "#111827", background: "#fff", borderRadius: 12, padding: 10 }}>
               <CommunityFeed key={selectedGroupId} communityId={selectedGroupId} userId={userId} userName={null} mode="community" />
             </div>
