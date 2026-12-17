@@ -10,6 +10,7 @@ const muted: React.CSSProperties = { color: "#cbd5e1", lineHeight: 1.6 };
 export default function ReferralsPage() {
   const [state, setState] = useState<"loading" | "signed-out" | "ready" | "error">("loading");
   const [name, setName] = useState<string | null>(null);
+  const [summary, setSummary] = useState<{ direct: number; confirmed: number; pending: number } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -22,6 +23,19 @@ export default function ReferralsPage() {
         const { data: profile } = await supabaseBrowser.from("profiles").select("full_name").eq("id", data.user.id).maybeSingle();
         if (!active) return;
         setName(profile?.full_name ?? null);
+        // This remains unavailable until the reviewed schema is activated.
+        const [links, attributions] = await Promise.all([
+          supabaseBrowser.from("sports_referral_links").select("id", { count: "exact", head: true }).eq("referrer_id", data.user.id),
+          supabaseBrowser.from("sports_referral_attributions").select("status").eq("referrer_id", data.user.id),
+        ]);
+        if (!active) return;
+        if (!links.error && !attributions.error) {
+          setSummary({
+            direct: links.count ?? 0,
+            confirmed: (attributions.data ?? []).filter(row => row.status === "confirmed").length,
+            pending: (attributions.data ?? []).filter(row => row.status === "pending").length,
+          });
+        }
         setState("ready");
       } catch {
         if (active) setState("error");
@@ -47,12 +61,12 @@ export default function ReferralsPage() {
             <h2 style={{ marginTop: 0 }}>Minha rede</h2>
             {name && <p style={muted}>Conta: {name}</p>}
             <p style={muted}>A estrutura planejada contempla até nove gerações de indicações. Os vínculos de rede ainda não estão disponíveis nesta nova experiência.</p>
-            <p style={{ color: "#fbbf24" }}>Dados da rede: aguardando integração.</p>
+            <p style={{ color: "#fbbf24" }}>{summary ? "Indicações diretas: " + summary.direct : "Dados da rede: aguardando ativação do banco."}</p>
           </section>
           <section style={card}>
             <h2 style={{ marginTop: 0 }}>Indicações de eventos</h2>
             <p style={muted}>Aqui serão exibidas inscrições atribuídas às suas indicações, com seus respectivos status. Nenhuma inscrição ou venda é contabilizada sem confirmação na fonte de dados.</p>
-            <p style={{ color: "#fbbf24" }}>Contagem de indicações: indisponível até a integração.</p>
+            <p style={{ color: "#fbbf24" }}>{summary ? "Confirmadas: " + summary.confirmed + " · Pendentes: " + summary.pending : "Contagem indisponível até ativação."}</p>
           </section>
           <section style={card}>
             <h2 style={{ marginTop: 0 }}>Comissões e pontos</h2>
