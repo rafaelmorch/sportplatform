@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
+import CommunityFeed from "@/components/membership/CommunityFeed";
 
 type Community = {
   id: string;
@@ -19,6 +20,8 @@ export default function CommunityPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [signedIn, setSignedIn] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -28,6 +31,7 @@ export default function CommunityPage() {
         if (authError) throw authError;
         if (!active) return;
         setSignedIn(Boolean(auth.user));
+        setUserId(auth.user?.id ?? null);
         const { data: groups, error: groupError } = await supabaseBrowser
           .from("app_membership_communities")
           .select("id,name,short_description,is_active")
@@ -42,7 +46,11 @@ export default function CommunityPage() {
             .eq("user_id", auth.user.id)
             .eq("status", "approved");
           if (membershipError) throw membershipError;
-          if (active) setApprovedIds((memberships ?? []).map(row => row.community_id));
+          if (active) {
+            const ids = (memberships ?? []).map(row => row.community_id);
+            setApprovedIds(ids);
+            setSelectedGroupId(current => current && ids.includes(current) ? current : ids[0] ?? null);
+          }
         }
       } catch {
         if (active) setError("Não foi possível carregar os grupos agora. Tente novamente.");
@@ -79,7 +87,8 @@ export default function CommunityPage() {
                   </Link>
                   {isMember && (
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16, borderTop: "1px solid #273449", paddingTop: 14 }}>
-                      <Link href={`/groups/${group.id}/inside`} style={linkStyle}>Feed e comunicados →</Link>
+                      <button type="button" onClick={() => setSelectedGroupId(group.id)} style={{ background: selectedGroupId === group.id ? "#1d4ed8" : "#1e293b", border: "1px solid #3b82f6", color: "#fff", borderRadius: 8, padding: "8px 12px", cursor: "pointer" }}>Ver feed aqui</button>
+                      <Link href={`/groups/${group.id}/inside`} style={linkStyle}>Todos os comunicados →</Link>
                       <Link href={`/groups/${group.id}/inside/performance`} style={linkStyle}>Meus treinos →</Link>
                     </div>
                   )}
@@ -98,7 +107,14 @@ export default function CommunityPage() {
       </section>
       <section style={{ ...panel, marginTop: 14 }}>
         <h2>Feed e comunicados</h2>
-        <p style={{ color: "#cbd5e1" }}>Use o atalho “Feed e comunicados” no seu grupo para consultar as publicações existentes. A incorporação do conteúdo diretamente nesta página ainda está pendente.</p>
+        {userId && selectedGroupId && approvedIds.includes(selectedGroupId) ? (
+          <>
+            <p style={{ color: "#cbd5e1" }}>Publicações do grupo selecionado, usando o feed já existente.</p>
+            <div style={{ color: "#111827", background: "#fff", borderRadius: 12, padding: 10 }}>
+              <CommunityFeed key={selectedGroupId} communityId={selectedGroupId} userId={userId} userName={null} mode="community" />
+            </div>
+          </>
+        ) : <p style={{ color: "#cbd5e1" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
       </section>
     </main>
   );
