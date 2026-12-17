@@ -11,13 +11,14 @@ type Community = {
   name: string | null;
   short_description: string | null;
   is_active: boolean;
+  created_by: string | null;
 };
 const panel: React.CSSProperties = { background: "#111827", border: "1px solid #273449", padding: 20, borderRadius: 18 };
 const linkStyle: React.CSSProperties = { color: "#93c5fd", fontWeight: 700 };
 
 export default function CommunityPage() {
   const [communities, setCommunities] = useState<Community[]>([]);
-  const [approvedIds, setApprovedIds] = useState<string[]>([]);
+  const [accessibleIds, setAccessibleIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [signedIn, setSignedIn] = useState(false);
@@ -35,7 +36,7 @@ export default function CommunityPage() {
         setUserId(auth.user?.id ?? null);
         const { data: groups, error: groupError } = await supabaseBrowser
           .from("app_membership_communities")
-          .select("id,name,short_description,is_active")
+          .select("id,name,short_description,is_active,created_by")
           .eq("is_active", true);
         if (groupError) throw groupError;
         if (!active) return;
@@ -45,11 +46,11 @@ export default function CommunityPage() {
             .from("app_membership_requests")
             .select("community_id")
             .eq("user_id", auth.user.id)
-            .eq("status", "approved");
+            .in("status", ["approved", "active"]);
           if (membershipError) throw membershipError;
           if (active) {
-            const ids = (memberships ?? []).map(row => row.community_id);
-            setApprovedIds(ids);
+            const ids = Array.from(new Set([...(memberships ?? []).map(row => row.community_id), ...((groups ?? []) as Community[]).filter(group => group.created_by === auth.user.id).map(group => group.id)]));
+            setAccessibleIds(ids);
             setSelectedGroupId(current => current && ids.includes(current) ? current : ids[0] ?? null);
           }
         }
@@ -77,7 +78,7 @@ export default function CommunityPage() {
         ) : (
           <div style={{ display: "grid", gap: 12 }}>
             {communities.map(group => {
-              const isMember = approvedIds.includes(group.id);
+              const isMember = accessibleIds.includes(group.id);
               return (
                 <article key={group.id} style={panel}>
                   <h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
@@ -101,16 +102,11 @@ export default function CommunityPage() {
         {!signedIn && !loading && <p style={{ color: "#cbd5e1" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
         <p style={{ marginTop: 16 }}><Link href="/groups" style={linkStyle}>Explorar todas as comunidades →</Link></p>
       </section>
-      <section style={{ ...panel, marginTop: 22 }}>
-        <h2>Meus treinos</h2>
-        <p style={{ color: "#cbd5e1" }}>Acesse o histórico e a performance pelo grupo do qual você participa, usando os atalhos acima. Seus registros permanecem preservados.</p>
-        <Link href="/groups" style={linkStyle}>Acessar grupos e treinos →</Link>
-      </section>
       <section style={{ ...panel, marginTop: 14 }}>
-        <h2>Feed e comunicados</h2>
-        {userId && selectedGroupId && approvedIds.includes(selectedGroupId) ? (
+        <h2>Atividades da comunidade</h2>
+        {userId && selectedGroupId && accessibleIds.includes(selectedGroupId) ? (
           <>
-            <p style={{ color: "#cbd5e1" }}>Publicações do grupo selecionado, usando o feed já existente.</p>
+            <p style={{ color: "#cbd5e1" }}>Treinos, comunicados e feed do grupo selecionado.</p>
             <CommunityActivityPanel communityId={selectedGroupId} userId={userId} />
             <div style={{ color: "#111827", background: "#fff", borderRadius: 12, padding: 10 }}>
               <CommunityFeed key={selectedGroupId} communityId={selectedGroupId} userId={userId} userName={null} mode="community" />
