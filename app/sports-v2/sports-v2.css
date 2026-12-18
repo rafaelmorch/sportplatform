@@ -665,112 +665,138 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
   stroke-width:1.75;
 }
 
-/* Home: energetic medium-blue banner with the horizontal top/bottom edges
-   feathered into white. Keep the official medal photography unchanged. */
-.sports-v2-home .sports-v2-race-art {
-  background:
-    linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 13%,rgba(255,255,255,0) 85%,#fff 100%),
-    linear-gradient(106deg,#d9eaf5 0%,#b0d3ea 42%,#76add7 76%,#5189b8 100%);
-  border:0;
-  color:#102f4b;
-  min-height:270px;
-  padding:26px 26px;
-  gap:10px;
+/* The approved Home banner is unchanged. Only the agenda event receives
+   a narrow, solid-blue highlight; the rest of the screen stays white. */
+.sports-v2-agenda-feature {
+  padding:12px 0 16px;
+  border-bottom:1px solid var(--sv2-border);
 }
-.sports-v2-home .sports-v2-race-art-copy h2 {
-  font-size:clamp(46px,7.8vw,82px);
-  line-height:.86;
-  margin:10px 0 14px;
-  color:#102e47;
+.sports-v2-agenda-feature-banner {
+  display:grid;
+  grid-template-columns:65px minmax(0,1fr) 30px;
+  align-items:center;
+  padding:14px 17px;
+  gap:15px;
+  color:#fff;
+  background:#286298;
+  border-left:4px solid #b8f527;
 }
-.sports-v2-home .sports-v2-race-art-copy h2 em { color:#102e47; }
-.sports-v2-home .sports-v2-race-art-copy h2 em::after {
-  background:#b8f527;
-  height:24%;
+.sports-v2-agenda-feature-date {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:0 13px 0 0;
+  border-right:1px solid rgba(255,255,255,.38);
+  text-align:center;
 }
-.sports-v2-home .sports-v2-race-brand {
-  color:#174c80;
-  font-size:clamp(10px,2vw,15px);
-  letter-spacing:.005em;
-}
-.sports-v2-home .sports-v2-race-date {
-  border:1px solid #487ba2;
-  color:#123753;
-  padding:6px 8px;
-  font-size:11px;
-  background:rgba(255,255,255,.25);
-}
-.sports-v2-home .sports-v2-race-art figure {
-  max-width:520px;
-}
-.sports-v2-home .sports-v2-race-art figure img {
-  box-shadow:0 5px 12px rgba(22,60,92,.12);
-}
-.sports-v2-home .sports-v2-race-art figcaption {
-  color:#123753;
-  font-size:10px;
-  font-weight:600;
-  margin-top:5px;
-}
-.sports-v2-home .sports-v2-race-body { padding-top:12px; }
-
-/* Ranking: machined blue-steel panel. A small beveled edge and a recessed
-   metric strip create depth while keeping the screen light and rectangular. */
-.sports-v2-rank-summary.sports-v2-performance {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background: linear-gradient(145deg,#e6f1f9 0%,#c4dfee 40%,#9ec7e3 100%);
-  color:#112f49;
-  border:0;
-  border-top:1px solid #f4fbff;
-  border-bottom:2px solid #88aec9;
-  border-radius:0;
-  box-shadow:
-    inset 0 2px 1px rgba(255,255,255,.8),
-    inset 0 -2px 5px rgba(31,81,119,.15),
-    0 7px 15px rgba(30,76,113,.12);
-}
-.sports-v2-performance::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(115deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 45%,rgba(255,255,255,.10) 65%,rgba(255,255,255,0) 100%);
-  z-index:-1;
-  pointer-events:none;
-}
-.sports-v2-performance .sports-v2-rank-top { color:#174c80; }
-.sports-v2-performance .sports-v2-rank-top h2 { color:#102e47; font-weight:700; }
-.sports-v2-performance .sports-v2-rank-caption { color:#365a76; }
-.sports-v2-performance .sports-v2-rank-metrics {
-  background:linear-gradient(180deg,rgba(37,86,130,.105),rgba(255,255,255,.25));
-  box-shadow:inset 0 1px 3px rgba(20,66,104,.17),0 1px 0 rgba(255,255,255,.45);
-  margin:17px 0 10px;
-}
-.sports-v2-performance .sports-v2-rank-metrics div { padding:13px 15px; }
-.sports-v2-performance .sports-v2-rank-metrics div + div { border-left:1px solid rgba(44,88,119,.24); }
-.sports-v2-performance .sports-v2-rank-metrics span { color:#365a76; font-weight:600; font-size:12px; }
-.sports-v2-performance .sports-v2-rank-metrics strong {
-  color:#143e64;
-  font-size:clamp(37px,8vw,46px);
+.sports-v2-agenda-feature-date strong {
+  font-size:32px;
   line-height:1;
   font-weight:700;
-  text-shadow:0 1px 0 rgba(255,255,255,.65);
+  letter-spacing:-.055em;
 }
-.sports-v2-performance > p { color:#34566f; font-size:11px; }
+.sports-v2-agenda-feature-date span {
+  margin-top:4px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.07em;
+}
+.sports-v2-agenda-feature-title {
+  min-width:0;
+}
+.sports-v2-agenda-feature-title a {
+  display:inline-block;
+  color:#fff;
+  text-decoration:none;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.23;
+  letter-spacing:-.035em;
+}
+.sports-v2-agenda-feature-title p {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:6px 0 0;
+  color:#f1f6fb;
+  font-size:12px;
+  line-height:1.3;
+}
+.sports-v2-agenda-feature-title p svg { flex-shrink:0; }
+.sports-v2-agenda-feature-title p svg:nth-of-type(2) { margin-left:6px; }
+.sports-v2-agenda-feature-arrow { color:white; text-decoration:none; align-self:center; display:grid; place-items:center; min-height:40px; }
+.sports-v2-agenda-feature-body {
+  padding:14px 0 0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:16px;
+}
+.sports-v2-agenda-feature-body .sports-v2-agenda-side { min-width:120px; }
+.sports-v2-agenda-feature-body .sports-v2-agenda-registration { margin-top:8px; }
+.sports-v2-agenda-feature-body .sports-v2-agenda-action { min-height:39px; }
 @media (max-width:640px) {
-  .sports-v2-home .sports-v2-race-art {
-    min-height:192px;
-    padding:19px var(--sv2-gutter);
-    gap:5px;
-    grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);
-  }
-  .sports-v2-home .sports-v2-race-art-copy h2 {
-    font-size:clamp(38px,10.8vw,64px);
-    margin:8px 0 10px;
-  }
-  .sports-v2-home .sports-v2-race-brand { font-size:clamp(9px,2.6vw,12px); }
-  .sports-v2-home .sports-v2-race-art figcaption { font-size:8px; }
-  .sports-v2-home .sports-v2-race-date { font-size:10px; padding:5px 7px; }
-  .sports-v2-performance .sports-v2-rank-metrics div { padding:12px 14px; }
+  .sports-v2-agenda-feature-banner { grid-template-columns:49px minmax(0,1fr) 23px; padding:13px 10px; gap:10px; }
+  .sports-v2-agenda-feature-date { padding-right:10px; }
+  .sports-v2-agenda-feature-date strong { font-size:27px; }
+  .sports-v2-agenda-feature-title a { font-size:16px; }
+  .sports-v2-agenda-feature-title p { font-size:11px; }
+  .sports-v2-agenda-feature-body { grid-template-columns:1fr; gap:10px; }
+  .sports-v2-agenda-feature-body .sports-v2-agenda-side { grid-column:auto; width:100%; display:flex; flex-wrap:wrap; }
+  .sports-v2-agenda-feature-body .sports-v2-agenda-action { margin-left:auto; }
 }
+
+/* Ranking: restrained white dashboard, a single blue accent and flat
+   typographic metrics. No gradients, metallic gloss, shadows or 3D effects. */
+.sports-v2-rank-summary.sports-v2-performance {
+  box-shadow:none;
+  background:#fff;
+  color:#102033;
+  border:0;
+  border-top:3px solid #286298;
+  border-bottom:1px solid #cbd5df;
+  border-radius:0;
+  padding:17px 0;
+  margin-left:0;
+  margin-right:0;
+  width:100%;
+}
+.sports-v2-performance .sports-v2-rank-top {
+  color:#286298;
+  align-items:flex-start;
+}
+.sports-v2-performance .sports-v2-rank-top h2 {
+  color:#102033;
+  font-size:19px;
+  font-weight:700;
+}
+.sports-v2-performance .sports-v2-rank-caption { color:#536476; font-weight:500; }
+.sports-v2-performance .sports-v2-rank-metrics {
+  background:#f3f5f7;
+  margin:17px 0 12px;
+  box-shadow:none;
+  border-top:1px solid #dbe2e8;
+  border-bottom:1px solid #dbe2e8;
+}
+.sports-v2-performance .sports-v2-rank-metrics div {
+  padding:16px 15px;
+  min-height:94px;
+  box-shadow:none;
+}
+.sports-v2-performance .sports-v2-rank-metrics div + div { border-left:1px solid #d2dbe3; }
+.sports-v2-performance .sports-v2-rank-metrics span {
+  font-size:11px;
+  color:#506176;
+  font-weight:600;
+}
+.sports-v2-performance .sports-v2-rank-metrics strong {
+  color:#286298;
+  font-size:42px;
+  line-height:1.05;
+  font-weight:700;
+  text-shadow:none;
+  font-variant-numeric:tabular-nums;
+}
+.sports-v2-performance > p { color:#506176; margin:12px 0 0; font-size:11px; }

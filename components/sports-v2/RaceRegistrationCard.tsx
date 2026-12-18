@@ -56,11 +56,17 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
   const action = status === "paid" || status === "processing" ? "Minha inscrição" : paymentEnabled === true ? "Inscreva-se" : paymentEnabled === false ? "Pré-inscrição" : "Ver inscrição";
   if (variant === "agenda") {
     return (
-      <article className="sports-v2-agenda-row">
-        <div className="sports-v2-agenda-date" aria-label="3 de janeiro de 2027"><strong>03</strong><span>JAN</span></div>
+      <article className="sports-v2-agenda-feature">
+        <header className="sports-v2-agenda-feature-banner">
+          <div className="sports-v2-agenda-feature-date" aria-label="3 de janeiro de 2027"><strong>03</strong><span>JAN</span></div>
+          <div className="sports-v2-agenda-feature-title">
+            <Link href={race2027.detailPath}>{race2027.title}</Link>
+            <p><Clock3 size={14} strokeWidth={1.7}/> 8h30 <MapPin size={14} strokeWidth={1.7}/> Windermere, FL</p>
+          </div>
+          <Link href={race2027.detailPath} aria-label="Detalhes da corrida" className="sports-v2-agenda-feature-arrow"><ArrowUpRight size={21} strokeWidth={1.7}/></Link>
+        </header>
+        <div className="sports-v2-agenda-feature-body">
         <div className="sports-v2-agenda-info">
-          <Link href={race2027.detailPath} className="sports-v2-agenda-title">{race2027.title}</Link>
-          <p className="sports-v2-agenda-meta"><Clock3 size={14}/> 8h30 <MapPin size={14}/> Windermere, FL</p>
           <div className="sports-v2-race-types"><span><MapIcon size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Presencial</span><span><MonitorSmartphone size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Virtual</span></div>
           <div className="sports-v2-agenda-registration" role="status">
             {status === "paid" ? <CheckCircle2 size={15}/> : <Ticket size={15}/>}
@@ -71,6 +77,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
           <strong>US$ 89,90</strong><small>Imposto incluído</small>
           <Link href={race2027.registrationPath} className="sports-v2-agenda-action">{action}<ArrowUpRight size={15}/></Link>
           {paymentEnabled === false && status !== "paid" && status !== "processing" && <small>Pagamento em breve</small>}
+        </div>
         </div>
       </article>
     );
