@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { CircleUserRound, Share2 } from "lucide-react";
+import { UserRound, Network } from "lucide-react";
 import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
@@ -19,10 +19,10 @@ export default function SportsV2Layout({ children }: { children: ReactNode }) {
           </Link>
           <div className="sports-v2-header-actions">
             <Link href="/sports-v2/referrals" aria-label="Minhas Indicações">
-              <Share2 size={19} strokeWidth={1.8} /><span>Indicações</span>
+              <Network size={19} strokeWidth={1.8} /><span>Indicações</span>
             </Link>
             <Link href="/profile" aria-label="Meu Perfil">
-              <CircleUserRound size={21} strokeWidth={1.8} /><span>Perfil</span>
+              <UserRound size={21} strokeWidth={1.8} /><span>Perfil</span>
             </Link>
           </div>
         </div>

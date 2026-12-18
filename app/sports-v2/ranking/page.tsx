@@ -2,16 +2,16 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Trophy, Medal, ArrowRight, LockKeyhole, CheckCircle2 } from "lucide-react";
+import { ChartNoAxesColumnIncreasing, Medal, ArrowRight, LockKeyhole, CheckCircle2 } from "lucide-react";
 import { VERIFIED_EVENT_POINTS } from "@/lib/sports-v2-ranking";
 
 type Period = "month" | "all";
 const levels = [
-  { name: "Iniciante", min: 0, color: "#64748b", bg: "#f1f5f9" },
-  { name: "Bronze", min: 100, color: "#a15b2b", bg: "#f9eee4" },
-  { name: "Prata", min: 300, color: "#64748b", bg: "#eef2f6" },
-  { name: "Ouro", min: 600, color: "#967015", bg: "#fff5d5" },
-  { name: "Diamante", min: 1000, color: "#10748c", bg: "#e4f5fa" },
+  { name: "Iniciante", min: 0, color: "#d6e1eb" },
+  { name: "Bronze", min: 100, color: "#df9858" },
+  { name: "Prata", min: 300, color: "#d9e5ef" },
+  { name: "Ouro", min: 600, color: "#f5cd65" },
+  { name: "Diamante", min: 1000, color: "#79dfff" },
 ];
 
 export default function Ranking() {
@@ -22,13 +22,13 @@ export default function Ranking() {
 
   return (
     <main>
-      <div className="sports-v2-page-heading"><div><h1>Ranking</h1><p>Cada participação conta.</p></div><span className="sports-v2-icon-box tone-green"><Trophy size={24}/></span></div>
+      <div className="sports-v2-page-heading"><div><h1>Ranking</h1><p>Cada participação conta.</p></div><span className="sports-v2-icon-box tone-green"><ChartNoAxesColumnIncreasing size={24}/></span></div>
       <div role="group" aria-label="Período do ranking" className="sports-v2-segments">
         <button type="button" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>Este mês</button>
         <button type="button" aria-pressed={period === "all"} onClick={() => setPeriod("all")}>Geral</button>
       </div>
       <section className="sports-v2-rank-summary">
-        <div className="sports-v2-rank-top"><div><p className="sports-v2-rank-caption">{periodName}</p><h2>Sua classificação</h2></div><Trophy size={34} strokeWidth={1.4}/></div>
+        <div className="sports-v2-rank-top"><div><p className="sports-v2-rank-caption">{periodName}</p><h2>Sua classificação</h2></div><ChartNoAxesColumnIncreasing size={34} strokeWidth={1.65}/></div>
         <div className="sports-v2-rank-metrics"><div><span>Posição</span><strong>—</strong></div><div><span>Pontos</span><strong>—</strong></div></div>
         <p>Os resultados aparecem depois da validação das participações.</p>
       </section>
@@ -53,7 +53,7 @@ export default function Ranking() {
         <div className="sports-v2-section-heading"><h2>Níveis de conquista</h2></div>
         <div className="sports-v2-card sports-v2-levels">
           {levels.map(level => <div key={level.name} className="sports-v2-level">
-            <span className="sports-v2-icon-box" style={{background:level.bg,color:level.color}}><Medal size={20}/></span>
+            <span className="sports-v2-icon-box" style={{color:level.color}}><Medal size={20}/></span>
             <strong>{level.name}</strong><span>{level.min}+ pts</span><LockKeyhole size={15} aria-hidden="true"/>
           </div>)}
         </div>

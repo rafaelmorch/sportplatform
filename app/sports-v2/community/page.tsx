@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { UsersRound, ArrowRight, MessageCircle, Activity, Megaphone } from "lucide-react";
+import { Users, ArrowRight, MessageCircle, Activity, Megaphone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import CommunityFeed from "@/components/membership/CommunityFeed";
@@ -69,7 +69,7 @@ export default function CommunityPage() {
 
   return (
     <main style={{ paddingBottom: 26 }}>
-      <div className="sports-v2-page-heading"><div><h1>Comunidade</h1><p>Corra junto, compartilhe e evolua.</p></div><span className="sports-v2-icon-box tone-green"><UsersRound size={24}/></span></div>
+      <div className="sports-v2-page-heading"><div><h1>Comunidade</h1><p>Corra junto, compartilhe e evolua.</p></div><span className="sports-v2-icon-box tone-green"><Users size={24}/></span></div>
       <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Grupos</h2><Link href="/groups" className="sports-v2-link">Explorar <ArrowRight size={15}/></Link></div>
         {loading ? <p role="status">Carregando grupos...</p> : error ? (
           <div className="sports-v2-card"><p role="alert">{error}</p></div>
@@ -85,7 +85,7 @@ export default function CommunityPage() {
                   {image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={image} alt={group.name || "Grupo"} className="sports-v2-group-image" loading="lazy" />
-                  ) : <div className="sports-v2-group-placeholder"><UsersRound size={34} strokeWidth={1.5}/></div>}
+                  ) : <div className="sports-v2-group-placeholder"><Users size={34} strokeWidth={1.5}/></div>}
                   <div className="sports-v2-group-body"><h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
                   {group.short_description && <p style={{ color: "#64748b" }}>{group.short_description}</p>}
                   <p style={{ fontSize: 12, color: "#64748b" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>

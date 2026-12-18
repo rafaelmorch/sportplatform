@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Trophy, UsersRound, Watch, Sparkles } from "lucide-react";
+import { ArrowRight, ChartNoAxesColumnIncreasing, Users, Watch, Cpu } from "lucide-react";
 import { getUpcomingSportsEvents, raceIsUpcoming } from "@/lib/sports-v2-events";
 import RaceRegistrationCard from "@/components/sports-v2/RaceRegistrationCard";
 import CatalogEventCard from "@/components/sports-v2/CatalogEventCard";
@@ -26,16 +26,16 @@ export default async function SportsHome() {
         <div className="sports-v2-section-heading"><h2>Sua experiência</h2></div>
         <div className="sports-v2-quick-grid">
           <Link href="/sports-v2/ranking" className="sports-v2-quick-card">
-            <span className="sports-v2-icon-box tone-green"><Trophy size={23} strokeWidth={1.7} /></span><div><strong>Ranking</strong><small>Acompanhe seus pontos</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
+            <span className="sports-v2-icon-box tone-green"><ChartNoAxesColumnIncreasing size={23} strokeWidth={1.7} /></span><div><strong>Ranking</strong><small>Acompanhe seus pontos</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/sports-v2/community" className="sports-v2-quick-card">
-            <span className="sports-v2-icon-box tone-blue"><UsersRound size={23} strokeWidth={1.7} /></span><div><strong>Comunidade</strong><small>Grupos e feed</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
+            <span className="sports-v2-icon-box tone-blue"><Users size={23} strokeWidth={1.7} /></span><div><strong>Comunidade</strong><small>Grupos e feed</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/integrations" className="sports-v2-quick-card">
             <span className="sports-v2-icon-box tone-blue"><Watch size={23} strokeWidth={1.7} /></span><div><strong>Meus dispositivos</strong><small>Conecte seu relógio</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/performance-ai" className="sports-v2-quick-card">
-            <span className="sports-v2-icon-box tone-gold"><Sparkles size={23} strokeWidth={1.7} /></span><div><strong>PS AI Coach</strong><small>Seu plano de corrida</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
+            <span className="sports-v2-icon-box tone-gold"><Cpu size={23} strokeWidth={1.7} /></span><div><strong>PS AI Coach</strong><small>Seu plano de corrida</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
         </div>
       </section>

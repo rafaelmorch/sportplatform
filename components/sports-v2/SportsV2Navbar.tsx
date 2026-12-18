@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, CalendarDays, Trophy, UsersRound, Sparkles } from "lucide-react";
+import { House, CalendarDays, ChartNoAxesColumnIncreasing, Users, Cpu } from "lucide-react";
 
 const tabs = [
   { label: "Início", href: "/sports-v2", icon: House },
   { label: "Eventos", href: "/sports-v2/events", icon: CalendarDays },
-  { label: "Ranking", href: "/sports-v2/ranking", icon: Trophy },
-  { label: "Comunidade", href: "/sports-v2/community", icon: UsersRound },
-  { label: "PS AI Coach", href: "/performance-ai", icon: Sparkles, coach: true },
+  { label: "Ranking", href: "/sports-v2/ranking", icon: ChartNoAxesColumnIncreasing },
+  { label: "Comunidade", href: "/sports-v2/community", icon: Users },
+  { label: "PS AI Coach", href: "/performance-ai", icon: Cpu, coach: true },
 ];
 
 export default function SportsV2Navbar() {
@@ -22,7 +22,7 @@ export default function SportsV2Navbar() {
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}
               className={`sports-v2-tab${coach ? " sports-v2-tab-coach" : ""}`}>
-              <Icon size={23} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
+              <Icon size={23} strokeWidth={active ? 2 : 1.65} aria-hidden="true" />
               <span>{label}</span>
             </Link>
           );

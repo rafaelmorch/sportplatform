@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Share2, UsersRound, Ticket, Wallet, ArrowRight } from "lucide-react";
+import { Network, Users, Ticket, Wallet, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
@@ -49,14 +49,14 @@ export default function ReferralsPage() {
 
   return (
     <main>
-      <div className="sports-v2-page-heading"><div><h1>Minhas indicações</h1><p>Acompanhe sua rede de indicações dos eventos.</p></div><span className="sports-v2-icon-box tone-green"><Share2 size={23}/></span></div>
+      <div className="sports-v2-page-heading"><div><h1>Minhas indicações</h1><p>Acompanhe sua rede de indicações dos eventos.</p></div><span className="sports-v2-icon-box tone-green"><Network size={23}/></span></div>
       {state === "loading" && <div className="sports-v2-card" role="status">Verificando sua conta…</div>}
       {state === "error" && <div className="sports-v2-card" role="alert">Não foi possível verificar sua conta. Tente novamente.</div>}
-      {state === "signed-out" && <section className="sports-v2-card sports-v2-empty"><span className="sports-v2-icon-box tone-green"><UsersRound size={26}/></span><h2>Sua rede em um só lugar</h2><p>Entre para acompanhar suas indicações e inscrições atribuídas.</p><Link href="/login" className="sports-v2-primary">Entrar <ArrowRight size={16}/></Link></section>}
+      {state === "signed-out" && <section className="sports-v2-card sports-v2-empty"><span className="sports-v2-icon-box tone-green"><Users size={26}/></span><h2>Sua rede em um só lugar</h2><p>Entre para acompanhar suas indicações e inscrições atribuídas.</p><Link href="/login" className="sports-v2-primary">Entrar <ArrowRight size={16}/></Link></section>}
       {state === "ready" && (
         <>
           <section className="sports-v2-rank-summary">
-            <div className="sports-v2-rank-top"><div><p className="sports-v2-rank-caption">Minha rede</p><h2>{name || "Indicações"}</h2></div><UsersRound size={34} strokeWidth={1.4}/></div>
+            <div className="sports-v2-rank-top"><div><p className="sports-v2-rank-caption">Minha rede</p><h2>{name || "Indicações"}</h2></div><Users size={34} strokeWidth={1.4}/></div>
             <div className="sports-v2-rank-metrics"><div><span>Indicações diretas</span><strong>{summary?.direct ?? "—"}</strong></div><div><span>Inscrições confirmadas</span><strong>{summary?.confirmed ?? "—"}</strong></div></div>
             <p>{summary ? `Pendentes: ${summary.pending}` : "Dados da rede ainda indisponíveis."}</p>
           </section>
