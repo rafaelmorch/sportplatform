@@ -9,7 +9,7 @@ import { race2027 } from "@/lib/sports-v2-events";
 type Status = "loading" | "signed-out" | "unregistered" | "interest" | "paid" | "processing" | "error";
 type Mode = "presencial" | "virtual" | null;
 
-export default function RaceRegistrationCard() {
+export default function RaceRegistrationCard({ variant = "featured" }: { variant?: "featured" | "agenda" }) {
   const [status, setStatus] = useState<Status>("loading");
   const [mode, setMode] = useState<Mode>(null);
   const [paymentEnabled, setPaymentEnabled] = useState<boolean | null>(null);
@@ -54,6 +54,28 @@ export default function RaceRegistrationCard() {
     error: "Status indisponível",
   };
   const action = status === "paid" || status === "processing" ? "Minha inscrição" : paymentEnabled === true ? "Inscreva-se" : paymentEnabled === false ? "Pré-inscrição" : "Ver inscrição";
+  if (variant === "agenda") {
+    return (
+      <article className="sports-v2-agenda-row">
+        <div className="sports-v2-agenda-date" aria-label="3 de janeiro de 2027"><strong>03</strong><span>JAN</span></div>
+        <div className="sports-v2-agenda-info">
+          <Link href={race2027.detailPath} className="sports-v2-agenda-title">{race2027.title}</Link>
+          <p className="sports-v2-agenda-meta"><Clock3 size={14}/> 8h30 <MapPin size={14}/> Windermere, FL</p>
+          <div className="sports-v2-race-types"><span><MapPin size={13}/> Presencial</span><span><Globe2 size={13}/> Virtual</span></div>
+          <div className="sports-v2-agenda-registration" role="status">
+            {status === "paid" ? <CheckCircle2 size={15}/> : <Ticket size={15}/>}
+            <span>{statusText[status]}{mode ? ` · ${mode}` : ""}</span>
+          </div>
+        </div>
+        <div className="sports-v2-agenda-side">
+          <strong>US$ 89,90</strong><small>Imposto incluído</small>
+          <Link href={race2027.registrationPath} className="sports-v2-agenda-action">{action}<ArrowUpRight size={15}/></Link>
+          {paymentEnabled === false && status !== "paid" && status !== "processing" && <small>Pagamento em breve</small>}
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="sports-v2-race">
       <div className="sports-v2-race-art">
@@ -72,7 +94,6 @@ export default function RaceRegistrationCard() {
         <div className="sports-v2-race-details">
           <div>
             <div className="sports-v2-race-types"><span><MapPin size={13} /> Presencial</span><span><Globe2 size={13} /> Virtual</span></div>
-            <h3>Platform Sports Run 2027</h3>
             <p><CalendarDays size={16} /> 3 de janeiro de 2027 <Clock3 size={15} /> 8h30</p>
             <p><MapPin size={16} /> Lakeside Village Park, Windermere</p>
           </div>

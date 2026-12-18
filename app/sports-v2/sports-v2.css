@@ -460,3 +460,169 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
   .sports-v2-brand img { width: 146px; }
   .sports-v2-header-actions { gap: 10px; }
 }
+
+/* Home: light editorial artwork. Keep the original medal photograph as media,
+   rather than extending its dark background across the full banner. */
+.sports-v2-home .sports-v2-race-art {
+  color: #112b40;
+  background: linear-gradient(108deg, #eef5f8 0%, #f6f9fa 48%, #fff 100%);
+  border-top: 1px solid #e1e8ed;
+  border-bottom: 1px solid #e1e8ed;
+}
+.sports-v2-home .sports-v2-race-art::before {
+  background-image: none;
+  opacity: 0;
+}
+.sports-v2-home .sports-v2-race-art-copy { padding-left: 2px; }
+.sports-v2-home .sports-v2-race-brand {
+  color: #31586c;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.sports-v2-home .sports-v2-race-art-copy h2 {
+  color: #102033;
+  font-weight: 900;
+  letter-spacing: -.08em;
+}
+.sports-v2-home .sports-v2-race-art-copy h2 em {
+  color: #102033;
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+}
+.sports-v2-home .sports-v2-race-art-copy h2 em::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 27%;
+  bottom: 0;
+  background: #b8f527;
+  z-index: -1;
+}
+.sports-v2-home .sports-v2-race-date {
+  color: #102033;
+  background: transparent;
+  border: 1px solid #7891a2;
+  border-radius: 2px;
+  padding: 7px 9px;
+}
+.sports-v2-home .sports-v2-race-art figure {
+  max-width: 570px;
+  justify-self: end;
+  width: 100%;
+}
+.sports-v2-home .sports-v2-race-art figure img {
+  filter: none;
+  border-radius: 2px;
+  display: block;
+  box-shadow: 0 4px 16px rgba(16,32,51,.08);
+}
+.sports-v2-home .sports-v2-race-art figcaption {
+  color: #556b7c;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.sports-v2-home .sports-v2-race-body { padding-top: 17px; }
+.sports-v2-home .sports-v2-race-details { align-items: center; }
+
+/* Events: a chronological agenda, not a second home banner. */
+.sports-v2-agenda-heading > svg { color:#102033; flex-shrink:0; }
+.sports-v2-agenda { margin-top: 12px; }
+.sports-v2-agenda-month { margin-bottom: 22px; }
+.sports-v2-agenda-month h2 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: capitalize;
+  color: #102033;
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 2px solid #102033;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sports-v2-agenda-month h2::before { content:""; display:block; background:#a7dd1b; width:4px; height:15px; flex-shrink:0; }
+.sports-v2-agenda-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0,1fr) minmax(110px,auto);
+  gap: 20px;
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--sv2-border);
+}
+.sports-v2-agenda-date {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:67px;
+  border-left:3px solid #a7dd1b;
+  background:#f1f5f7;
+  color:#102033;
+  text-align:center;
+  padding:8px 4px;
+}
+.sports-v2-agenda-date strong { font-size:31px; font-weight:700; letter-spacing:-.055em; line-height:1; }
+.sports-v2-agenda-date span { margin-top:5px; font-size:10px; font-weight:700; letter-spacing:.065em; }
+.sports-v2-agenda-info { min-width:0; }
+.sports-v2-agenda-title { display: inline-block; color:#102033; font-size:18px; font-weight:700; letter-spacing:-.035em; line-height:1.25; text-decoration:none; }
+.sports-v2-agenda-meta { display:flex; align-items:center; gap:5px; flex-wrap:wrap; color:var(--sv2-muted); font-size:12px; margin:7px 0 8px; }
+.sports-v2-agenda-meta svg { flex-shrink:0; color:#325777; }
+.sports-v2-agenda-meta svg:nth-of-type(2) { margin-left:7px; }
+.sports-v2-agenda-info .sports-v2-race-types { margin-bottom:8px; gap:5px; }
+.sports-v2-agenda-info .sports-v2-race-types span { padding:3px 6px; font-size:10px; }
+.sports-v2-agenda-registration { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:500; color:#506176; }
+.sports-v2-agenda-registration svg { flex-shrink:0; }
+.sports-v2-agenda-side { display:flex; flex-direction:column; align-items:flex-end; text-align:right; gap:4px; }
+.sports-v2-agenda-side > strong { color:#102033; font-size:16px; line-height:1.3; white-space:nowrap; }
+.sports-v2-agenda-side > small { font-size:10px; line-height:1.3; color:#506176; }
+.sports-v2-agenda-action {
+  text-decoration:none;
+  background:#b8f527;
+  color:#102033;
+  min-height:36px;
+  border-radius:2px;
+  margin:7px 0 2px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:700;
+  padding:7px 10px;
+  white-space:nowrap;
+}
+.sports-v2-participation-list > div { display:flex; align-items:flex-start; gap:14px; border-bottom:1px solid var(--sv2-border); padding:14px 0; }
+.sports-v2-participation-list > div > svg { color:#102033; flex-shrink:0; }
+.sports-v2-participation-list h3 { font-size:14px; margin:0 0 3px; font-weight:700; }
+.sports-v2-participation-list p { color:var(--sv2-muted); font-size:12px; margin:0; }
+.sports-v2-participation-list .sports-v2-link { margin-top:6px; }
+@media (max-width:640px) {
+  .sports-v2-home .sports-v2-race-art { padding: 20px var(--sv2-gutter); min-height:202px; }
+  .sports-v2-home .sports-v2-race-art figcaption { font-size:8px; margin-top:5px; }
+  .sports-v2-home .sports-v2-race-art-copy h2 { font-size:clamp(43px,12vw,72px); }
+  .sports-v2-home .sports-v2-race-art-copy { padding-left:0; }
+  .sports-v2-agenda-row {
+    grid-template-columns: 48px minmax(0,1fr);
+    gap:10px 12px;
+    padding:17px 0;
+  }
+  .sports-v2-agenda-date { grid-row:1 / 3; min-height:60px; }
+  .sports-v2-agenda-date strong { font-size:26px; }
+  .sports-v2-agenda-title { font-size:16px; }
+  .sports-v2-agenda-side {
+    grid-column:2;
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    text-align:left;
+    gap:5px 7px;
+  }
+  .sports-v2-agenda-side > strong { font-size:14px; }
+  .sports-v2-agenda-side .sports-v2-agenda-action { margin:0 0 0 auto; }
+  .sports-v2-agenda-side > small:last-child { width:100%; }
+}

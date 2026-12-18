@@ -11,13 +11,13 @@ export default async function SportsHome() {
     <main className="sports-v2-home">
       <div className="sports-v2-page-heading">
         <div><h1>Próximo desafio</h1><p>Escolha sua corrida. Conquiste sua medalha.</p></div>
-        <Link href="/sports-v2/events" className="sports-v2-link">Eventos <ArrowRight size={16} /></Link>
+        <Link href="/sports-v2/events" className="sports-v2-link">Ver agenda <ArrowRight size={16} /></Link>
       </div>
       {featured && <RaceRegistrationCard />}
       {events && events.length > 0 && (
         <section className="sports-v2-section">
           <div className="sports-v2-section-heading"><h2>{featured ? "Mais eventos" : "Próximos eventos"}</h2><Link href="/sports-v2/events" className="sports-v2-link">Ver todos <ArrowRight size={15} /></Link></div>
-          <div className="sports-v2-event-list">{events.map(event => <CatalogEventCard key={event.id} event={event} />)}</div>
+          <div className="sports-v2-event-list">{events.slice(0, 3).map(event => <CatalogEventCard key={event.id} event={event} />)}</div>
         </section>
       )}
       {!featured && (!events || events.length === 0) && <section className="sports-v2-card"><p>{events ? "Novos eventos em breve." : "Não foi possível consultar os eventos agora."}</p></section>}
