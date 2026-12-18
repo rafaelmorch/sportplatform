@@ -68,7 +68,7 @@ export default function CommunityPage() {
   }, []);
 
   return (
-    <main style={{ paddingBottom: 26 }}>
+    <main className="sports-v2-community" style={{ paddingBottom: 26 }}>
       <div className="sports-v2-page-heading"><div><h1>Comunidade</h1><p>Corra junto, compartilhe e evolua.</p></div><span className="sports-v2-icon-box tone-green"><Users size={24}/></span></div>
       <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Grupos</h2><Link href="/groups" className="sports-v2-link">Explorar <ArrowRight size={15}/></Link></div>
         {loading ? <p role="status">Carregando grupos...</p> : error ? (

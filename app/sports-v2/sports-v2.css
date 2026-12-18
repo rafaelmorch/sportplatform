@@ -800,3 +800,113 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
   font-variant-numeric:tabular-nums;
 }
 .sports-v2-performance > p { color:#506176; margin:12px 0 0; font-size:11px; }
+
+
+/* Flat section bands: give related information a shared surface and use
+   restrained steel neutrals instead of decorative cards or bright pastels.
+   The approved artwork, solid event banner and icon styling stay unchanged. */
+.sports-v2-shell {
+  --sv2-section-surface: #edf0f2;
+  --sv2-section-edge: #bfccd4;
+  --sv2-section-rule: #97a9b6;
+}
+:is(.sports-v2-home,.sports-v2-events,.sports-v2-ranking,.sports-v2-community) > .sports-v2-section {
+  margin: 24px calc(-1 * var(--sv2-gutter)) 0;
+  padding: 18px var(--sv2-gutter) 18px;
+  background: #fff;
+  border-top: 2px solid var(--sv2-section-edge);
+  border-bottom: 1px solid var(--sv2-section-edge);
+}
+:is(.sports-v2-home,.sports-v2-ranking,.sports-v2-community) > .sports-v2-section:nth-of-type(odd) {
+  background: var(--sv2-section-surface);
+}
+:is(.sports-v2-home,.sports-v2-events,.sports-v2-ranking,.sports-v2-community) > .sports-v2-section > .sports-v2-section-heading {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #c2cdd4;
+}
+:is(.sports-v2-home,.sports-v2-events,.sports-v2-ranking,.sports-v2-community) > .sports-v2-section > .sports-v2-section-heading h2 {
+  color: #163954;
+}
+.sports-v2-home .sports-v2-race-body {
+  background: var(--sv2-section-surface);
+  padding: 17px var(--sv2-gutter) 0;
+  border-bottom: 1px solid var(--sv2-section-edge);
+}
+.sports-v2-home .sports-v2-race-bottom {
+  border-top-color: #c2cdd4;
+  border-bottom: 0;
+  margin-top: 14px;
+}
+
+/* A month is one uninterrupted editorial band. The date/title banner,
+   modalities, registration state and price/CTA belong to the same event.
+   Close the band before starting the separate general Modalidades section. */
+.sports-v2-events .sports-v2-agenda-month {
+  background: #e5eaee;
+  margin: 0 calc(-1 * var(--sv2-gutter)) 22px;
+  border-bottom: 2px solid var(--sv2-section-rule);
+}
+.sports-v2-events .sports-v2-agenda-month h2 {
+  background: #dce4e9;
+  padding: 12px var(--sv2-gutter);
+  border-bottom: 1px solid #a9bac5;
+  color: #163954;
+}
+.sports-v2-events .sports-v2-agenda-feature {
+  padding: 0;
+  border-bottom: 0;
+}
+.sports-v2-events .sports-v2-agenda-feature-banner {
+  margin: 0;
+  padding-inline: var(--sv2-gutter);
+}
+.sports-v2-events .sports-v2-agenda-feature-body {
+  background: #e5eaee;
+  padding: 16px var(--sv2-gutter) 18px;
+}
+.sports-v2-events .sports-v2-agenda-feature + :is(.sports-v2-agenda-feature,.sports-v2-agenda-row),
+.sports-v2-events .sports-v2-agenda-row + :is(.sports-v2-agenda-feature,.sports-v2-agenda-row) {
+  border-top: 2px solid #b7c4cd;
+}
+.sports-v2-events .sports-v2-agenda-row {
+  padding-inline: var(--sv2-gutter);
+  border-bottom: 0;
+}
+.sports-v2-events .sports-v2-agenda-date {
+  background: #d4dfe6;
+}
+.sports-v2-events > .sports-v2-section {
+  margin-top: 28px;
+  border-top: 2px solid #97a9b6;
+}
+.sports-v2-events .sports-v2-participation-list > div:last-child {
+  border-bottom: 0;
+}
+
+/* Keep the ranking light and give the personal metrics a distinct surface. */
+.sports-v2-ranking .sports-v2-rank-summary.sports-v2-performance {
+  background: #e5eaee;
+  padding: 17px var(--sv2-gutter) 18px;
+  margin-inline: calc(-1 * var(--sv2-gutter));
+  width: calc(100% + 2 * var(--sv2-gutter));
+  border-bottom: 2px solid var(--sv2-section-rule);
+}
+.sports-v2-ranking .sports-v2-performance .sports-v2-rank-metrics {
+  background: #fff;
+  border-color: #becbd4;
+}
+@media (max-width:640px) {
+  .sports-v2-home .sports-v2-race-body {
+    margin-inline: calc(-1 * var(--sv2-gutter));
+  }
+  .sports-v2-events .sports-v2-agenda-feature-body {
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  .sports-v2-events .sports-v2-agenda-feature-body .sports-v2-agenda-side {
+    border-top: 1px solid #bfcbd3;
+    padding-top: 12px;
+    align-items: center;
+  }
+}
