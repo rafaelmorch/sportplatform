@@ -440,3 +440,23 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
   color-scheme:light;
 }
 .sports-v2-mode-grid > article + article { border-left:1px solid var(--sv2-border); padding-left:12px; }
+
+/* Light, uninterrupted header; use the existing transparent wordmark. */
+.sports-v2-header {
+  background: #fff;
+  border-bottom: 1px solid #d6dde3;
+  padding-top: calc(8px + env(safe-area-inset-top));
+  padding-bottom: 8px;
+}
+.sports-v2-brand img {
+  width: clamp(154px,45vw,215px);
+  height: auto;
+  max-height: 44px;
+  filter: brightness(.42) saturate(1.25);
+}
+.sports-v2-header-actions a { color: #102033; }
+.sports-v2-header-actions a svg { stroke-width: 1.65; }
+@media (max-width:355px) {
+  .sports-v2-brand img { width: 146px; }
+  .sports-v2-header-actions { gap: 10px; }
+}
