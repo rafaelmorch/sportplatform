@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Globe2 } from "lucide-react";
+import { CalendarDays, Map, MonitorSmartphone } from "lucide-react";
 import Link from "next/link";
 import { getUpcomingSportsEvents, raceIsUpcoming, race2027, type CatalogEvent } from "@/lib/sports-v2-events";
 import RaceRegistrationCard from "@/components/sports-v2/RaceRegistrationCard";
@@ -41,8 +41,8 @@ export default async function Events() {
       <section className="sports-v2-section">
         <div className="sports-v2-section-heading"><h2>Modalidades</h2></div>
         <div className="sports-v2-participation-list">
-          <div><MapPin size={23} strokeWidth={1.7}/><section><h3>Presencial</h3><p>Encontre a comunidade no local da corrida.</p></section></div>
-          <div><Globe2 size={23} strokeWidth={1.7}/><section><h3>Virtual</h3><p>Corra onde estiver e sincronize a atividade pelo seu dispositivo.</p><Link className="sports-v2-link" href="/integrations">Conectar dispositivo →</Link></section></div>
+          <div><Map size={23} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter"/><section><h3>Presencial</h3><p>Encontre a comunidade no local da corrida.</p></section></div>
+          <div><MonitorSmartphone size={23} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter"/><section><h3>Virtual</h3><p>Corra onde estiver e sincronize a atividade pelo seu dispositivo.</p><Link className="sports-v2-link" href="/integrations">Conectar dispositivo →</Link></section></div>
         </div>
         <p className="sports-v2-small-note">A corrida virtual precisa ser validada. A inscrição não confirma a conclusão do percurso.</p>
       </section>

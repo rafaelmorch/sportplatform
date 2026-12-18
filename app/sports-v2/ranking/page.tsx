@@ -27,7 +27,7 @@ export default function Ranking() {
         <button type="button" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>Este mês</button>
         <button type="button" aria-pressed={period === "all"} onClick={() => setPeriod("all")}>Geral</button>
       </div>
-      <section className="sports-v2-rank-summary">
+      <section className="sports-v2-rank-summary sports-v2-performance">
         <div className="sports-v2-rank-top"><div><p className="sports-v2-rank-caption">{periodName}</p><h2>Sua classificação</h2></div><ChartNoAxesColumnIncreasing size={34} strokeWidth={1.65}/></div>
         <div className="sports-v2-rank-metrics"><div><span>Posição</span><strong>—</strong></div><div><span>Pontos</span><strong>—</strong></div></div>
         <p>Os resultados aparecem depois da validação das participações.</p>

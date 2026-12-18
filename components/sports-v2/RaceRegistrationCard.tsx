@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock3, MapPin, CheckCircle2, Globe2, Ticket } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clock3, MapPin, Map, CheckCircle2, MonitorSmartphone, Ticket } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { race2027 } from "@/lib/sports-v2-events";
 
@@ -61,7 +61,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
         <div className="sports-v2-agenda-info">
           <Link href={race2027.detailPath} className="sports-v2-agenda-title">{race2027.title}</Link>
           <p className="sports-v2-agenda-meta"><Clock3 size={14}/> 8h30 <MapPin size={14}/> Windermere, FL</p>
-          <div className="sports-v2-race-types"><span><MapPin size={13}/> Presencial</span><span><Globe2 size={13}/> Virtual</span></div>
+          <div className="sports-v2-race-types"><span><Map size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Presencial</span><span><MonitorSmartphone size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Virtual</span></div>
           <div className="sports-v2-agenda-registration" role="status">
             {status === "paid" ? <CheckCircle2 size={15}/> : <Ticket size={15}/>}
             <span>{statusText[status]}{mode ? ` · ${mode}` : ""}</span>
@@ -93,7 +93,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
       <div className="sports-v2-race-body">
         <div className="sports-v2-race-details">
           <div>
-            <div className="sports-v2-race-types"><span><MapPin size={13} /> Presencial</span><span><Globe2 size={13} /> Virtual</span></div>
+            <div className="sports-v2-race-types"><span><Map size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Presencial</span><span><MonitorSmartphone size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Virtual</span></div>
             <p><CalendarDays size={16} /> 3 de janeiro de 2027 <Clock3 size={15} /> 8h30</p>
             <p><MapPin size={16} /> Lakeside Village Park, Windermere</p>
           </div>
