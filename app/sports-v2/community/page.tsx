@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { UsersRound, ArrowRight, MessageCircle, Activity, Megaphone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import CommunityFeed from "@/components/membership/CommunityFeed";
@@ -10,10 +11,11 @@ type Community = {
   id: string;
   name: string | null;
   short_description: string | null;
+  cover_image_url: string | null;
+  banner_image_url: string | null;
   is_active: boolean;
   created_by: string | null;
 };
-const linkStyle: React.CSSProperties = { color: "#1e3a8a", fontWeight: 700 };
 
 export default function CommunityPage() {
   const [communities, setCommunities] = useState<Community[]>([]);
@@ -28,14 +30,16 @@ export default function CommunityPage() {
     let active = true;
     async function load() {
       try {
-        const { data: auth, error: authError } = await supabaseBrowser.auth.getUser();
+        const { data: { session }, error: sessionError } = await supabaseBrowser.auth.getSession();
+        if (sessionError) throw sessionError;
+        const { data: auth, error: authError } = session ? await supabaseBrowser.auth.getUser() : { data: { user: null }, error: null };
         if (authError) throw authError;
         if (!active) return;
         setSignedIn(Boolean(auth.user));
         setUserId(auth.user?.id ?? null);
         const { data: groups, error: groupError } = await supabaseBrowser
           .from("app_membership_communities")
-          .select("id,name,short_description,is_active,created_by")
+          .select("id,name,short_description,cover_image_url,banner_image_url,is_active,created_by")
           .eq("is_active", true);
         if (groupError) throw groupError;
         if (!active) return;
@@ -65,43 +69,45 @@ export default function CommunityPage() {
 
   return (
     <main style={{ paddingBottom: 26 }}>
-      <h1>Comunidade</h1>
-      <p style={{ color: "#64748b" }}>Encontre seus grupos, acompanhe comunicados e continue sua jornada esportiva.</p>
-      <section style={{ marginTop: 24 }}>
-        <h2>Grupos</h2>
+      <div className="sports-v2-page-heading"><div><h1>Comunidade</h1><p>Corra junto, compartilhe e evolua.</p></div><span className="sports-v2-icon-box tone-green"><UsersRound size={24}/></span></div>
+      <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Grupos</h2><Link href="/groups" className="sports-v2-link">Explorar <ArrowRight size={15}/></Link></div>
         {loading ? <p role="status">Carregando grupos...</p> : error ? (
           <div className="sports-v2-card"><p role="alert">{error}</p></div>
         ) : communities.length === 0 ? (
           <div className="sports-v2-card"><p>Nenhum grupo ativo disponível no momento.</p></div>
         ) : (
-          <div style={{ display: "grid", gap: 12 }}>
+          <div className="sports-v2-group-grid">
             {communities.map(group => {
               const isMember = accessibleIds.includes(group.id);
+              const image = group.cover_image_url || group.banner_image_url;
               return (
-                <article key={group.id} className="sports-v2-card">
-                  <h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
+                <article key={group.id} className="sports-v2-card sports-v2-group">
+                  {image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={image} alt={group.name || "Grupo"} className="sports-v2-group-image" loading="lazy" />
+                  ) : <div className="sports-v2-group-placeholder"><UsersRound size={34} strokeWidth={1.5}/></div>}
+                  <div className="sports-v2-group-body"><h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
                   {group.short_description && <p style={{ color: "#64748b" }}>{group.short_description}</p>}
                   <p style={{ fontSize: 12, color: "#64748b" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>
-                  <Link href={isMember ? `/groups/${group.id}/inside` : `/groups/${group.id}`} style={linkStyle}>
-                    {isMember ? "Entrar no grupo →" : "Ver grupo →"}
+                  <Link href={isMember ? `/groups/${group.id}/inside` : `/groups/${group.id}`} className="sports-v2-primary">
+                    {isMember ? "Entrar no grupo" : "Ver grupo"} <ArrowRight size={15}/>
                   </Link>
                   {isMember && (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16, borderTop: "1px solid #e2e8f0", paddingTop: 14 }}>
-                      <button type="button" onClick={() => setSelectedGroupId(group.id)} aria-pressed={selectedGroupId === group.id} className="sports-v2-choice">Ver feed aqui</button>
-                      <Link href={`/groups/${group.id}/inside`} style={linkStyle}>Todos os comunicados →</Link>
-                      <Link href={`/groups/${group.id}/inside/performance`} style={linkStyle}>Meus treinos →</Link>
+                    <div className="sports-v2-group-actions">
+                      <button type="button" onClick={() => setSelectedGroupId(group.id)} aria-pressed={selectedGroupId === group.id} className="sports-v2-choice"><MessageCircle size={16}/> Feed</button>
+                      <Link href={`/groups/${group.id}/inside`} className="sports-v2-choice"><Megaphone size={16}/> Comunicados</Link>
+                      <Link href={`/groups/${group.id}/inside/performance`} className="sports-v2-choice"><Activity size={16}/> Meus treinos</Link>
                     </div>
                   )}
+                  </div>
                 </article>
               );
             })}
           </div>
         )}
         {!signedIn && !loading && <p style={{ color: "#64748b" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
-        <p style={{ marginTop: 16 }}><Link href="/groups" style={linkStyle}>Explorar todas as comunidades →</Link></p>
       </section>
-      <section className="sports-v2-card" style={{ marginTop: 14 }}>
-        <h2>Atividades da comunidade</h2>
+      <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Atividades da comunidade</h2></div><div className="sports-v2-card">
         {userId && selectedGroupId && accessibleIds.includes(selectedGroupId) ? (
           <>
             <p style={{ color: "#64748b" }}>Treinos, comunicados e feed do grupo selecionado.</p>
@@ -111,7 +117,7 @@ export default function CommunityPage() {
             </div>
           </>
         ) : <p style={{ color: "#64748b" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
-      </section>
+      </div></section>
     </main>
   );
 }

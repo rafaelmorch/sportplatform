@@ -13,7 +13,10 @@ export default function SportsV2Layout({ children }: { children: ReactNode }) {
     <div className="sports-v2-shell">
       <header className="sports-v2-header">
         <div className="sports-v2-header-inner">
-          <Link href="/sports-v2" className="sports-v2-brand">PLATAFORMA<span> SPORTS</span></Link>
+          <Link href="/sports-v2" className="sports-v2-brand" aria-label="Platform Sports — Início">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-sports-platform.png" alt="Platform Sports" width={258} height={64} />
+          </Link>
           <div className="sports-v2-header-actions">
             <Link href="/sports-v2/referrals" aria-label="Minhas Indicações">
               <Share2 size={19} strokeWidth={1.8} /><span>Indicações</span>

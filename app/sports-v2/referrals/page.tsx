@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { Share2, UsersRound, Ticket, Wallet, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
-const muted: React.CSSProperties = { color: "#64748b", lineHeight: 1.6 };
 
 export default function ReferralsPage() {
   const [state, setState] = useState<"loading" | "signed-out" | "ready" | "error">("loading");
@@ -15,6 +15,9 @@ export default function ReferralsPage() {
     let active = true;
     async function load() {
       try {
+        const { data: { session }, error: sessionError } = await supabaseBrowser.auth.getSession();
+        if (sessionError) { if (active) setState("error"); return; }
+        if (!session) { if (active) setState("signed-out"); return; }
         const { data, error } = await supabaseBrowser.auth.getUser();
         if (!active) return;
         if (error) { setState("error"); return; }
@@ -45,31 +48,27 @@ export default function ReferralsPage() {
   }, []);
 
   return (
-    <main style={{ paddingBottom: 28, display: "grid", gap: 16 }}>
-      <div>
-        <h1>Minhas Indicações</h1>
-        <p style={muted}>Acompanhe sua participação na rede de indicações dos eventos da Plataforma Sports.</p>
-      </div>
-      {state === "loading" && <p role="status">Verificando sua conta...</p>}
-      {state === "error" && <p role="alert">Não foi possível verificar sua conta. Tente novamente.</p>}
-      {state === "signed-out" && <section className="sports-v2-card"><p>Entre na sua conta para acessar Minhas Indicações.</p><Link href="/login" className="sports-v2-link">Entrar</Link></section>}
+    <main>
+      <div className="sports-v2-page-heading"><div><h1>Minhas indicações</h1><p>Acompanhe sua rede de indicações dos eventos.</p></div><span className="sports-v2-icon-box tone-green"><Share2 size={23}/></span></div>
+      {state === "loading" && <div className="sports-v2-card" role="status">Verificando sua conta…</div>}
+      {state === "error" && <div className="sports-v2-card" role="alert">Não foi possível verificar sua conta. Tente novamente.</div>}
+      {state === "signed-out" && <section className="sports-v2-card sports-v2-empty"><span className="sports-v2-icon-box tone-green"><UsersRound size={26}/></span><h2>Sua rede em um só lugar</h2><p>Entre para acompanhar suas indicações e inscrições atribuídas.</p><Link href="/login" className="sports-v2-primary">Entrar <ArrowRight size={16}/></Link></section>}
       {state === "ready" && (
         <>
-          <section className="sports-v2-card">
-            <h2 style={{ marginTop: 0 }}>Minha rede</h2>
-            {name && <p style={muted}>Conta: {name}</p>}
-            <p style={muted}>A estrutura planejada contempla até nove gerações de indicações. Os vínculos de rede ainda não estão disponíveis nesta nova experiência.</p>
-            <p style={{ color: "#926c15" }}>{summary ? "Indicações diretas: " + summary.direct : "Dados da rede: aguardando ativação do banco."}</p>
+          <section className="sports-v2-rank-summary">
+            <div className="sports-v2-rank-top"><div><p className="sports-v2-rank-caption">Minha rede</p><h2>{name || "Indicações"}</h2></div><UsersRound size={34} strokeWidth={1.4}/></div>
+            <div className="sports-v2-rank-metrics"><div><span>Indicações diretas</span><strong>{summary?.direct ?? "—"}</strong></div><div><span>Inscrições confirmadas</span><strong>{summary?.confirmed ?? "—"}</strong></div></div>
+            <p>{summary ? `Pendentes: ${summary.pending}` : "Dados da rede ainda indisponíveis."}</p>
           </section>
-          <section className="sports-v2-card">
-            <h2 style={{ marginTop: 0 }}>Indicações de eventos</h2>
-            <p style={muted}>Aqui serão exibidas inscrições atribuídas às suas indicações, com seus respectivos status. Nenhuma inscrição ou venda é contabilizada sem confirmação na fonte de dados.</p>
-            <p style={{ color: "#926c15" }}>{summary ? "Confirmadas: " + summary.confirmed + " · Pendentes: " + summary.pending : "Contagem indisponível até ativação."}</p>
+          <section className="sports-v2-section">
+            <div className="sports-v2-section-heading"><h2>Inscrições indicadas</h2></div>
+            <div className="sports-v2-card sports-v2-earned"><span className="sports-v2-icon-box tone-blue"><Ticket size={23}/></span><div><strong>Confirmadas</strong><p>Inscrições atribuídas e verificadas</p></div><b>{summary?.confirmed ?? "—"}</b></div>
+            <div className="sports-v2-card sports-v2-earned"><span className="sports-v2-icon-box tone-gold"><Ticket size={23}/></span><div><strong>Pendentes</strong><p>Aguardando confirmação</p></div><b>{summary?.pending ?? "—"}</b></div>
           </section>
-          <section className="sports-v2-card">
-            <h2 style={{ marginTop: 0 }}>Comissões e pontos</h2>
-            <p style={muted}>Comissões financeiras e pontos de ranking são controles separados. As regras de elegibilidade, percentuais por geração e tratamento de estornos ainda precisam ser definidos antes de calcular ou exibir valores.</p>
-            <p style={{ color: "#926c15" }}>Saldo e pontos por indicações: ainda não calculados.</p>
+          <section className="sports-v2-section">
+            <div className="sports-v2-section-heading"><h2>Comissões e pontos</h2></div>
+            <div className="sports-v2-card sports-v2-earned"><span className="sports-v2-icon-box tone-green"><Wallet size={23}/></span><div><strong>Saldo de comissões</strong><p>Valores ainda não calculados</p></div><b>—</b></div>
+            <p className="sports-v2-small-note">O cálculo de comissões, regras de elegibilidade e pontos da rede ainda não está ativo. A proposta contempla até nove gerações.</p>
           </section>
         </>
       )}
