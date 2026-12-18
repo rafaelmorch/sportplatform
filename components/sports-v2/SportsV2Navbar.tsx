@@ -1,0 +1,33 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { House, CalendarDays, Trophy, UsersRound, Sparkles } from "lucide-react";
+
+const tabs = [
+  { label: "Início", href: "/sports-v2", icon: House },
+  { label: "Eventos", href: "/sports-v2/events", icon: CalendarDays },
+  { label: "Ranking", href: "/sports-v2/ranking", icon: Trophy },
+  { label: "Comunidade", href: "/sports-v2/community", icon: UsersRound },
+  { label: "PS AI Coach", href: "/performance-ai", icon: Sparkles, coach: true },
+];
+
+export default function SportsV2Navbar() {
+  const pathname = usePathname();
+  return (
+    <nav className="sports-v2-nav" aria-label="Navegação nova versão">
+      <div className="sports-v2-nav-inner">
+        {tabs.map(({ label, href, icon: Icon, coach }) => {
+          const active = pathname === href || (href !== "/sports-v2" && pathname.startsWith(href + "/"));
+          return (
+            <Link key={href} href={href} aria-current={active ? "page" : undefined}
+              className={`sports-v2-tab${coach ? " sports-v2-tab-coach" : ""}`}>
+              <Icon size={23} strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}

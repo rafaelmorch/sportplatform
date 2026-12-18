@@ -6,7 +6,6 @@ import { supabaseBrowser } from "@/lib/supabase-browser";
 type Activity = { id: string; user_id: string; name: string | null; sport_type: string | null; start_date: string | null; distance: number | null; moving_time: number | null };
 type Highlight = { id: string; title: string; type: string | null; content: string | null; expires_at: string | null; created_at: string };
 type Range = "7" | "30" | "365" | "all";
-const panel: React.CSSProperties = { background: "#111827", border: "1px solid #273449", borderRadius: 14, padding: 16 };
 
 export default function CommunityActivityPanel({ communityId, userId }: { communityId: string; userId: string }) {
   const [activities, setActivities] = useState<Activity[]>([]);
@@ -59,34 +58,34 @@ export default function CommunityActivityPanel({ communityId, userId }: { commun
   return (
     <div style={{ display: "grid", gap: 18, marginTop: 20 }}>
       {loading && <p role="status">Carregando treinos e comunicados...</p>}
-      {error && <p role="alert" style={{ color: "#fca5a5" }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "#b91c1c" }}>{error}</p>}
       {!loading && (
         <>
-          <section style={panel}>
+          <section className="sports-v2-card">
             <h2>Meus treinos</h2>
             <div role="group" aria-label="Filtrar treinos" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {([{ value: "7", label: "7 dias" }, { value: "30", label: "30 dias" }, { value: "365", label: "1 ano" }, { value: "all", label: "Todos" }] as const).map(item =>
                 <button key={item.value} type="button" aria-pressed={range === item.value} onClick={() => setRange(item.value)}
-                  style={{ padding: "8px 12px", color: "#fff", background: range === item.value ? "#2563eb" : "#1e293b", border: "1px solid #334155", borderRadius: 10 }}>{item.label}</button>
+                  className="sports-v2-choice">{item.label}</button>
               )}
             </div>
             <p><strong>{filtered.length}</strong> atividades · <strong>{distanceKm.toFixed(1)} km</strong> no período</p>
             {filtered.length === 0 ? <p>Nenhum treino encontrado neste período.</p> : (
               <div style={{ display: "grid", gap: 10 }}>
-                {filtered.slice(0, 15).map(a => <article key={a.id} style={{ borderTop: "1px solid #334155", paddingTop: 10 }}>
+                {filtered.slice(0, 15).map(a => <article key={a.id} style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}>
                   <strong>{a.name || a.sport_type || "Atividade"}</strong>
-                  <p style={{ color: "#cbd5e1", margin: "6px 0" }}>{a.start_date ? new Date(a.start_date).toLocaleDateString("pt-BR") : "Sem data"} · {((Number(a.distance) || 0) / 1000).toFixed(2)} km</p>
+                  <p style={{ color: "#64748b", margin: "6px 0" }}>{a.start_date ? new Date(a.start_date).toLocaleDateString("pt-BR") : "Sem data"} · {((Number(a.distance) || 0) / 1000).toFixed(2)} km</p>
                 </article>)}
                 {filtered.length > 15 && <p>Exibindo as 15 atividades mais recentes.</p>}
               </div>
             )}
           </section>
-          <section style={panel}>
+          <section className="sports-v2-card">
             <h2>Comunicados</h2>
             {highlights.length === 0 ? <p>Nenhum comunicado ativo neste grupo.</p> : highlights.map(item =>
-              <article key={item.id} style={{ borderTop: "1px solid #334155", padding: "12px 0" }}>
+              <article key={item.id} style={{ borderTop: "1px solid #e2e8f0", padding: "12px 0" }}>
                 <strong>{item.title}</strong>
-                {item.content && <p style={{ color: "#cbd5e1", whiteSpace: "pre-wrap" }}>{item.content}</p>}
+                {item.content && <p style={{ color: "#64748b", whiteSpace: "pre-wrap" }}>{item.content}</p>}
               </article>
             )}
           </section>

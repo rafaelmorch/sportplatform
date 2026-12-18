@@ -33,36 +33,29 @@ async function loadEvents(): Promise<EventRow[] | null> {
   }
 }
 
-const card: React.CSSProperties = {
-  background: "#111827",
-  padding: 22,
-  borderRadius: 18,
-  border: "1px solid #243248",
-};
 
 export default async function Events() {
   const events = await loadEvents();
   return (
     <main>
-      <p style={{ color: "#93c5fd", fontSize: 12 }}>NOVA EXPERIÊNCIA · PRÉVIA</p>
       <h1>Eventos</h1>
       <p>Um evento, duas formas de participar: presencialmente ou virtualmente.</p>
       <section style={{ display: "grid", gap: 14, marginTop: 24 }}>
         {events === null ? (
-          <article style={card}>
+          <article className="sports-v2-card">
             <h2>Eventos indisponíveis</h2>
             <p>Não foi possível consultar a programação agora.</p>
-            <Link href="/events" style={{ color: "#93c5fd" }}>Consultar eventos no aplicativo atual</Link>
+            <Link href="/events" className="sports-v2-link">Consultar eventos no aplicativo atual</Link>
           </article>
         ) : events.length === 0 ? (
-          <article style={card}>
+          <article className="sports-v2-card">
             <h2>Em breve</h2>
             <p>Não há eventos publicados no cadastro neste momento.</p>
-            <p style={{ color: "#cbd5e1" }}>Plataforma Sports Run 2027 · 3 de janeiro · 8h30 · Lakeside Village. Evento em preparação; inscrição ainda não disponível nesta prévia.</p>
+            <p style={{ color: "#64748b" }}>Plataforma Sports Run 2027 · 3 de janeiro · 8h30 · Lakeside Village. Evento em preparação; inscrição ainda não disponível nesta prévia.</p>
           </article>
         ) : events.map((event) => (
-          <article key={event.id} style={card}>
-            <p style={{ color: "#93c5fd", fontWeight: 700 }}>
+          <article key={event.id} className="sports-v2-card">
+            <p style={{ color: "#1e3a8a", fontWeight: 700 }}>
               {new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date(event.date))}
             </p>
             <h2>{event.title}</h2>
@@ -71,11 +64,11 @@ export default async function Events() {
               <p style={{ fontWeight: 700 }}>US$ {(event.price_cents / 100).toFixed(2)}</p>
             )}
             {event.registration_url?.startsWith("https://") ? (
-              <a href={event.registration_url} target="_blank" rel="noopener noreferrer" style={{ color: "#93c5fd" }}>
+              <a href={event.registration_url} target="_blank" rel="noopener noreferrer" className="sports-v2-primary">
                 Inscrever-se no site do evento
               </a>
             ) : (
-              <Link href="/events" style={{ color: "#93c5fd" }}>
+              <Link href="/events" className="sports-v2-primary">
                 Consultar inscrição no aplicativo atual
               </Link>
             )}

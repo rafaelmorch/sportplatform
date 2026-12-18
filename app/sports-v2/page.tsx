@@ -37,26 +37,31 @@ export default async function SportsHome() {
   const events = await getUpcomingEvents();
   return (
     <main>
-      <p style={{ color: "#93c5fd", fontSize: 12 }}>NOVA EXPERIÊNCIA · PRÉVIA</p>
       <h1>Corra, participe, conquiste.</h1>
       <section style={{ marginTop: 24 }}>
         <h2>Próximos eventos</h2>
         {events === null ? (
           <p>Não foi possível carregar os eventos agora. Tente novamente mais tarde.</p>
         ) : events.length === 0 ? (
-          <div style={{ background: "#111827", padding: 24, borderRadius: 18 }}>
+          <div className="sports-v2-card">
             <p>Nenhum evento publicado no momento.</p>
-            <p style={{ color: "#cbd5e1" }}>Os próximos eventos aparecerão aqui quando forem publicados.</p>
+            <p style={{ color: "#64748b" }}>Os próximos eventos aparecerão aqui quando forem publicados.</p>
           </div>
         ) : (
           <div style={{ display: "grid", gap: 14 }}>
             {events.map((event) => (
-              <article key={event.id} style={{ background: "linear-gradient(135deg,#123d77,#0b1224)", padding: 24, borderRadius: 20 }}>
-                <p>{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date(event.date))}</p>
+              <article key={event.id} className="sports-v2-card sports-v2-event">
+                {event.image_url && /^https?:\/\//i.test(event.image_url) && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="sports-v2-event-image" src={event.image_url} alt={event.title} />
+                )}
+                <div className="sports-v2-event-body">
+                <p className="sports-v2-muted">{new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date(event.date))}</p>
                 <h3>{event.title}</h3>
                 <p>{event.location_name || event.location || "Local a confirmar"}</p>
                 {event.price_cents != null && <p>US$ {(event.price_cents / 100).toFixed(2)}</p>}
-                <Link href="/sports-v2/events" style={{ color: "#fff", fontWeight: 700 }}>Ver detalhes do evento →</Link>
+                <Link href="/sports-v2/events" className="sports-v2-primary">Ver detalhes do evento →</Link>
+                </div>
               </article>
             ))}
           </div>
@@ -65,7 +70,7 @@ export default async function SportsHome() {
       <section style={{ marginTop: 30 }}>
         <h2>Sua jornada começa aqui</h2>
         <p>Participe dos eventos, acompanhe suas conquistas e faça parte da comunidade.</p>
-        <Link href="/sports-v2/ranking" style={{ color: "#93c5fd" }}>Ver ranking</Link>
+        <Link href="/sports-v2/ranking" className="sports-v2-link">Ver ranking</Link>
       </section>
     </main>
   );

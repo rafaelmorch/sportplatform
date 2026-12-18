@@ -13,8 +13,7 @@ type Community = {
   is_active: boolean;
   created_by: string | null;
 };
-const panel: React.CSSProperties = { background: "#111827", border: "1px solid #273449", padding: 20, borderRadius: 18 };
-const linkStyle: React.CSSProperties = { color: "#93c5fd", fontWeight: 700 };
+const linkStyle: React.CSSProperties = { color: "#1e3a8a", fontWeight: 700 };
 
 export default function CommunityPage() {
   const [communities, setCommunities] = useState<Community[]>([]);
@@ -66,30 +65,29 @@ export default function CommunityPage() {
 
   return (
     <main style={{ paddingBottom: 26 }}>
-      <p style={{ color: "#93c5fd", fontSize: 12 }}>NOVA EXPERIÊNCIA · PRÉVIA</p>
       <h1>Comunidade</h1>
-      <p style={{ color: "#cbd5e1" }}>Encontre seus grupos, acompanhe comunicados e continue sua jornada esportiva.</p>
+      <p style={{ color: "#64748b" }}>Encontre seus grupos, acompanhe comunicados e continue sua jornada esportiva.</p>
       <section style={{ marginTop: 24 }}>
         <h2>Grupos</h2>
         {loading ? <p role="status">Carregando grupos...</p> : error ? (
-          <div style={panel}><p role="alert">{error}</p></div>
+          <div className="sports-v2-card"><p role="alert">{error}</p></div>
         ) : communities.length === 0 ? (
-          <div style={panel}><p>Nenhum grupo ativo disponível no momento.</p></div>
+          <div className="sports-v2-card"><p>Nenhum grupo ativo disponível no momento.</p></div>
         ) : (
           <div style={{ display: "grid", gap: 12 }}>
             {communities.map(group => {
               const isMember = accessibleIds.includes(group.id);
               return (
-                <article key={group.id} style={panel}>
+                <article key={group.id} className="sports-v2-card">
                   <h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
-                  {group.short_description && <p style={{ color: "#cbd5e1" }}>{group.short_description}</p>}
-                  <p style={{ fontSize: 12, color: "#94a3b8" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>
+                  {group.short_description && <p style={{ color: "#64748b" }}>{group.short_description}</p>}
+                  <p style={{ fontSize: 12, color: "#64748b" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>
                   <Link href={isMember ? `/groups/${group.id}/inside` : `/groups/${group.id}`} style={linkStyle}>
                     {isMember ? "Entrar no grupo →" : "Ver grupo →"}
                   </Link>
                   {isMember && (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16, borderTop: "1px solid #273449", paddingTop: 14 }}>
-                      <button type="button" onClick={() => setSelectedGroupId(group.id)} style={{ background: selectedGroupId === group.id ? "#1d4ed8" : "#1e293b", border: "1px solid #3b82f6", color: "#fff", borderRadius: 8, padding: "8px 12px", cursor: "pointer" }}>Ver feed aqui</button>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 16, borderTop: "1px solid #e2e8f0", paddingTop: 14 }}>
+                      <button type="button" onClick={() => setSelectedGroupId(group.id)} aria-pressed={selectedGroupId === group.id} className="sports-v2-choice">Ver feed aqui</button>
                       <Link href={`/groups/${group.id}/inside`} style={linkStyle}>Todos os comunicados →</Link>
                       <Link href={`/groups/${group.id}/inside/performance`} style={linkStyle}>Meus treinos →</Link>
                     </div>
@@ -99,20 +97,20 @@ export default function CommunityPage() {
             })}
           </div>
         )}
-        {!signedIn && !loading && <p style={{ color: "#cbd5e1" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
+        {!signedIn && !loading && <p style={{ color: "#64748b" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
         <p style={{ marginTop: 16 }}><Link href="/groups" style={linkStyle}>Explorar todas as comunidades →</Link></p>
       </section>
-      <section style={{ ...panel, marginTop: 14 }}>
+      <section className="sports-v2-card" style={{ marginTop: 14 }}>
         <h2>Atividades da comunidade</h2>
         {userId && selectedGroupId && accessibleIds.includes(selectedGroupId) ? (
           <>
-            <p style={{ color: "#cbd5e1" }}>Treinos, comunicados e feed do grupo selecionado.</p>
+            <p style={{ color: "#64748b" }}>Treinos, comunicados e feed do grupo selecionado.</p>
             <CommunityActivityPanel communityId={selectedGroupId} userId={userId} />
-            <div style={{ color: "#111827", background: "#fff", borderRadius: 12, padding: 10 }}>
+            <div style={{ color: "#111827", background: "#fff", borderRadius: 12, padding: 0 }}>
               <CommunityFeed key={selectedGroupId} communityId={selectedGroupId} userId={userId} userName={null} mode="community" />
             </div>
           </>
-        ) : <p style={{ color: "#cbd5e1" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
+        ) : <p style={{ color: "#64748b" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
       </section>
     </main>
   );
