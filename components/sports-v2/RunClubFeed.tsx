@@ -979,6 +979,7 @@ export default function RunClubFeed({
                     >
                       <input
                         type="text"
+                        className="rc-feed-comment-input"
                         placeholder="Escreva um comentário…"
                         value={
                           commentText[post.id] ?? ""

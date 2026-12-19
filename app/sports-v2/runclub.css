@@ -280,3 +280,18 @@
  .rc-inside .rc-program-card {min-height:150px;padding:16px 15px 12px;}
  .rc-inside .rc-program-watermark {font-size:88px;top:2px;right:10px;}
 }
+
+/* Comment input and its action sit on the same baseline and surface. */
+.rc-inside .sports-v2-feed :is(.rc-feed-comment-input,.rc-feed-send) {
+ height:36px;min-height:36px;box-sizing:border-box;line-height:1.2;
+}
+.rc-inside .sports-v2-feed .rc-feed-comment-input {
+ background:#edf1eb!important;border:1px solid var(--sv2-border)!important;
+ border-radius:3px!important;padding:7px 10px!important;color:var(--ps-feed-text);
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .sports-v2-feed .rc-feed-comment-input {
+ background:#242c33!important;border:1px solid #4b535b!important;color:var(--ps-feed-text);
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .sports-v2-feed .rc-feed-comment-input:focus-visible {
+ outline:2px solid #aec6da;outline-offset:1px;
+}
