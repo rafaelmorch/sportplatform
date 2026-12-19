@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState,useRef} from "react";
-import {ArrowLeft,ChevronRight,CheckCircle2} from "lucide-react";
+import {ArrowLeft,ChevronRight,CheckCircle2,Dumbbell,PersonStanding,Target} from "lucide-react";
 import {supabaseBrowser} from "@/lib/supabase-browser";
 type Session={title:string;duration:string;steps:string[]};
 // Optional video URLs keyed by program:week:day:step (all numbers are 1-based).
@@ -56,9 +56,20 @@ export default function RunClubTrainingPlans({userId,communityId,demo=false}:{us
  <h2>{session?.title??selected?.title??"Plano de treinamento"}</h2>
  <p className="rc-muted">Programas demonstrativos · Orientações gerais de atividade física</p>
  {error&&<p className="rc-error" role="alert">{error}</p>}
- {!selected?<div className="rc-plan-list">{plans.map(p=><button type="button" key={p.id} className="rc-plan-row" onClick={()=>{setSelected(p);setWeek(1);setDay(null)}}><div><strong>{p.name}</strong><p>{p.description}</p><small>{p.weeks} semanas · {p.days} dias por semana · {progress(p)}/{p.weeks*p.days} treinos</small><progress aria-label={"Progresso "+p.name} max={p.weeks*p.days} value={progress(p)}/></div><ChevronRight size={21}/></button>)}</div>
+ {!selected?<div className="rc-program-grid">{plans.map(p=>{
+ const completed=progress(p),total=p.weeks*p.days;
+ return <button type="button" key={p.id} className="rc-program-card" onClick={()=>{setSelected(p);setWeek(1);setDay(null)}}>
+  <span className="rc-program-watermark" aria-hidden="true">
+    {p.id==="5k"?"5K":p.id==="10k"?"10K":p.id==="strength"?<Dumbbell strokeWidth={1.2}/>:p.id==="mobility"?<PersonStanding strokeWidth={1.2}/>:<Target strokeWidth={1.2}/>}
+  </span>
+  <span className="rc-program-copy"><strong>{p.name}</strong><span className="rc-program-description">{p.description}</span></span>
+  <span className="rc-program-bottom">
+   <span className="rc-program-meta"><small>{p.weeks} semanas · {p.days} dias/semana</small><small>{completed}/{total} treinos</small></span>
+   <span className="rc-program-progress"><progress aria-label={"Progresso "+p.name} max={total} value={completed}/><ChevronRight size={21} strokeWidth={1.7} aria-hidden="true"/></span>
+  </span>
+ </button>})}</div>
  :session&&day!==null?<div className="rc-session"><p>Semana {week} · Dia {day+1} · {session.duration}</p><ol>{displaySteps(selected,session).map((step,i)=>{const url=step.startsWith("Post-workout stretching")?"https://www.youtube.com/watch?v=FQrIcgY4yG8&t=10s":stepVideos[selected.id+":"+week+":"+(day+1)+":"+(i+1)];const embed=url?videoEmbed(url):null;return <li key={i}>{step}{embed&&<iframe src={embed} title={"Vídeo da etapa "+(i+1)} loading="lazy" allowFullScreen/>}</li>})}</ol><button type="button" className="sports-v2-primary rc-share" disabled={saving} onClick={()=>toggle(key)}>{done[key]?"Desmarcar treino concluído":"Marcar como concluído"}</button></div>
- :<><div className="rc-progress"><strong>{progress(selected)}/{selected.weeks*selected.days} treinos concluídos</strong><progress aria-label="Progresso" max={selected.weeks*selected.days} value={progress(selected)}/></div><label className="rc-label">Semana <select value={week} onChange={e=>setWeek(Number(e.target.value))}>{Array.from({length:selected.weeks},(_,i)=><option key={i} value={i+1}>Semana {i+1}</option>)}</select></label><div className="rc-plan-list">{sessions.map((s,i)=><button key={i} className="rc-plan-row" onClick={()=>setDay(i)}><div><small>Dia {i+1} · {s.duration}</small><strong>{s.title}</strong></div>{done[selected.id+":"+week+":"+i]?<CheckCircle2 size={22}/>:<ChevronRight size={22}/>}</button>)}</div></>}
+ :<><div className="rc-progress"><strong>{progress(selected)}/{selected.weeks*selected.days} treinos concluídos</strong><progress aria-label="Progresso" max={selected.weeks*selected.days} value={progress(selected)}/></div><label className="rc-label">Semana <select value={week} onChange={e=>setWeek(Number(e.target.value))}>{Array.from({length:selected.weeks},(_,i)=><option key={i} value={i+1}>Semana {i+1}</option>)}</select></label><div className="rc-plan-list rc-session-list">{sessions.map((s,i)=><button key={i} className="rc-plan-row" onClick={()=>setDay(i)}><div><small>Dia {i+1} · {s.duration}</small><strong>{s.title}</strong></div>{done[selected.id+":"+week+":"+i]?<CheckCircle2 size={22}/>:<ChevronRight size={22}/>}</button>)}</div></>}
  <p className="rc-muted">Conteúdo demonstrativo, não individualizado ou revisado por um profissional. Descanse entre os dias de treino conforme necessário. Interrompa se sentir dor, tontura ou sintomas incomuns e procure orientação médica.</p>
  </section>;
 }

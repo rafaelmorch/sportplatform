@@ -56,7 +56,7 @@ function SharedWorkout({content}:{content:string}) {
   const lines=content.split("\n");
   const match=lines[2]?.match(/^Distância: (.*?)  •  Tempo: (.*?)  •  Ritmo: (.*)$/);
   if(!lines[0].startsWith("Treino compartilhado: ")||!match) return <p style={{whiteSpace:"pre-wrap",margin:0}}>{content}</p>;
-  return <div className="rc-shared-workout"><small>Treino compartilhado</small><strong>{lines[0].slice("Treino compartilhado: ".length)}</strong><small>{lines[1]}</small><RunClubMetrics metrics={["Distância","Tempo","Ritmo"].map((label,i)=>({label,value:match[i+1]}))}/>{lines.slice(3).join("\n").trim()&&<p>{lines.slice(3).join("\n").trim()}</p>}</div>;
+  return <div className="rc-shared-workout"><small>Treino compartilhado</small><strong>{lines[0].slice("Treino compartilhado: ".length)}</strong><small className="rc-feed-date">{lines[1]}</small><RunClubMetrics metrics={["Distância","Tempo","Ritmo"].map((label,i)=>({label,value:match[i+1]}))}/>{lines.slice(3).join("\n").trim()&&<p>{lines.slice(3).join("\n").trim()}</p>}</div>;
 }
 
 function getDisplayName(name: string | null): string {
@@ -1007,6 +1007,7 @@ export default function RunClubFeed({
 
                       <button
                         type="submit"
+                        className="rc-feed-send"
                         disabled={
                           commentLoadingPostId ===
                           post.id
@@ -1023,7 +1024,7 @@ export default function RunClubFeed({
                       >
                         {commentLoadingPostId ===
                         post.id
-                          ? "Sending..."
+                          ? "Enviando…"
                           : "Enviar"}
                       </button>
                     </form>

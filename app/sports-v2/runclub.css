@@ -191,3 +191,92 @@
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-workout-row .rc-records .rc-record {
  background:#242c33;border-color:#8cae51;color:#aec6da;
 }
+
+/* Consolidated community refinement: aligned cards, two restrained feed badges,
+   a compact history, and an editorial training-program catalog. */
+.rc-inside .sports-v2-feed .community-feed-shell,
+.rc-inside .sports-v2-feed .community-feed-carousel {width:100%;max-width:100%;margin-inline:0;padding-inline:0;box-sizing:border-box;}
+.rc-inside .sports-v2-feed .community-feed-card {
+ width:100%!important;max-width:100%!important;min-width:0;box-sizing:border-box;
+ margin-inline:0!important;
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .sports-v2-feed .community-feed-card {
+ width:100%!important;max-width:100%!important;margin-inline:0!important;
+}
+.rc-inside .rc-shared-workout > .rc-feed-date {
+ display:inline-flex;align-self:flex-start;align-items:center;max-width:100%;margin:1px 0 2px;
+ padding:3px 8px;font-size:11px;font-weight:550;line-height:1.35;
+ background:#edf1eb;border:1px solid #78916f;border-radius:3px;color:#466d8b;
+}
+.rc-inside .sports-v2-feed .rc-feed-send {
+ min-height:36px;border:1px solid #78916f!important;border-radius:3px!important;
+ background:#edf1eb!important;color:#375d70!important;font-weight:650!important;
+ padding:7px 13px!important;white-space:nowrap;
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-shared-workout > .rc-feed-date,
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .sports-v2-feed .rc-feed-send {
+ background:#242c33!important;border:1px solid #728254!important;color:#aec6da!important;
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .sports-v2-feed .rc-feed-send:hover:not(:disabled) {background:#303c42!important;border-color:#96a96e!important;}
+.rc-inside .sports-v2-feed .rc-feed-send:disabled {opacity:.55;cursor:not-allowed!important;}
+
+/* Compact activities: every record gets its own breathing room, with a larger
+   separation when expanded. No change to filters, metrics or action handlers. */
+.rc-inside .rc-history > .rc-workout {margin-bottom:8px;}
+.rc-inside .rc-history > .rc-workout.rc-workout-expanded {margin-bottom:14px;}
+.rc-inside .rc-history > .rc-workout:last-child {margin-bottom:0;}
+.rc-inside .rc-workout-row.rc-workout-info {padding:11px 12px 2px;gap:10px;}
+.rc-inside .rc-workout-row.rc-workout-info > svg {width:21px;height:21px;}
+.rc-inside .rc-workout-info > span {gap:3px;}
+.rc-inside .rc-workout-info > span > strong {font-size:14px;}
+.rc-inside .rc-workout-row .rc-records {margin-top:1px;gap:4px;}
+.rc-inside .rc-workout-actions {padding-block:0 5px;gap:10px;}
+.rc-inside .rc-workout-action {min-height:38px;padding-block:3px;}
+@media(max-width:400px) {
+ .rc-inside .rc-workout-actions {gap:8px;}
+}
+
+/* Original, flat athletic program art, with large program-specific watermarks.
+   Existing program names, progress, schedules, videos and completion logic stay intact. */
+.rc-inside .rc-program-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0 22px;}
+.rc-inside .rc-program-card {
+ display:flex;position:relative;isolation:isolate;overflow:hidden;flex-direction:column;justify-content:space-between;
+ min-width:0;min-height:166px;padding:17px 15px 13px;gap:15px;
+ background:#fbfcfa;color:var(--sv2-text);border:0;border-bottom:1px solid var(--sv2-border);
+ border-radius:3px;text-align:left;cursor:pointer;box-sizing:border-box;
+}
+.rc-inside .rc-program-card:hover {background:#e9efea;}
+.rc-inside .rc-program-watermark {
+ position:absolute;z-index:-1;top:1px;right:9px;display:grid;place-items:center;
+ font-weight:800;font-size:clamp(64px,10vw,102px);font-style:italic;letter-spacing:-.085em;
+ line-height:1;color:#91a39a;opacity:.16;user-select:none;pointer-events:none;
+}
+.rc-inside .rc-program-watermark svg {width:94px;height:94px;max-width:30vw;max-height:30vw;}
+.rc-inside .rc-program-copy,.rc-inside .rc-program-bottom {position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;}
+.rc-inside .rc-program-copy {gap:7px;}
+.rc-inside .rc-program-copy strong {font-size:clamp(17px,4.7vw,21px);letter-spacing:-.04em;font-weight:750;line-height:1.15;max-width:90%;overflow-wrap:break-word;}
+.rc-inside .rc-program-description {color:var(--sv2-muted);font-size:12px;line-height:1.5;max-width:85%;}
+.rc-inside .rc-program-bottom {gap:6px;}
+.rc-inside .rc-program-meta {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:2px;color:var(--sv2-muted);}
+.rc-inside .rc-program-meta small {font-size:10.5px;line-height:1.4;font-weight:550;}
+.rc-inside .rc-program-progress {display:flex;align-items:center;gap:10px;color:var(--rc-accent);}
+.rc-inside .rc-program-progress progress {width:100%;min-width:0;flex:1;height:4px;margin:0;border:0;appearance:none;background:var(--sv2-border);border-radius:2px;overflow:hidden;}
+.rc-inside .rc-program-progress progress::-webkit-progress-bar {background:var(--sv2-border);}
+.rc-inside .rc-program-progress progress::-webkit-progress-value {background:var(--rc-accent);}
+.rc-inside .rc-program-progress progress::-moz-progress-bar {background:var(--rc-accent);}
+.rc-inside .rc-program-progress svg {flex:none;}
+.rc-inside .rc-session-list {display:grid;gap:8px;background:transparent;border:0;}
+.rc-inside .rc-session-list .rc-plan-row {background:#fbfcfa;border-radius:3px;padding:15px 12px;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-program-card {
+ background:var(--rc-card);border:0;border-bottom:1px solid var(--rc-line);
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-program-card:hover {background:#39424a;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-program-watermark {color:#aebbc6;opacity:.14;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-program-progress progress {background:#4b535b;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-session-list {background:transparent;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-session-list .rc-plan-row {background:var(--rc-card);}
+@media(max-width:680px) {
+ .rc-inside .rc-program-grid {grid-template-columns:1fr;gap:10px;}
+ .rc-inside .rc-program-card {min-height:150px;padding:16px 15px 12px;}
+ .rc-inside .rc-program-watermark {font-size:88px;top:2px;right:10px;}
+}
