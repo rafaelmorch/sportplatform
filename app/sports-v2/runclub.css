@@ -156,3 +156,14 @@
  .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-performance-stats {gap:8px;}
  .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-performance-stats .rc-metric-value {font-size:clamp(16px,5.3vw,20px);}
 }
+
+/* Explicit actions on each history row, with no hidden share affordance. */
+.sports-v2-runclub .rc-inside .rc-workout-info,
+.rc-inside .rc-workout-row.rc-workout-info {cursor:default;padding-bottom:4px;}
+.rc-inside .rc-workout-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:12px;padding:0 12px 9px 48px;}
+.rc-inside .rc-workout-action {display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;min-width:0;background:transparent;border:0;border-radius:3px;color:var(--sv2-muted);font:inherit;font-size:12px;font-weight:600;padding:5px 4px 5px 0;text-align:left;cursor:pointer;}
+.rc-inside .rc-workout-action svg {flex:none;}
+.rc-inside .rc-workout-action.rc-workout-share {color:var(--rc-accent);font-weight:700;}
+.rc-inside .rc-workout-action:hover {color:var(--rc-accent);}
+.rc-inside .rc-workout-action:focus-visible {outline:2px solid var(--rc-accent);outline-offset:2px;}
+@media(max-width:400px){.rc-inside .rc-workout-actions{padding-left:12px;gap:9px;}.rc-inside .rc-workout-action{justify-content:center;}}
