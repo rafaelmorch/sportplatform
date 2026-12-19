@@ -11,24 +11,24 @@ function videoEmbed(url:string):string|null{try{const u=new URL(url);if(u.protoc
 function displaySteps(p:Plan,s:Session){return p.id==='mobility'?s.steps:[...s.steps,p.id==='5k'||p.id==='10k'?'Post-workout stretching (optional, 3–5 min): gently stretch calves, quadriceps and hip flexors for 15–20 seconds per side, without bouncing or pain.':'Post-workout stretching (optional, 3–5 min): gently stretch the muscles used today for 15–20 seconds, without bouncing or pain.'];}
 type Plan={id:string;name:string;title:string;weeks:number;days:number;description:string;sessions:Session[]};
 const plans:Plan[]=[
-{id:"5k",name:"5K Running",title:"Your First 5K",weeks:8,days:3,description:"Build confidence with easy run and walk sessions.",sessions:[
+{id:"5k",name:"Corrida 5 km",title:"Seus primeiros 5 km",weeks:8,days:3,description:"Ganhe confiança com sessões leves de corrida e caminhada.",sessions:[
 {title:"Run & Walk",duration:"20 min",steps:["Warm up with 5 minutes of walking.","Alternate 1 minute of easy jogging and 2 minutes of walking for 10 minutes.","Cool down with 5 minutes of walking."]},
 {title:"Easy Run & Walk",duration:"20 min",steps:["Walk for 5 minutes.","Alternate comfortable jogging and walking for 10 minutes.","Walk for 5 minutes."]},
 {title:"Endurance Session",duration:"25 min",steps:["Walk for 5 minutes.","Alternate easy jogging and walking for 15 minutes.","Walk for 5 minutes."]}]},
-{id:"10k",name:"10K Running",title:"Build Your 10K",weeks:10,days:4,description:"For runners already comfortable with easy 5K distances.",sessions:[
+{id:"10k",name:"Corrida 10 km",title:"Prepare-se para os 10 km",weeks:10,days:4,description:"Para corredores que já percorrem 5 km confortavelmente.",sessions:[
 {title:"Easy Run",duration:"25 min",steps:["Walk for 5 minutes.","Run at conversational effort for 15 minutes.","Walk for 5 minutes."]},
 {title:"Recovery Run",duration:"20 min",steps:["Walk for 5 minutes.","Jog gently for 10 minutes.","Walk for 5 minutes."]},
 {title:"Steady Run",duration:"30 min",steps:["Warm up for 5 minutes.","Run comfortably for 20 minutes.","Cool down for 5 minutes."]},
 {title:"Endurance Run",duration:"35 min",steps:["Walk for 5 minutes.","Run or walk at easy effort for 25 minutes.","Walk for 5 minutes."]}]},
-{id:"strength",name:"Strength Training",title:"Runner Strength",weeks:4,days:3,description:"Build foundational strength with controlled movements.",sessions:[
+{id:"strength",name:"Fortalecimento muscular",title:"Força para corredores",weeks:4,days:3,description:"Desenvolva força com movimentos controlados.",sessions:[
 {title:"Lower Body",duration:"20 min",steps:["Warm up with gentle walking.","Chair squats: 2 sets of 8.","Glute bridges: 2 sets of 8.","Supported calf raises: 2 sets of 10."]},
 {title:"Upper Body & Core",duration:"20 min",steps:["Warm up gently.","Wall push-ups: 2 sets of 8.","Bird dogs: 2 sets of 6 per side.","Rest between sets."]},
 {title:"Full Body",duration:"20 min",steps:["Warm up gently.","Chair squats and wall push-ups: 2 sets of 8 each.","Glute bridges: 2 sets of 8."]}]},
-{id:"mobility",name:"Stretching & Mobility",title:"Daily Mobility",weeks:4,days:3,description:"Gentle mobility routines for comfortable movement.",sessions:[
+{id:"mobility",name:"Alongamento e mobilidade",title:"Mobilidade diária",weeks:4,days:3,description:"Rotinas de mobilidade para movimentos confortáveis.",sessions:[
 {title:"Lower Body Mobility",duration:"15 min",steps:["Walk gently to warm up.","Calf and hip flexor stretches: 20 seconds per side.","Gentle ankle circles: 10 per side."]},
 {title:"Upper Body Mobility",duration:"15 min",steps:["Shoulder circles: 10 each direction.","Gentle thoracic rotations: 6 per side.","Relaxed breathing and comfortable stretches."]},
 {title:"Full Body Mobility",duration:"15 min",steps:["Warm up with walking.","Gentle hip, ankle and shoulder mobility.","Finish with relaxed breathing."]}]},
-{id:"posture",name:"Postural Strengthening",title:"Core & Stability",weeks:4,days:3,description:"Practice controlled core and stability exercises.",sessions:[
+{id:"posture",name:"Fortalecimento postural",title:"Core e estabilidade",weeks:4,days:3,description:"Pratique exercícios controlados de core e estabilidade.",sessions:[
 {title:"Core Control",duration:"15 min",steps:["Warm up gently.","Bird dogs: 2 sets of 6 per side.","Dead bugs: 2 sets of 6 per side."]},
 {title:"Upper Back Stability",duration:"15 min",steps:["Gentle shoulder circles.","Wall slides: 2 sets of 8.","Shoulder blade squeezes: 2 sets of 8."]},
 {title:"Balance & Stability",duration:"15 min",steps:["Supported single-leg balance: 15 seconds per side.","Glute bridges: 2 sets of 8.","Bird dogs: 2 sets of 6 per side."]}]}];
@@ -53,12 +53,12 @@ export default function RunClubTrainingPlans({userId,communityId,demo=false}:{us
  const sessions=selected?weekSessions(selected,week):[],session=day!==null?sessions[day]:null,key=selected&&day!==null?selected.id+":"+week+":"+day:"";
  return <section className="rc-plans">
  {selected&&<button className="rc-back" onClick={()=>day!==null?setDay(null):setSelected(null)} disabled={saving}><ArrowLeft size={18}/>Voltar</button>}
- <h2>{session?.title??selected?.title??"Training Plan"}</h2>
+ <h2>{session?.title??selected?.title??"Plano de treinamento"}</h2>
  <p className="rc-muted">Programas demonstrativos · Orientações gerais de atividade física</p>
  {error&&<p className="rc-error" role="alert">{error}</p>}
  {!selected?<div className="rc-plan-list">{plans.map(p=><button type="button" key={p.id} className="rc-plan-row" onClick={()=>{setSelected(p);setWeek(1);setDay(null)}}><div><strong>{p.name}</strong><p>{p.description}</p><small>{p.weeks} semanas · {p.days} dias por semana · {progress(p)}/{p.weeks*p.days} treinos</small><progress aria-label={"Progresso "+p.name} max={p.weeks*p.days} value={progress(p)}/></div><ChevronRight size={21}/></button>)}</div>
  :session&&day!==null?<div className="rc-session"><p>Semana {week} · Dia {day+1} · {session.duration}</p><ol>{displaySteps(selected,session).map((step,i)=>{const url=step.startsWith("Post-workout stretching")?"https://www.youtube.com/watch?v=FQrIcgY4yG8&t=10s":stepVideos[selected.id+":"+week+":"+(day+1)+":"+(i+1)];const embed=url?videoEmbed(url):null;return <li key={i}>{step}{embed&&<iframe src={embed} title={"Vídeo da etapa "+(i+1)} loading="lazy" allowFullScreen/>}</li>})}</ol><button type="button" className="sports-v2-primary rc-share" disabled={saving} onClick={()=>toggle(key)}>{done[key]?"Desmarcar treino concluído":"Marcar como concluído"}</button></div>
  :<><div className="rc-progress"><strong>{progress(selected)}/{selected.weeks*selected.days} treinos concluídos</strong><progress aria-label="Progresso" max={selected.weeks*selected.days} value={progress(selected)}/></div><label className="rc-label">Semana <select value={week} onChange={e=>setWeek(Number(e.target.value))}>{Array.from({length:selected.weeks},(_,i)=><option key={i} value={i+1}>Semana {i+1}</option>)}</select></label><div className="rc-plan-list">{sessions.map((s,i)=><button key={i} className="rc-plan-row" onClick={()=>setDay(i)}><div><small>Dia {i+1} · {s.duration}</small><strong>{s.title}</strong></div>{done[selected.id+":"+week+":"+i]?<CheckCircle2 size={22}/>:<ChevronRight size={22}/>}</button>)}</div></>}
- <p className="rc-muted">Demonstration content, not an individualized or professionally reviewed training plan. Rest between training days as needed. Stop if you experience pain, dizziness or unusual symptoms and seek medical advice.</p>
+ <p className="rc-muted">Conteúdo demonstrativo, não individualizado ou revisado por um profissional. Descanse entre os dias de treino conforme necessário. Interrompa se sentir dor, tontura ou sintomas incomuns e procure orientação médica.</p>
  </section>;
 }

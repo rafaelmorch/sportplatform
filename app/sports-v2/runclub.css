@@ -1,0 +1,70 @@
+/* The Run Club gets its own quiet, light reading surface. Other Sports V2 routes retain their existing theme. */
+.sports-v2-shell[data-sports-section="runclub"] {
+ --sv2-text:#26342f; --sv2-muted:#58675f; --sv2-accent:#2b6654; --sv2-border:#d7dfda; --sv2-lime:#d0e982;
+ background:#f3f5f2; color:var(--sv2-text); color-scheme:light;
+}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-header {background:#fbfcfa;border-bottom:1px solid #d7dfda;}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-nav {background:#fbfcfa;border-color:#d7dfda;}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-tab[aria-current="page"] {color:#2b6654;}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-content {max-width:920px;padding-block:0 26px;}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-runclub {--rc-surface:#f0f3ef;--rc-inset:#e5ece6;--rc-accent:#2b6654;--rc-success:#27624a;--rc-error:#a32e32;}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-primary {background:#285b49;border-color:#285b49;color:white;border-radius:4px;font-weight:650;}
+.sports-v2-shell[data-sports-section="runclub"] .sports-v2-primary:hover {background:#1d493a;}
+.sports-v2-shell[data-sports-section="runclub"] :is(a,button,textarea,select):focus-visible {outline-color:#2b6654;}
+.rc-welcome {background:#fbfcfa; margin-inline:calc(-1 * var(--sv2-gutter))!important;}
+.rc-welcome-hero {display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.rc-welcome-image {min-width:0;min-height:350px;background:#dae1d9;}
+.rc-welcome-image img {width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;}
+.rc-welcome-copy {padding:clamp(22px,4.4vw,44px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+.rc-welcome-copy h1 {font-size:clamp(43px,8vw,74px);font-weight:800;font-style:italic;letter-spacing:-.075em;line-height:.99;margin:0 0 18px;color:#26342f;}
+.rc-welcome-copy h1 span {color:#70a16b;}
+.rc-welcome-copy h2 {font-size:clamp(19px,4.5vw,26px);letter-spacing:-.035em;line-height:1.25;font-weight:700;margin:0 0 10px;}
+.rc-welcome-copy p {font-size:clamp(13px,3.4vw,15px);color:#58675f;line-height:1.75;margin:0 0 23px;max-width:46ch;}
+.rc-enter {width:100%;max-width:340px;justify-content:space-between;min-height:51px;font-size:14px;}
+.rc-welcome-note {color:#58675f;font-size:11px;margin-top:9px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;}
+.rc-welcome-benefits {border-top:1px solid #d7dfda;padding:24px var(--sv2-gutter) 28px;background:#f3f5f2;}
+.rc-welcome-benefits h2 {font-size:18px;letter-spacing:-.03em;margin:0 0 14px;}
+.rc-welcome-features {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.rc-welcome-features>div {display:flex;align-items:flex-start;gap:12px;padding:14px 0;}
+.rc-welcome-features>div>svg {color:#2b6654;flex:none;margin-top:2px;}
+.rc-welcome-features h3 {font-size:14px;font-weight:650;margin:0 0 4px;letter-spacing:-.015em;line-height:1.4;}
+.rc-welcome-features p {font-size:12px;color:#58675f;line-height:1.6;margin:0;}
+.rc-inside {max-width:710px;margin-inline:auto!important;min-width:0;}
+.rc-inside-heading {display:flex;gap:12px;align-items:center;padding:19px 0 15px;}
+.rc-inside-back {color:#2b6654;display:grid;place-items:center;width:38px;height:42px;flex:none;text-decoration:none;}
+.rc-inside-heading>div {flex:1;min-width:0;}
+.rc-inside-heading h1 {font-size:26px;font-weight:800;letter-spacing:-.055em;line-height:1.05;margin:0 0 4px;}
+.rc-inside-heading p {font-size:12px;color:#58675f;margin:0;}
+.rc-demo-label {font-size:10px;color:#58675f;font-weight:600;white-space:nowrap;}
+.rc-inside .rc-tabs {position:sticky;top:0;z-index:5;margin:0;border:0;border-bottom:1px solid #cad4cc;background:#f3f5f2;}
+.rc-inside .rc-tabs button {min-height:63px;font-size:13px;line-height:1.2;font-weight:550;gap:6px;flex-direction:column;padding:10px 5px;border-bottom:3px solid transparent;color:#58675f;}
+.rc-inside .rc-tabs button[aria-pressed="true"] {background:transparent;color:#245944;border-bottom-color:#2b6654;font-weight:700;}
+.rc-inside .rc-panel {padding:17px 0 10px;}
+.rc-inside .sports-v2-feed {--ps-feed-text:#27352f;--ps-feed-muted:#58675f;--ps-feed-surface:#fbfcfa;--ps-feed-inset:#edf2ed;--ps-feed-border:#d7dfda;--ps-feed-link:#2b6654;--ps-feed-accent:#285b49;--ps-feed-like:#2b6654;--ps-feed-button:#285b49;}
+.rc-inside .community-feed-card {padding:20px 13px 22px!important;margin-bottom:9px;background:#fbfcfa!important;}
+.rc-inside .rc-shared-workout .rc-stats {background:#edf2ed;border:0;border-block:1px solid #d7dfda;}
+.rc-inside .rc-stats {border-color:#d7dfda;background:#fbfcfa;}
+.rc-inside .rc-stats strong {color:#26342f;font-size:clamp(15px,4.4vw,23px);}
+.rc-inside .rc-stats small {font-size:11px;}
+.rc-inside .rc-history,.rc-inside .rc-plan-list {background:#fbfcfa;}
+.rc-inside .rc-workout-row,.rc-inside .rc-plan-row {padding:17px 12px;}
+.rc-inside .rc-workout-detail {background:#edf2ed;}
+.rc-inside .rc-muted {font-size:13px;}
+.rc-inside .rc-heading h2,.rc-inside .rc-plans h2 {font-size:21px;}
+.rc-inside .rc-panel .rc-publish {min-height:42px;}
+.rc-inside .rc-workout-preview {background:#fbfcfa;}
+@media(max-width:700px){
+ .rc-welcome-hero {grid-template-columns:1fr;}
+ .rc-welcome-image {min-height:0;aspect-ratio:16/9;}
+ .rc-welcome-copy {padding:22px var(--sv2-gutter) 24px;}
+ .rc-welcome-copy h1 {font-size:55px;margin-bottom:12px;}
+ .rc-welcome-copy p {margin-bottom:18px;}
+ .rc-enter {max-width:none;}
+ .rc-welcome-benefits {padding:22px var(--sv2-gutter) 18px;}
+ .rc-welcome-features {display:block;}
+ .rc-welcome-features>div+div {border-top:1px solid #d7dfda;}
+ .rc-inside .rc-tabs {margin-inline:calc(-1 * var(--sv2-gutter));}
+ .rc-inside .community-feed-card {margin-inline:calc(-1 * var(--sv2-gutter));padding-inline:var(--sv2-gutter)!important;}
+ .rc-inside .rc-tabs button {font-size:12px;}
+}
+@media(max-width:360px){.rc-inside .rc-tabs button {font-size:11px;}.rc-inside-heading {gap:7px;}.rc-demo-label{font-size:9px;}}

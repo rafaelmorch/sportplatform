@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Heart, Plus } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
 export type RunClubFeedPost = {
@@ -45,22 +46,9 @@ function getInitials(name: string | null): string {
   return `${parts[0][0] ?? ""}${parts[1][0] ?? ""}`.toUpperCase();
 }
 
-function getAvatarBackground(seed: string): string {
-  const palettes = [
-    "radial-gradient(circle at 30% 30%, #38bdf8, #0f172a)",
-    "radial-gradient(circle at 30% 30%, #22c55e, #0f172a)",
-    "radial-gradient(circle at 30% 30%, #f59e0b, #0f172a)",
-    "radial-gradient(circle at 30% 30%, #a78bfa, #0f172a)",
-    "radial-gradient(circle at 30% 30%, #fb7185, #0f172a)",
-  ];
-
-  let sum = 0;
-
-  for (let i = 0; i < seed.length; i += 1) {
-    sum += seed.charCodeAt(i);
-  }
-
-  return palettes[sum % palettes.length];
+function getAvatarBackground(seed:string):string {
+  const palettes=["#e4ebe6","#e5e9ec","#e9e7df","#e6e9e1"];
+  return palettes[Array.from(seed).reduce((n,c)=>n+c.charCodeAt(0),0)%palettes.length];
 }
 
 function SharedWorkout({content}:{content:string}) {
@@ -449,7 +437,7 @@ export default function RunClubFeed({
   async function handleDeletePost(postId: string) {
     if (!userId) return;
 
-    const confirmed = window.confirm("Delete this post?");
+    const confirmed = window.confirm("Excluir esta publicação?");
 
     if (!confirmed) return;
 
@@ -506,7 +494,7 @@ export default function RunClubFeed({
     if (!userId) return;
 
     const confirmed =
-      window.confirm("Delete this comment?");
+      window.confirm("Excluir este comentário?");
 
     if (!confirmed) return;
 
@@ -640,7 +628,7 @@ export default function RunClubFeed({
             Feed
           </h2>
         </div>
-        <button type="button" className="sports-v2-primary rc-publish" onClick={onCompose}>Nova publicação</button>
+        <button type="button" className="sports-v2-primary rc-publish" onClick={onCompose}><Plus size={18}/> Nova publicação</button>
       </div>
 
       {feedLoading ? (
@@ -702,9 +690,9 @@ export default function RunClubFeed({
                   style={{
                     borderRadius: 0,
                     border: "none",
-                    borderBottom: "10px solid var(--ps-feed-border, #f1f5f9)",
+                    borderBottom: "1px solid var(--ps-feed-border, #e2e8f0)",
                     background: "var(--ps-feed-surface, #ffffff)",
-                    padding: "18px 4px 20px",
+                    padding: "20px 0 22px",
                   }}
                 >
                   <div
@@ -739,7 +727,7 @@ export default function RunClubFeed({
                           justifyContent: "center",
                           fontSize: 14,
                           fontWeight: 700,
-                          color: "#f8fafc",
+                          color: "#30443d",
                           flexShrink: 0,
                         }}
                       >
@@ -749,7 +737,7 @@ export default function RunClubFeed({
                       <div style={{ minWidth: 0 }}>
                         <div
                           style={{
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: 700,
                             color: "var(--ps-feed-text, #0f172a)",
                             whiteSpace: "nowrap",
@@ -762,7 +750,7 @@ export default function RunClubFeed({
 
                         <div
                           style={{
-                            fontSize: 10,
+                            fontSize: 12,
                             color: "var(--ps-feed-muted, #64748b)",
                           }}
                         >
@@ -798,8 +786,8 @@ export default function RunClubFeed({
                         }}
                       >
                         {deletingPostId === post.id
-                          ? "Deleting..."
-                          : "Delete"}
+                          ? "Excluindo…"
+                          : "Excluir"}
                       </button>
                     )}
                   </div>
@@ -853,8 +841,8 @@ export default function RunClubFeed({
                         }}
                       >
                         {isExpanded
-                          ? "See less"
-                          : "See more"}
+                          ? "Ver menos"
+                          : "Ver mais"}
                       </button>
                     )}
                   </div>
@@ -872,7 +860,7 @@ export default function RunClubFeed({
                     >
                       <img
                         src={post.image_url}
-                        alt="Community post"
+                        alt="Foto da publicação"
                         style={{
                           width: "100%",
                           maxHeight: 520,
@@ -929,13 +917,13 @@ export default function RunClubFeed({
                         }}
                       >
                         <span>
-                          {isLiked ? "💚" : "🤍"}
+                          <Heart size={19} strokeWidth={1.7} fill={isLiked?"currentColor":"none"} aria-hidden="true"/>
                         </span>
 
                         <span>
                           {isLiked
-                            ? "Liked"
-                            : "Like"}
+                            ? "Curtido"
+                            : "Curtir"}
                         </span>
                       </button>
 
@@ -967,10 +955,10 @@ export default function RunClubFeed({
                     >
                       {loadingCommentsPostId ===
                       post.id
-                        ? "Loading comments..."
+                        ? "Carregando comentários…"
                         : isCommentsOpen
                           ? `Hide comments (${post.comments_count})`
-                          : `Comments (${post.comments_count})`}
+                          : `Comentários (${post.comments_count})`}
                     </button>
                   </div>
 
@@ -990,7 +978,7 @@ export default function RunClubFeed({
                     >
                       <input
                         type="text"
-                        placeholder="Write a comment..."
+                        placeholder="Escreva um comentário…"
                         value={
                           commentText[post.id] ?? ""
                         }
@@ -1035,7 +1023,7 @@ export default function RunClubFeed({
                         {commentLoadingPostId ===
                         post.id
                           ? "Sending..."
-                          : "Send"}
+                          : "Enviar"}
                       </button>
                     </form>
                   </div>
@@ -1109,7 +1097,7 @@ export default function RunClubFeed({
                                         "center",
                                       fontSize: 11,
                                       fontWeight: 700,
-                                      color: "#f8fafc",
+                                      color: "#30443d",
                                       flexShrink: 0,
                                     }}
                                   >
@@ -1211,8 +1199,8 @@ export default function RunClubFeed({
                                       >
                                         {deletingCommentId ===
                                         comment.id
-                                          ? "Deleting..."
-                                          : "Delete"}
+                                          ? "Excluindo…"
+                                          : "Excluir"}
                                       </button>
                                     )}
                                   </div>
