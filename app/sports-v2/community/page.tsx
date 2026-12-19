@@ -101,7 +101,7 @@ export default function CommunityPage() {
     return () => { cancelled = true; subscription.unsubscribe(); };
   }, []);
 
-  const gate = access === "signed-out" ? { title: "Entre para participar", cta: "Entrar", href: "/login" }
+  const gate = access === "signed-out" ? { title: "Entre para participar", cta: "Entrar", href: "/sports-v2/community/login" }
     : access === "join" ? { title: "Faça parte do Run Club", cta: "Participar", href: RUN_CLUB_PATH }
     : access === "health" ? { title: "Conclua seu cadastro no Run Club", cta: "Continuar cadastro", href: `${RUN_CLUB_PATH}/health` }
     : null;
@@ -125,6 +125,7 @@ export default function CommunityPage() {
           </section>
         ) : null}
 
+      {access !== "ready" && <div className="rc-demo-notice"><div><strong>Conheça o novo Run Club</strong><small>Explore todas as abas sem entrar.</small></div><Link href="/sports-v2/community/demo" className="sports-v2-primary">Ver demonstração <ArrowRight size={15}/></Link></div>}
       <nav className="rc-tabs" aria-label="Seções do Run Club">
         {tabs.map(({id,label,icon:Icon}) => (
           <button type="button" key={id} aria-pressed={tab===id} disabled={!!composer}

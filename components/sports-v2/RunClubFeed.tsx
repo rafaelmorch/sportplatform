@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
-type FeedPost = {
+export type RunClubFeedPost = {
   id: string;
   created_at: string;
   community_id: string;
@@ -26,6 +26,7 @@ type FeedComment = {
 
 type CommunityFeedProps = {
   onCompose: () => void;
+  demoPosts?: RunClubFeedPost[];
   communityId?: string;
   userId: string | null;
   userName: string | null;
@@ -75,6 +76,7 @@ function getDisplayName(name: string | null): string {
 
 export default function RunClubFeed({
   onCompose,
+  demoPosts,
   communityId,
   userId,
   userName,
@@ -83,7 +85,7 @@ export default function RunClubFeed({
   const supabase = useMemo(() => supabaseBrowser, []);
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
-  const [posts, setPosts] = useState<FeedPost[]>([]);
+  const [posts, setPosts] = useState<RunClubFeedPost[]>(demoPosts ?? []);
   const [feedLoading, setFeedLoading] = useState(true);
   const [feedError,setFeedError] = useState(false);
 
@@ -114,6 +116,9 @@ export default function RunClubFeed({
     useState<string | null>(null);
 
   useEffect(() => {
+    if (demoPosts) {
+      setPosts(demoPosts); setFeedLoading(false); setFeedError(false); return;
+    }
     let cancelled = false;
 
     async function loadFeed() {
@@ -143,7 +148,7 @@ export default function RunClubFeed({
         return;
       }
 
-      const rawPosts = (postsData as FeedPost[]) ?? [];
+      const rawPosts = (postsData as RunClubFeedPost[]) ?? [];
       const postIds = rawPosts.map((post) => post.id);
 
       const likeCountMap: Record<string, number> = {};
@@ -212,7 +217,7 @@ export default function RunClubFeed({
     return () => {
       cancelled = true;
     };
-  }, [communityId, mode, userId, supabase]);
+  }, [communityId, mode, userId, supabase, demoPosts]);
 
   useEffect(() => {
     const container = carouselRef.current;
@@ -269,6 +274,10 @@ export default function RunClubFeed({
     if (!userId) return;
 
     const alreadyLiked = likedPosts.has(postId);
+    if(demoPosts){
+      setLikedPosts(old=>{const copy=new Set(old);if(alreadyLiked)copy.delete(postId);else copy.add(postId);return copy;});
+      setPosts(old=>old.map(p=>p.id===postId?{...p,likes:Math.max(0,p.likes+(alreadyLiked?-1:1))}:p));return;
+    }
     setLikeLoadingPostId(postId);
 
     if (alreadyLiked) {
@@ -349,6 +358,7 @@ export default function RunClubFeed({
       return;
     }
 
+    if(demoPosts){setPostComments(old=>({...old,[postId]:old[postId]??[]}));setOpenComments(old=>new Set([...old,postId]));return;}
     setLoadingCommentsPostId(postId);
 
     const { data, error } = await supabase
@@ -380,6 +390,9 @@ export default function RunClubFeed({
 
     if (!text || !userId) return;
 
+    if(demoPosts){const comment:FeedComment={id:crypto.randomUUID(),post_id:postId,user_id:userId,author_name:userName,content:text,created_at:new Date().toISOString()};
+      setCommentText(old=>({...old,[postId]:""}));setPostComments(old=>({...old,[postId]:[...(old[postId]??[]),comment]}));
+      setPosts(old=>old.map(p=>p.id===postId?{...p,comments_count:p.comments_count+1}:p));setOpenComments(old=>new Set([...old,postId]));return;}
     setCommentLoadingPostId(postId);
 
     const { data, error } = await supabase
@@ -440,6 +453,7 @@ export default function RunClubFeed({
 
     if (!confirmed) return;
 
+    if(demoPosts){setPosts(old=>old.filter(p=>p.id!==postId));return;}
     setDeletingPostId(postId);
 
     const { error } = await supabase
@@ -496,6 +510,7 @@ export default function RunClubFeed({
 
     if (!confirmed) return;
 
+    if(demoPosts){setPostComments(old=>({...old,[postId]:(old[postId]??[]).filter(p=>p.id!==commentId)}));setPosts(old=>old.map(p=>p.id===postId?{...p,comments_count:Math.max(0,p.comments_count-1)}:p));return;}
     setDeletingCommentId(commentId);
 
     const { error } = await supabase

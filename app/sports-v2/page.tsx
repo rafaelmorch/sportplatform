@@ -28,7 +28,7 @@ export default async function SportsHome() {
           <span className="sports-v2-community-photo" aria-hidden="true" />
           <span className="sports-v2-community-feature-text">
             <strong>Corra junto.</strong>
-            <small>Treinos, feed e comunicados</small>
+            <small>Feed, treinos e Training Plan</small>
             <span className="sports-v2-community-access">Ver Run Club <ArrowRight size={16} aria-hidden="true"/></span>
           </span>
         </Link>

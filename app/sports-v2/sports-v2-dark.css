@@ -565,3 +565,12 @@ body:has(.sports-v2-shell[data-sports-theme="dark"]) {
 .rc-shared-workout>p { margin:7px 0 0; font-size:14px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
 
 .rc-workout-row .rc-record { color:var(--rc-accent); font-weight:600; }
+
+/* Isolated Run Club review flow */
+.rc-demo-notice { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; flex-wrap:wrap; color:var(--sv2-text); }
+.rc-demo-notice>div { display:flex; flex-direction:column; gap:4px; }
+.rc-demo-notice strong { font-size:13px; }
+.rc-demo-notice small { color:var(--sv2-muted); font-size:11px; }
+.rc-demo-notice .sports-v2-primary { min-height:36px; padding:8px 12px; border-radius:3px; font-size:12px; }
+.rc-login-form { display:flex; flex-direction:column; gap:10px; margin-block:20px; }
+.rc-login-form input { color:var(--sv2-text); font:inherit; min-height:44px; padding:10px; background:var(--rc-surface); border:1px solid var(--sv2-border); border-radius:3px; }

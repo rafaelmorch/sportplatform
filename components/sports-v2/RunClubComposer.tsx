@@ -14,14 +14,15 @@ async function preparePhoto(file:File):Promise<Blob>{
  return await new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Não foi possível preparar a foto.")),"image/jpeg",.88));
  }finally{URL.revokeObjectURL(url);}
 }
-type Props={communityId:string;userId:string;userName:string;workout:Workout|null;onCancel:()=>void;onPublished:()=>void};
-export default function RunClubComposer({communityId,userId,userName,workout,onCancel,onPublished}:Props){
+type Props={communityId:string;userId:string;userName:string;workout:Workout|null;onCancel:()=>void;onPublished:()=>void;onDemoPublished?:(content:string,file:File|null)=>void};
+export default function RunClubComposer({communityId,userId,userName,workout,onCancel,onPublished,onDemoPublished}:Props){
  const [body,setBody]=useState(""),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const lock=useRef(false),input=useRef<HTMLInputElement>(null),draft=useRef<{id:string;file:File|null;url:string|null}|null>(null);
  useEffect(()=>{if(!file){setPreview("");return;}const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url);},[file]);
  function selectPhoto(next:File|null){if(lock.current)return;setError("");if(next&&(!["image/jpeg","image/png","image/webp"].includes(next.type)||next.size>10*1024*1024)){setError("Escolha uma imagem JPG, PNG ou WebP de até 10 MB.");if(input.current)input.current.value="";return;}setFile(next);}
  async function publish(e:FormEvent){e.preventDefault();if(lock.current||(!workout&&!body.trim()&&!file))return;lock.current=true;setBusy(true);setError("");
  try{
+ if(onDemoPublished){const content=[workout?workoutSummary(workout):"",body.trim()].filter(Boolean).join("\n\n")||"Foto compartilhada";onDemoPublished(content,file);return;}
  const {data:{user},error:authError}=await supabaseBrowser.auth.getUser();if(authError||user?.id!==userId)throw Error("Sua sessão expirou. Entre novamente.");
  const {data:club,error:clubError}=await supabaseBrowser.from("app_membership_communities").select("created_by").eq("id",communityId).eq("is_active",true).maybeSingle();
  if(clubError||!club)throw Error("A comunidade não está disponível.");
@@ -55,8 +56,8 @@ export default function RunClubComposer({communityId,userId,userName,workout,onC
  <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e=>selectPhoto(e.target.files?.[0]??null)} disabled={busy}/>
  {preview&&<div className="rc-photo"><img src={preview} alt="Prévia da foto selecionada"/><button type="button" className="rc-remove-photo" disabled={busy} onClick={()=>{selectPhoto(null);if(input.current)input.current.value=""}} aria-label="Remover foto"><X size={20}/></button></div>}
  <button type="button" className="rc-secondary" disabled={busy} onClick={()=>input.current?.click()}><ImagePlus size={20}/> {file?"Trocar foto":"Adicionar foto"}</button>
- {file&&<p className="rc-muted">A foto será publicada no Feed. Quem tiver o link direto da imagem poderá acessá-la.</p>}
+ {file&&<p className="rc-muted">{onDemoPublished?"A foto será mostrada somente nesta demonstração local. Não será enviada para o servidor.":"A foto será publicada no Feed. Quem tiver o link direto da imagem poderá acessá-la."}</p>}
  {error&&<p role="alert" className="rc-error">{error}</p>}
- <button type="submit" className="sports-v2-primary rc-share" disabled={busy||(!workout&&!body.trim()&&!file)}>{busy?"Publicando…":"Publicar no feed"}</button>
+ <button type="submit" className="sports-v2-primary rc-share" disabled={busy||(!workout&&!body.trim()&&!file)}>{busy?"Publicando…":onDemoPublished?"Simular publicação":"Publicar no feed"}</button>
  </form>;
 }
