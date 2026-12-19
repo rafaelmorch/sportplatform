@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { supabaseBrowser } from "@/lib/supabase-browser";
-import { APPLE_PERFORMANCE_AI_PRODUCT_ID, isAppleCoachProduct } from "@/lib/apple-iap-products";
+import { APPLE_PERFORMANCE_AI_PRODUCT_ID, isAppleCoachProduct } from "@/lib/apple-iap-coach-v2-products";
 
 // Only for non-billable design previews. Real charges always use the provider's live price.
 export const COACH_PREVIEW_PRICE = "US$ 9,99";

@@ -1,52 +1,87 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import BottomNavbar from "@/components/BottomNavbar";
-import Header from "@/components/Header";
+import { usePathname, useRouter } from "next/navigation";
+import { supabaseBrowser } from "@/lib/supabase-browser";
+import { SPORTS_V2_ADMIN_EMAIL, isSportsV2PreviewEnabled } from "@/lib/features/sports-v2-preview";
 import SportsV2Navbar from "@/components/sports-v2/SportsV2Navbar";
 import { CoachV2NavigationContext } from "@/lib/features/coach-navigation";
+import BottomNavbar from "@/components/BottomNavbar";
+import Header from "@/components/Header";
 import RouteLoading from "@/components/RouteLoading";
 import CapacitorAndroidFix from "./CapacitorAndroidFix";
 import CapacitorDeepLinkHandler from "./CapacitorDeepLinkHandler";
 
 export default function AppShell({
   children,
-  previewCoach = false,
 }: {
   children: React.ReactNode;
-  previewCoach?: boolean;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [previewMode, setPreviewMode] = useState<boolean | null>(null);
+  const isSportsV2 = pathname === "/sports-v2" || pathname.startsWith("/sports-v2/");
+  const isCoachDemo = pathname === "/coach-chat-demo";
+  const isNewCheckout = pathname === "/performance-ai/subscribe/checkout";
+  useEffect(() => {
+    let alive = true;
+    let revision = 0;
+    let scheduled: ReturnType<typeof setTimeout> | undefined;
+    async function resolveMode() {
+      const current = ++revision;
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      const work = async () => {
+        const { data: { session } } = await supabaseBrowser.auth.getSession();
+        if (session?.user?.email?.toLowerCase() !== SPORTS_V2_ADMIN_EMAIL) return false;
+        const { data: { user }, error } = await supabaseBrowser.auth.getUser();
+        return !error && await isSportsV2PreviewEnabled(supabaseBrowser, user);
+      };
+      try {
+        const enabled = await Promise.race([work(), new Promise<boolean>(resolve => {
+          timeout = setTimeout(() => resolve(false), 6000);
+        })]);
+        if (alive && current === revision) setPreviewMode(enabled);
+      } catch {
+        if (alive && current === revision) setPreviewMode(false);
+      } finally {
+        if (timeout) clearTimeout(timeout);
+      }
+    }
+    void resolveMode();
+    const { data: { subscription } } = supabaseBrowser.auth.onAuthStateChange((event, session) => {
+      if (scheduled) clearTimeout(scheduled);
+      revision++;
+      if (!session || session.user.email?.toLowerCase() !== SPORTS_V2_ADMIN_EMAIL) {
+        setPreviewMode(false);
+        return;
+      }
+      if (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "USER_UPDATED") {
+        setPreviewMode(null);
+      }
+      scheduled = setTimeout(() => { void resolveMode(); }, 0);
+    });
+    return () => { alive = false; revision++; if (scheduled) clearTimeout(scheduled); subscription.unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
+    if (previewMode === null) return;
+    if (previewMode && pathname === "/intro") router.replace("/sports-v2");
+    if (!previewMode && (isSportsV2 || isCoachDemo)) router.replace("/intro");
+    if (!previewMode && isNewCheckout) router.replace("/performance-ai/subscribe");
+  }, [previewMode, pathname, isSportsV2, isCoachDemo, isNewCheckout, router]);
 
   const isPerformanceAI =
     pathname === "/performance-ai" ||
     pathname.startsWith("/performance-ai/");
 
-  const isSportsV2 = pathname === "/sports-v2" || pathname.startsWith("/sports-v2/");
-  const [enteredFromV2, setEnteredFromV2] = useState(false);
   useEffect(() => {
-    if (isSportsV2) {
-      setEnteredFromV2(true);
-      try { sessionStorage.setItem("sports-v2-coach-navigation", "1"); } catch {}
-    } else if (isPerformanceAI) {
-      try { setEnteredFromV2(sessionStorage.getItem("sports-v2-coach-navigation") === "1"); } catch {}
-    } else {
-      setEnteredFromV2(false);
-      try { sessionStorage.removeItem("sports-v2-coach-navigation"); } catch {}
-    }
-  }, [isSportsV2, isPerformanceAI]);
-  const coachDemo = previewCoach && pathname === "/coach-chat-demo";
-  const useV2CoachNav = coachDemo || (isPerformanceAI && (previewCoach || enteredFromV2));
-
-  useEffect(() => {
-    const background = isPerformanceAI || coachDemo
+    const background = isPerformanceAI || isCoachDemo
       ? "#050506"
       : "#ffffff";
 
     document.documentElement.style.background = background;
     document.body.style.background = background;
-  }, [isPerformanceAI, coachDemo]);
+  }, [isPerformanceAI, isCoachDemo]);
 
   const showHeader =
     pathname === "/" ||
@@ -66,9 +101,12 @@ export default function AppShell({
     pathname.startsWith("/beachtennis") ||
     pathname.startsWith("/groups/") ||
     pathname.startsWith("/activities/") ||
-    pathname.startsWith("/events/") ||
-    pathname === "/sports-v2" ||
-    pathname.startsWith("/sports-v2/");
+    pathname.startsWith("/events/") || isSportsV2;
+
+  const protectedPage = isSportsV2 || isCoachDemo || isNewCheckout;
+  const waiting = (previewMode === null && (protectedPage || pathname === "/intro" || isPerformanceAI))
+    || (previewMode === false && protectedPage) || (previewMode === true && pathname === "/intro");
+  const coachNav = previewMode === true && (isPerformanceAI || isCoachDemo);
 
   return (
     <>
@@ -78,11 +116,11 @@ export default function AppShell({
 
       {showHeader && <Header />}
 
-      <CoachV2NavigationContext.Provider value={useV2CoachNav}>
-        {children}
+      <CoachV2NavigationContext.Provider value={previewMode === true}>
+        {waiting ? <main style={{ padding: 24, textAlign: "center", color: isPerformanceAI || isCoachDemo ? "#fff" : "#333" }}>Carregando...</main> : children}
       </CoachV2NavigationContext.Provider>
 
-      {!hideBottomNav && (useV2CoachNav ? <SportsV2Navbar coachAppearance /> : <BottomNavbar />)}
+      {!hideBottomNav && !waiting && (coachNav ? <SportsV2Navbar coachAppearance /> : <BottomNavbar />)}
     </>
   );
 }

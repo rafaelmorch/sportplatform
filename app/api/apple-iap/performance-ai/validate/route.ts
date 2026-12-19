@@ -6,8 +6,7 @@ import {
 } from "@apple/app-store-server-library";
 
 import { APPLE_ROOT_CERTIFICATES } from "@/lib/apple-root-certificates";
-import { APPLE_RUN_CLUB_COMMUNITY_ID, APPLE_RUN_CLUB_PRODUCT_ID, isAppleCoachProduct } from "@/lib/apple-iap-products";
-import { appleTransactionWasRevoked, findLegacyRunClubTransaction, syncExistingRunClubCoach } from "@/lib/apple-runclub-coach";
+import { APPLE_PERFORMANCE_AI_PRODUCT_ID } from "@/lib/apple-iap-products";
 
 const APPLE_BUNDLE_ID = "com.platformsports.app";
 const APPLE_APP_ID = 6758588667;
@@ -48,7 +47,6 @@ async function verifyAppleTransaction(jws: string) {
 }
 
 export async function POST(req: Request) {
-  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ error: "Pagamento desativado na prévia." }, { status: 403 });
   const supabaseUrl =
     process.env.SUPABASE_URL?.trim();
 
@@ -117,7 +115,8 @@ export async function POST(req: Request) {
       await verifyAppleTransaction(jwsRepresentation);
 
     if (
-      !isAppleCoachProduct(transaction.productId)
+      transaction.productId !==
+      APPLE_PERFORMANCE_AI_PRODUCT_ID
     ) {
       return NextResponse.json(
         { error: "Invalid Performance AI Apple product." },
@@ -155,31 +154,12 @@ export async function POST(req: Request) {
 
     if (
       transaction.revocationDate ||
-      transaction.expiresDate <= Date.now() ||
-      await appleTransactionWasRevoked(supabase, transaction.transactionId)
+      transaction.expiresDate <= Date.now()
     ) {
       return NextResponse.json(
         { error: "Apple subscription is not active." },
         { status: 400 }
       );
-    }
-
-    // Restore an old Run Club purchase without removing its original membership.
-    // The existing community record and Coach record must refer to the same owner.
-    if (transaction.productId === APPLE_RUN_CLUB_PRODUCT_ID) {
-      const legacy = await findLegacyRunClubTransaction(supabase, transaction.originalTransactionId, environment);
-      if (legacy) {
-        if (legacy.user_id !== user.id || legacy.apple_app_account_token !== user.id) {
-          return NextResponse.json({ error: "Apple purchase belongs to another account." }, { status: 403 });
-        }
-        const { error: legacyError } = await supabase.rpc("activate_apple_community_membership", {
-          p_community_id: APPLE_RUN_CLUB_COMMUNITY_ID, p_user_id: user.id,
-          p_product_id: transaction.productId, p_transaction_id: transaction.transactionId,
-          p_original_transaction_id: transaction.originalTransactionId, p_environment: environment,
-          p_app_account_token: transaction.appAccountToken, p_expires_at: new Date(transaction.expiresDate).toISOString(),
-        });
-        if (legacyError) return NextResponse.json({ error: "Unable to restore previous Run Club benefits." }, { status: 503 });
-      }
     }
 
     const { error: activationError } = await supabase.rpc(
@@ -205,10 +185,6 @@ export async function POST(req: Request) {
         { error: "Failed to activate Apple Performance AI subscription." },
         { status: 500 }
       );
-    }
-
-    if (transaction.productId === APPLE_RUN_CLUB_PRODUCT_ID) {
-      await syncExistingRunClubCoach(supabase, transaction.originalTransactionId, environment);
     }
 
     return NextResponse.json({

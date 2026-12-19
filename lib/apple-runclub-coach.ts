@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { APPLE_RUN_CLUB_COMMUNITY_ID, APPLE_RUN_CLUB_PRODUCT_ID } from "@/lib/apple-iap-products";
+import { APPLE_RUN_CLUB_COMMUNITY_ID, APPLE_RUN_CLUB_PRODUCT_ID } from "@/lib/apple-iap-coach-v2-products";
 
 const fields = "user_id,status,subscription_status,current_period_end,apple_product_id,apple_transaction_id,apple_original_transaction_id,apple_environment,apple_app_account_token";
 

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import {
+  useContext,
   useEffect,
   useMemo,
   useState,
@@ -12,6 +13,7 @@ import {
   useSearchParams,
 } from "next/navigation";
 
+import { CoachV2NavigationContext } from "@/lib/features/coach-navigation";
 import PerformanceAiFloatingMenu from "@/components/performance-ai/PerformanceAiFloatingMenu";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
@@ -31,6 +33,7 @@ export default function PerformanceAiSubscriptionGate({
   children,
 }: PerformanceAiSubscriptionGateProps) {
   const router = useRouter();
+  const useBeta = useContext(CoachV2NavigationContext);
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const supabase = useMemo(() => supabaseBrowser, []);
@@ -41,7 +44,7 @@ export default function PerformanceAiSubscriptionGate({
     useState<string | null>(null);
 
   const isSubscriptionPage =
-    pathname === "/performance-ai/subscribe" || pathname.startsWith("/performance-ai/subscribe/");
+    pathname === "/performance-ai/subscribe" || (useBeta && pathname === "/performance-ai/subscribe/checkout");
 
   const isHealthPage =
     pathname === "/performance-ai/health";
@@ -286,7 +289,7 @@ export default function PerformanceAiSubscriptionGate({
     <>
       {children}
 
-      {!isPublicPerformanceAiPage && pathname !== "/performance-ai/chat" ? (
+      {!isPublicPerformanceAiPage && !(useBeta && pathname === "/performance-ai/chat") ? (
         <PerformanceAiFloatingMenu />
       ) : null}
     </>

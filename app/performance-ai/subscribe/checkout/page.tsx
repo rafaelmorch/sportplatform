@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
-import { APPLE_PERFORMANCE_AI_PRODUCT_ID } from "@/lib/apple-iap-products";
+import { APPLE_PERFORMANCE_AI_PRODUCT_ID } from "@/lib/apple-iap-coach-v2-products";
 import { COACH_PREVIEW_PRICE, getCoachOffer, restoreCoachApple, useCoachOffer, validateCoachAppleReceipt } from "../useCoachOffer";
 import styles from "../subscription.module.css";
 
@@ -20,47 +20,9 @@ export default function CoachCheckout() {
   const [working, setWorking] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const busy = useRef(false);
-  useEffect(() => { if (offer?.active && !offer.preview) router.replace(offer.healthCompleted ? "/performance-ai" : "/performance-ai/health"); }, [offer, router]);
+  useEffect(() => { if (offer?.active) router.replace(offer.healthCompleted ? "/performance-ai" : "/performance-ai/health"); }, [offer, router]);
 
-  async function start(restoreOnly = false) {
-    if (busy.current || offer?.preview || (!restoreOnly && (!terms || !price))) return;
-    busy.current = true; setWorking(true); setMessage(null);
-    try {
-      const { data, error: sessionError } = await supabaseBrowser.auth.getSession();
-      if (sessionError) throw sessionError;
-      const session = data.session;
-      if (!session) { router.push("/login"); return; }
-      const token = session.access_token;
-      const nativeIos = Capacitor.isNativePlatform() && Capacitor.getPlatform() === "ios";
-      const latest = await getCoachOffer(nativeIos, token);
-      if (latest.preview) throw new Error("Pagamento desativado na prévia.");
-      if (latest.active) { router.replace(latest.healthCompleted ? "/performance-ai" : "/performance-ai/health"); return; }
-      if (nativeIos) {
-        if (!Capacitor.isPluginAvailable("NativePurchases")) throw new Error("Compras Apple indisponíveis. Atualize o aplicativo.");
-        // Check for existing StoreKit subscriptions before showing a new purchase.
-        if (await restoreCoachApple(token, restoreOnly)) { router.replace("/performance-ai"); return; }
-        if (restoreOnly || latest.restoreRequired) throw new Error("Nenhuma compra ativa foi restaurada. Verifique sua conta Apple antes de contratar.");
-        if (latest.existing) throw new Error("Existe uma assinatura em seu cadastro. Verifique seu status antes de contratar novamente.");
-        const { NativePurchases, PURCHASE_TYPE } = await import("@capgo/native-purchases");
-        const { products } = await NativePurchases.getProducts({ productIdentifiers: [APPLE_PERFORMANCE_AI_PRODUCT_ID], productType: PURCHASE_TYPE.SUBS });
-        const product = products.find(p => p.identifier === APPLE_PERFORMANCE_AI_PRODUCT_ID);
-        if (!product?.priceString || product.priceString !== price) throw new Error("O preço da Apple mudou ou está indisponível. Atualize esta página.");
-        const purchase = await NativePurchases.purchaseProduct({ productIdentifier: APPLE_PERFORMANCE_AI_PRODUCT_ID, productType: PURCHASE_TYPE.SUBS, appAccountToken: session.user.id, autoAcknowledgePurchases: false });
-        if (!purchase.jwsRepresentation || !await validateCoachAppleReceipt(purchase.jwsRepresentation, token)) throw new Error("A assinatura ainda não foi validada. Use Restaurar compras para recuperar uma compra concluída.");
-        await NativePurchases.acknowledgePurchase({ purchaseToken: purchase.transactionId });
-        router.replace("/performance-ai");
-        return;
-      }
-      if (restoreOnly || latest.restoreRequired || latest.existing) throw new Error("Já existe uma assinatura. Verifique seu status ou restaure a compra no app iOS.");
-      if (!latest.webPrice || latest.webPrice !== price) throw new Error("O preço foi atualizado ou está indisponível. Atualize a página.");
-      const response = await fetch("/api/performance-ai/create-checkout", { method: "POST", headers: { Authorization: "Bearer " + token } });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || typeof result?.url !== "string") throw new Error(result?.error || "Não foi possível iniciar o pagamento.");
-      if (Capacitor.isNativePlatform()) { const { Browser } = await import("@capacitor/browser"); await Browser.open({ url: result.url }); }
-      else window.location.assign(result.url);
-    } catch (e) { setMessage(e instanceof Error ? e.message : "Não foi possível iniciar o pagamento."); }
-    finally { busy.current = false; setWorking(false); }
-  }
+  async function start(restoreOnly = false) { setMessage(restoreOnly ? "Restauração desativada na prévia." : "Pagamento desativado na prévia."); }
   const simulateIos = offer?.preview === true && params.get("preview") === "ios";
   const displayIos = ios || simulateIos;
   const previewPrice = Boolean(offer?.preview && (simulateIos && !ios || !price));

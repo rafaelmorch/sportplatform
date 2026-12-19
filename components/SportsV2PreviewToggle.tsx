@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { isSportsV2Admin } from "@/lib/features/sports-v2-preview";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
 export default function SportsV2PreviewToggle() {
-  const router = useRouter();
   const [allowed, setAllowed] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -16,7 +15,7 @@ export default function SportsV2PreviewToggle() {
     (async () => {
       const { data: { user } } = await supabaseBrowser.auth.getUser();
       if (!active) return;
-      if (!user || user.email?.toLowerCase() !== "rmorch@plataformasports.app") {
+      if (!isSportsV2Admin(user)) {
         setBusy(false);
         return;
       }
@@ -38,7 +37,7 @@ export default function SportsV2PreviewToggle() {
     setBusy(true);
     setError("");
     const { data: { user } } = await supabaseBrowser.auth.getUser();
-    if (!user || user.email?.toLowerCase() !== "rmorch@plataformasports.app") {
+    if (!isSportsV2Admin(user)) {
       setError("Acesso não autorizado.");
       setBusy(false);
       return;
@@ -54,8 +53,7 @@ export default function SportsV2PreviewToggle() {
     }
     setEnabled(next);
     setBusy(false);
-    router.push(next ? "/sports-v2" : "/");
-    router.refresh();
+    window.location.replace(next ? "/sports-v2" : "/intro");
   }
 
   if (!allowed) return null;

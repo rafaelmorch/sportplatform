@@ -1,13 +1,16 @@
+import { isSportsV2PreviewEnabled } from "@/lib/features/sports-v2-preview";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
-import { APPLE_RUN_CLUB_COMMUNITY_ID, APPLE_RUN_CLUB_PRODUCT_ID } from "@/lib/apple-iap-products";
+import { APPLE_RUN_CLUB_COMMUNITY_ID, APPLE_RUN_CLUB_PRODUCT_ID } from "@/lib/apple-iap-coach-v2-products";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET(req: Request) {
-  const preview = process.env.VERCEL_ENV === "preview";
+  const preview = true;
+  const authorization = req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
+  if (!authorization) return NextResponse.json({ error: "Sessão necessária." }, { status: 401 });
   const apple = new URL(req.url).searchParams.get("channel") === "apple";
   let webPrice: string | null = null;
   // Preserve the existing Stripe product and price. Do not copy ASHLAI's web price.
@@ -32,6 +35,7 @@ export async function GET(req: Request) {
     const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: { user }, error: authError } = await db.auth.getUser(token);
     if (authError || !user) return NextResponse.json({ error: "Sessão inválida." }, { status: 401 });
+    if (!await isSportsV2PreviewEnabled(db,user)) return NextResponse.json({ error: "Prévia indisponível." }, { status: 403 });
     const { data: subscriptions, error: subError } = await db.from("performance_ai_subscriptions")
       .select("status,current_period_end,answers_certified,waiver_accepted,health_form_completed_at")
       .eq("user_id", user.id).in("status", ["active", "trialing", "past_due", "incomplete"]).order("created_at", { ascending: false });
