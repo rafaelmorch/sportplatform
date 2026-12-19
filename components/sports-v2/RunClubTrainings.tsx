@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, ChevronDown, Share2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
+import RunClubMetrics from "@/components/sports-v2/RunClubMetrics";
 
 export type Workout={id:string; name:string|null; sport_type:string|null; start_date:string|null; distance_m:number|null; moving_time_s:number|null; elev_gain_m:number|null; provider:string|null; calories:number|null; avg_heartrate:number|null; max_heartrate:number|null; device_name:string|null};
 export const WORKOUT_COLUMNS="id,name,sport_type,start_date,distance_m,moving_time_s,elev_gain_m,provider,calories,avg_heartrate,max_heartrate,device_name";
@@ -13,7 +14,7 @@ export const pace=(a:Workout)=>a.distance_m&&a.distance_m>0&&a.moving_time_s&&a.
 export const workoutDate=(a:Workout)=>a.start_date&&Number.isFinite(Date.parse(a.start_date))?new Date(a.start_date).toLocaleDateString("pt-BR"):"Data indisponível";
 const sources:Record<string,string>={garmin:"Garmin",strava:"Strava",apple_health:"Apple Health",health_connect:"Health Connect",fitbit:"Fitbit"};
 export const workoutSummary=(a:Workout)=>"Treino compartilhado: "+workoutName(a).replace(/[\r\n]+/g," ")+"\n"+workoutDate(a)+"\nDistância: "+distance(a.distance_m)+"  •  Tempo: "+duration(a.moving_time_s)+"  •  Ritmo: "+pace(a);
-export function WorkoutStats({workout:a}:{workout:Workout}){return <div className="rc-stats"><div><small>Distância</small><strong>{distance(a.distance_m)}</strong></div><div><small>Tempo</small><strong>{duration(a.moving_time_s)}</strong></div><div><small>Ritmo</small><strong>{pace(a)}</strong></div></div>}
+export function WorkoutStats({workout:a}:{workout:Workout}){return <RunClubMetrics metrics={[{label:"Distância",value:distance(a.distance_m)},{label:"Tempo",value:duration(a.moving_time_s)},{label:"Ritmo",value:pace(a)}]}/>}
 export default function RunClubTrainings({userId,onShare,demoWorkouts}:{userId:string;onShare:(a:Workout)=>void;demoWorkouts?:Workout[]}){
  const [rows,setRows]=useState<Workout[]>(demoWorkouts??[]),[loading,setLoading]=useState(!demoWorkouts),[error,setError]=useState(""),[period,setPeriod]=useState("all"),[sport,setSport]=useState("all"),[open,setOpen]=useState<string|null>(null),[retry,setRetry]=useState(0);
  useEffect(()=>{if(demoWorkouts){setRows(demoWorkouts);setLoading(false);return;}let live=true;setLoading(true);setRows([]);setError("");async function load(){try{
@@ -29,7 +30,7 @@ export default function RunClubTrainings({userId,onShare,demoWorkouts}:{userId:s
  return <section aria-label="Histórico de treinos">
  <div className="rc-heading"><h2>Meus treinos</h2><span>{filtered.length} atividades</span></div>
  <div className="rc-filters"><select aria-label="Período" value={period} onChange={e=>{setPeriod(e.target.value);setOpen(null)}}><option value="all">Todo o histórico</option><option value="week">Últimos 7 dias</option><option value="month">Este mês</option><option value="year">Este ano</option></select><select aria-label="Esporte" value={sport} onChange={e=>{setSport(e.target.value);setOpen(null)}}><option value="all">Todos os esportes</option>{Array.from(new Set(rows.map(a=>a.sport_type).filter(Boolean))).map(s=><option key={s} value={s!}>{s}</option>)}</select></div>
- <div className="rc-stats rc-totals"><div><small>Distância total</small><strong>{distance(totals.distance)}</strong></div><div><small>Tempo de treino</small><strong>{duration(totals.time)}</strong></div><div><small>Calorias registradas</small><strong>{totals.calCount?Math.round(totals.cal).toLocaleString("pt-BR")+" kcal":"—"}</strong></div><div><small>Atividades</small><strong>{filtered.length}</strong></div></div>
+ <RunClubMetrics total metrics={[{label:"Distância total",value:distance(totals.distance)},{label:"Tempo de treino",value:duration(totals.time)},{label:"Calorias registradas",value:totals.calCount?Math.round(totals.cal).toLocaleString("pt-BR")+" kcal":"—"},{label:"Atividades",value:filtered.length}]}/>
  {totals.calCount<filtered.length&&<p className="rc-muted">Todas as calorias disponíveis foram somadas; alguns treinos não têm esse dado.</p>}
  {chart.length>0&&<section className="rc-chart"><h3>Evolução da distância</h3><div className="rc-chart-scroll" tabIndex={0}><div className="rc-chart-bars">{chart.map(([date,km])=><div key={date} title={date+": "+km.toFixed(2)+" km"}><span>{km.toFixed(1)}</span><i style={{height:Math.max(2,Math.round(km/Math.max(1,...chart.map(x=>x[1]))*60))}}/><small>{date.length===10?date.slice(8)+"/"+date.slice(5,7):date.slice(5)+"/"+date.slice(2,4)}</small></div>)}</div></div></section>}
  <h3 className="rc-section-title">Histórico de atividades</h3>
