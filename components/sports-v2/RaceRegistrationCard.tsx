@@ -57,7 +57,6 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
   if (variant === "agenda") {
     return (
       <article className="sports-v2-agenda-feature">
-        <div className="sports-v2-agenda-photo sports-v2-dark-only" role="img" aria-label="Imagem ilustrativa de corrida em comunidade" />
         <header className="sports-v2-agenda-feature-banner">
           <div className="sports-v2-agenda-feature-date" aria-label="3 de janeiro de 2027"><strong>03</strong><span>JAN</span></div>
           <div className="sports-v2-agenda-feature-title">
@@ -66,12 +65,17 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
           </div>
           <Link href={race2027.detailPath} aria-label="Detalhes da corrida" className="sports-v2-agenda-feature-arrow"><ArrowUpRight size={21} strokeWidth={1.7}/></Link>
         </header>
+        <figure className="sports-v2-agenda-photo sports-v2-dark-only" aria-label="Medalha e corrida">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sports-v2-agenda-medal" src={race2027.image} alt="Imagem ilustrativa da medalha dourada Million Run" decoding="async" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sports-v2-agenda-runners" src="/sports-v2/run-hero-dark.webp" alt="Imagem ilustrativa de corredores em movimento" decoding="async" />
+        </figure>
         <div className="sports-v2-agenda-feature-body">
         <div className="sports-v2-agenda-info">
-          <div className="sports-v2-race-types"><span><MapIcon size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Presencial</span><span><MonitorSmartphone size={15} strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter" /> Virtual</span></div>
           <div className="sports-v2-agenda-registration" role="status">
             {status === "paid" ? <CheckCircle2 size={15}/> : <Ticket size={15}/>}
-            <span>{statusText[status]}{mode ? ` · ${mode}` : ""}</span>
+            <span>{statusText[status]}</span>
           </div>
         </div>
         <div className="sports-v2-agenda-side">
