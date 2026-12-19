@@ -26,8 +26,11 @@ export default async function SportsHome() {
         <h2>Sua comunidade</h2>
         <Link href="/sports-v2/community" className="sports-v2-community-feature">
           <span className="sports-v2-community-photo" aria-hidden="true" />
-          <span className="sports-v2-community-feature-text"><strong>Corra junto.</strong><small>Grupos, treinos e feed</small></span>
-          <ArrowRight size={21} aria-hidden="true"/>
+          <span className="sports-v2-community-feature-text">
+            <strong>Corra junto.</strong>
+            <small>Grupos, treinos e feed</small>
+            <span className="sports-v2-community-access">Ver comunidades <ArrowRight size={16} aria-hidden="true"/></span>
+          </span>
         </Link>
       </section>
       <section className="sports-v2-section">
