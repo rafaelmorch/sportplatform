@@ -36,16 +36,17 @@ export default function AppShell({
       try { sessionStorage.removeItem("sports-v2-coach-navigation"); } catch {}
     }
   }, [isSportsV2, isPerformanceAI]);
-  const useV2CoachNav = isPerformanceAI && (previewCoach || enteredFromV2);
+  const coachDemo = previewCoach && pathname === "/coach-chat-demo";
+  const useV2CoachNav = coachDemo || (isPerformanceAI && (previewCoach || enteredFromV2));
 
   useEffect(() => {
-    const background = isPerformanceAI
+    const background = isPerformanceAI || coachDemo
       ? "#050506"
       : "#ffffff";
 
     document.documentElement.style.background = background;
     document.body.style.background = background;
-  }, [isPerformanceAI]);
+  }, [isPerformanceAI, coachDemo]);
 
   const showHeader =
     pathname === "/" ||

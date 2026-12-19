@@ -286,7 +286,7 @@ export default function PerformanceAiSubscriptionGate({
     <>
       {children}
 
-      {!isPublicPerformanceAiPage ? (
+      {!isPublicPerformanceAiPage && pathname !== "/performance-ai/chat" ? (
         <PerformanceAiFloatingMenu />
       ) : null}
     </>

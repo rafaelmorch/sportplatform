@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import { COACH_CHAT_CONSENT_VERSION } from "@/lib/coach-chat-consent-version";
 
 type ConversationMessage = {
   role: "user" | "coach";
@@ -124,6 +126,22 @@ function isValidPlan(value: unknown): value is CoachPlan {
 
 export async function POST(req: Request) {
   try {
+    // Access is checked on the server as well as the UI. The visual demo never calls this endpoint.
+    const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
+    if(!token)return NextResponse.json({error:"Entre na sua conta para conversar com a Ashley."},{status:401});
+    const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if(!url||!key)return NextResponse.json({error:"Serviço temporariamente indisponível."},{status:503});
+    const supabase=createClient(url,key,{global:{headers:{Authorization:`Bearer ${token}`}},auth:{persistSession:false,autoRefreshToken:false}});
+    const {data:{user},error:authError}=await supabase.auth.getUser(token);
+    if(authError||!user)return NextResponse.json({error:"Sua sessão expirou. Entre novamente."},{status:401});
+    const {data:membership,error:subscriptionError}=await supabase.from("performance_ai_subscriptions")
+      .select("id").eq("user_id",user.id).eq("status","active").gt("current_period_end",new Date().toISOString())
+      .eq("answers_certified",true).eq("waiver_accepted",true).not("health_form_completed_at","is",null).limit(1).maybeSingle();
+    if(subscriptionError)return NextResponse.json({error:"Não foi possível verificar a assinatura."},{status:503});
+    if(!membership)return NextResponse.json({error:"Uma assinatura ativa e o formulário de saúde são necessários."},{status:403});
+    if(user.user_metadata?.sports_coach_chat_consent_version!==COACH_CHAT_CONSENT_VERSION||user.user_metadata?.sports_coach_chat_consent_granted!==true)
+      return NextResponse.json({error:"Autorize o processamento de IA para continuar.",code:"AI_CONSENT_REQUIRED"},{status:403});
+
     const apiKey = process.env.OPENAI_API_KEY;
 
     if (!apiKey) {
@@ -190,7 +208,7 @@ export async function POST(req: Request) {
       body.athleteContext ?? {};
 
     const instructions = `
-Você é o Coach oficial da Sports Platform.
+Você é Ashley, treinadora pessoal de inteligência artificial da Plataforma Sports. Responda em português brasileiro. Não se apresente como profissional de saúde nem prescreva dietas extremas, metas calóricas perigosas, purgação ou estratégias prejudiciais de perda de peso. Em questões médicas, oriente a procurar profissional qualificado.
 
 Você funciona como um agente capaz de conversar com o atleta e também atualizar
 o plano dos próximos 7 dias quando o atleta solicitar claramente uma alteração.

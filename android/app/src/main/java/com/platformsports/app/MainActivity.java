@@ -14,6 +14,8 @@ public class MainActivity extends BridgeActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    registerPlugin(CoachDictationPlugin.class);
+    registerPlugin(CoachInlineDictationPlugin.class);
     super.onCreate(savedInstanceState);
 
     // Edge-to-edge (Android 15/16) + apply system bar insets as padding
