@@ -28,8 +28,8 @@ export default async function SportsHome() {
           <span className="sports-v2-community-photo" aria-hidden="true" />
           <span className="sports-v2-community-feature-text">
             <strong>Corra junto.</strong>
-            <small>Grupos, treinos e feed</small>
-            <span className="sports-v2-community-access">Ver comunidades <ArrowRight size={16} aria-hidden="true"/></span>
+            <small>Treinos, feed e comunicados</small>
+            <span className="sports-v2-community-access">Ver Run Club <ArrowRight size={16} aria-hidden="true"/></span>
           </span>
         </Link>
       </section>
@@ -40,7 +40,7 @@ export default async function SportsHome() {
             <span className="sports-v2-icon-box tone-green"><ChartNoAxesColumnIncreasing size={23} strokeWidth={1.7} /></span><div><strong>Ranking</strong><small>Acompanhe seus pontos</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/sports-v2/community" className="sports-v2-quick-card sports-v2-light-community-shortcut">
-            <span className="sports-v2-icon-box tone-blue"><Users size={23} strokeWidth={1.7} /></span><div><strong>Comunidade</strong><small>Grupos e feed</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
+            <span className="sports-v2-icon-box tone-blue"><Users size={23} strokeWidth={1.7} /></span><div><strong>Comunidade</strong><small>Run Club · feed</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/integrations" className="sports-v2-quick-card">
             <span className="sports-v2-icon-box tone-blue"><Watch size={23} strokeWidth={1.7} /></span><div><strong>Meus dispositivos</strong><small>Conecte seu relógio</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />

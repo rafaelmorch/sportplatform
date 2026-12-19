@@ -387,3 +387,103 @@ body:has(.sports-v2-shell[data-sports-theme="dark"]) {
   .sports-v2-shell .sports-v2-header-actions { gap:6px; }
   .sports-v2-shell .sports-v2-brand img { width:124px; }
 }
+
+
+/* Run Club V2 entrance only. Legacy community subpages are deliberately untouched. */
+.sports-v2-runclub-hero {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  margin:calc(-1 * 24px) calc(-1 * var(--sv2-gutter)) 0;
+  min-height:clamp(220px,50vw,400px);
+  isolation:isolate;
+  background:
+    linear-gradient(to top,rgba(9,13,17,.95) 0%,rgba(9,13,17,.48) 34%,rgba(9,13,17,0) 72%),
+    url("/sports-v2/community-dark.webp") center 36% / cover no-repeat;
+  color:#fff;
+}
+.sports-v2-runclub-hero-copy {
+  position:relative;
+  z-index:1;
+  padding:25px var(--sv2-gutter) 22px;
+}
+.sports-v2-runclub-hero-copy h1 {
+  font-size:clamp(40px,10vw,73px);
+  line-height:.95;
+  font-weight:800;
+  font-style:italic;
+  text-transform:uppercase;
+  color:#fff;
+  letter-spacing:-.065em;
+  margin:0 0 8px;
+}
+.sports-v2-runclub-hero-copy p {
+  color:#f3f5f7;
+  font-size:13px;
+  margin:0;
+  font-weight:600;
+}
+.sports-v2-runclub-gate {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:16px 0;
+}
+.sports-v2-runclub-gate > div {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--sv2-text);
+}
+.sports-v2-runclub-gate > div svg { color:var(--sv2-accent); flex:none; }
+.sports-v2-runclub-gate .sports-v2-primary { min-height:40px; font-size:12px; white-space:nowrap; }
+.sports-v2-runclub-status { padding:15px 0; color:var(--sv2-muted); margin:0; font-size:13px; }
+.sports-v2-runclub-destinations {
+  margin:18px calc(-1 * var(--sv2-gutter)) 0;
+  background:#edf0f2;
+  border-top:2px solid #b8c5ce;
+  border-bottom:2px solid #b8c5ce;
+  padding:0 var(--sv2-gutter);
+}
+.sports-v2-runclub-destination {
+  color:var(--sv2-text);
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr) 23px;
+  align-items:center;
+  gap:13px;
+  min-height:84px;
+  text-decoration:none;
+  padding:14px 0;
+}
+.sports-v2-runclub-destination + .sports-v2-runclub-destination {
+  border-top:1px solid var(--sv2-border);
+}
+.sports-v2-runclub-destination-icon {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  color:#163954;
+  border-radius:2px;
+  background:#dce5eb;
+}
+.sports-v2-runclub-destination-copy { display:flex; flex-direction:column; min-width:0; gap:4px; }
+.sports-v2-runclub-destination-copy strong { font-size:17px; font-weight:700; line-height:1.2; letter-spacing:-.025em; }
+.sports-v2-runclub-destination-copy small { color:var(--sv2-muted); font-size:12px; line-height:1.35; }
+.sports-v2-runclub-destination > svg { color:var(--sv2-accent); }
+.sports-v2-runclub-destination-unavailable { opacity:.72; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-runclub-destinations {
+  background:#20262d;
+  border-color:#46515a;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-runclub-destination-icon {
+  color:var(--sv2-lime);
+  background:#2b343d;
+}
+@media(max-width:640px) {
+  .sports-v2-runclub-hero { margin-top:-20px; }
+  .sports-v2-runclub-destination { min-height:78px; }
+}

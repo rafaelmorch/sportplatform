@@ -1,124 +1,134 @@
 "use client";
 
 import Link from "next/link";
-import { Users, ArrowRight, MessageCircle, Activity, Megaphone } from "lucide-react";
+import { ArrowRight, MessageCircle, Activity, Megaphone, LockKeyhole } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
-import CommunityFeed from "@/components/membership/CommunityFeed";
-import CommunityActivityPanel from "@/components/sports-v2/CommunityActivityPanel";
 
-type Community = {
-  id: string;
-  name: string | null;
-  short_description: string | null;
-  cover_image_url: string | null;
-  banner_image_url: string | null;
-  is_active: boolean;
-  created_by: string | null;
-};
+// The existing active Run Club (also used by the original FreeRunClubPage).
+// The V2 preview does not change community records or legacy routes.
+const RUN_CLUB_ID = "a6dcbf1d-b7d3-4f70-a048-6f73bb46d1a1";
+const RUN_CLUB_PATH = `/groups/${RUN_CLUB_ID}`;
+type Access = "loading" | "signed-out" | "join" | "health" | "ready" | "unavailable" | "error";
+
+const destinations = [
+  { label: "Feed", detail: "Compartilhe sua corrida", icon: MessageCircle, href: `${RUN_CLUB_PATH}/inside/feed` },
+  { label: "Meus treinos", detail: "Acompanhe seu histórico", icon: Activity, href: `${RUN_CLUB_PATH}/inside/my-trainings` },
+  { label: "Comunicados", detail: "Avisos do Run Club", icon: Megaphone, href: `${RUN_CLUB_PATH}/inside` },
+];
 
 export default function CommunityPage() {
-  const [communities, setCommunities] = useState<Community[]>([]);
-  const [accessibleIds, setAccessibleIds] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [signedIn, setSignedIn] = useState(false);
-  const [userId, setUserId] = useState<string | null>(null);
-  const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
+  const [access, setAccess] = useState<Access>("loading");
 
   useEffect(() => {
-    let active = true;
+    let cancelled = false;
+    const update = (next: Access) => { if (!cancelled) setAccess(next); };
     async function load() {
       try {
         const { data: { session }, error: sessionError } = await supabaseBrowser.auth.getSession();
         if (sessionError) throw sessionError;
-        const { data: auth, error: authError } = session ? await supabaseBrowser.auth.getUser() : { data: { user: null }, error: null };
+        if (!session) { update("signed-out"); return; }
+        const { data: { user }, error: authError } = await supabaseBrowser.auth.getUser();
         if (authError) throw authError;
-        if (!active) return;
-        setSignedIn(Boolean(auth.user));
-        setUserId(auth.user?.id ?? null);
-        const { data: groups, error: groupError } = await supabaseBrowser
+        if (!user) { update("signed-out"); return; }
+
+        const { data: club, error: clubError } = await supabaseBrowser
           .from("app_membership_communities")
-          .select("id,name,short_description,cover_image_url,banner_image_url,is_active,created_by")
-          .eq("is_active", true);
-        if (groupError) throw groupError;
-        if (!active) return;
-        setCommunities((groups ?? []) as Community[]);
-        if (auth.user) {
-          const { data: memberships, error: membershipError } = await supabaseBrowser
-            .from("app_membership_requests")
-            .select("community_id")
-            .eq("user_id", auth.user.id)
-            .in("status", ["approved", "active"]);
-          if (membershipError) throw membershipError;
-          if (active) {
-            const ids = Array.from(new Set([...(memberships ?? []).map(row => row.community_id), ...((groups ?? []) as Community[]).filter(group => group.created_by === auth.user.id).map(group => group.id)]));
-            setAccessibleIds(ids);
-            setSelectedGroupId(current => current && ids.includes(current) ? current : ids[0] ?? null);
-          }
+          .select("id,created_by")
+          .eq("id", RUN_CLUB_ID)
+          .eq("is_active", true)
+          .maybeSingle();
+        if (clubError) throw clubError;
+        if (!club) { update("unavailable"); return; }
+
+        const { data: profile, error: profileError } = await supabaseBrowser
+          .from("profiles")
+          .select("is_admin")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (profileError) throw profileError;
+        if (club.created_by === user.id || profile?.is_admin === true) {
+          update("ready");
+          return;
         }
+
+        // Match existing Run Club access: active membership plus accepted health/safety form.
+        const { data: membership, error: membershipError } = await supabaseBrowser
+          .from("app_membership_requests")
+          .select("status")
+          .eq("community_id", RUN_CLUB_ID)
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (membershipError) throw membershipError;
+        if (membership?.status !== "active") { update("join"); return; }
+
+        const { data: form, error: formError } = await supabaseBrowser
+          .from("app_membership_health_forms")
+          .select("id")
+          .eq("community_id", RUN_CLUB_ID)
+          .eq("user_id", user.id)
+          .eq("answers_certified", true)
+          .eq("waiver_accepted", true)
+          .order("completed_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (formError) throw formError;
+        update(form ? "ready" : "health");
       } catch {
-        if (active) setError("Não foi possível carregar os grupos agora. Tente novamente.");
-      } finally {
-        if (active) setLoading(false);
+        update("error");
       }
     }
     void load();
-    return () => { active = false; };
+    const { data: { subscription } } = supabaseBrowser.auth.onAuthStateChange(event => {
+      if (event === "SIGNED_OUT") {
+        cancelled = true;
+        setAccess("signed-out");
+      }
+    });
+    return () => { cancelled = true; subscription.unsubscribe(); };
   }, []);
 
+  const gate = access === "signed-out" ? { title: "Entre para participar", cta: "Entrar", href: "/login" }
+    : access === "join" ? { title: "Faça parte do Run Club", cta: "Participar", href: RUN_CLUB_PATH }
+    : access === "health" ? { title: "Conclua seu cadastro no Run Club", cta: "Continuar cadastro", href: `${RUN_CLUB_PATH}/health` }
+    : null;
+
   return (
-    <main className="sports-v2-community" style={{ paddingBottom: 26 }}>
-      <div className="sports-v2-page-heading"><div><h1>Comunidade</h1><p>Corra junto, compartilhe e evolua.</p></div><span className="sports-v2-icon-box tone-green"><Users size={24}/></span></div>
-      <div className="sports-v2-community-hero sports-v2-dark-only" role="img" aria-label="Imagem ilustrativa de corredores celebrando juntos"/>
-      <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Grupos</h2><Link href="/groups" className="sports-v2-link">Explorar <ArrowRight size={15}/></Link></div>
-        {loading ? <p role="status">Carregando grupos...</p> : error ? (
-          <div className="sports-v2-card"><p role="alert">{error}</p></div>
-        ) : communities.length === 0 ? (
-          <div className="sports-v2-card"><p>Nenhum grupo ativo disponível no momento.</p></div>
-        ) : (
-          <div className="sports-v2-group-grid">
-            {communities.map(group => {
-              const isMember = accessibleIds.includes(group.id);
-              const image = group.cover_image_url || group.banner_image_url;
-              return (
-                <article key={group.id} className="sports-v2-card sports-v2-group">
-                  {image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={image} alt={group.name || "Grupo"} className="sports-v2-group-image" loading="lazy" />
-                  ) : <div className="sports-v2-group-placeholder"><Users size={34} strokeWidth={1.5}/></div>}
-                  <div className="sports-v2-group-body"><h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
-                  {group.short_description && <p style={{ color: "var(--sv2-muted, #64748b)" }}>{group.short_description}</p>}
-                  <p style={{ fontSize: 12, color: "var(--sv2-muted, #64748b)" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>
-                  <Link href={isMember ? `/groups/${group.id}/inside` : `/groups/${group.id}`} className="sports-v2-primary">
-                    {isMember ? "Entrar no grupo" : "Ver grupo"} <ArrowRight size={15}/>
-                  </Link>
-                  {isMember && (
-                    <div className="sports-v2-group-actions">
-                      <button type="button" onClick={() => setSelectedGroupId(group.id)} aria-pressed={selectedGroupId === group.id} className="sports-v2-choice"><MessageCircle size={16}/> Feed</button>
-                      <Link href={`/groups/${group.id}/inside`} className="sports-v2-choice"><Megaphone size={16}/> Comunicados</Link>
-                      <Link href={`/groups/${group.id}/inside/performance`} className="sports-v2-choice"><Activity size={16}/> Meus treinos</Link>
-                    </div>
-                  )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-        {!signedIn && !loading && <p style={{ color: "var(--sv2-muted, #64748b)" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
+    <main className="sports-v2-community sports-v2-runclub">
+      <section className="sports-v2-runclub-hero" aria-labelledby="runclub-title">
+        <div className="sports-v2-runclub-hero-copy">
+          <h1 id="runclub-title">Run Club</h1>
+          <p>Comunidade de corrida</p>
+        </div>
       </section>
-      <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Atividades da comunidade</h2></div><div className="sports-v2-card">
-        {userId && selectedGroupId && accessibleIds.includes(selectedGroupId) ? (
-          <>
-            <p style={{ color: "var(--sv2-muted, #64748b)" }}>Treinos, comunicados e feed do grupo selecionado.</p>
-            <CommunityActivityPanel communityId={selectedGroupId} userId={userId} />
-            <div className="sports-v2-feed" style={{ color: "var(--ps-feed-text, #111827)", background: "var(--ps-feed-surface, #fff)", borderRadius: 12, padding: 0 }}>
-              <CommunityFeed key={selectedGroupId} communityId={selectedGroupId} userId={userId} userName={null} mode="community" />
-            </div>
-          </>
-        ) : <p style={{ color: "var(--sv2-muted, #64748b)" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
-      </div></section>
+
+      {access === "loading" ? <p className="sports-v2-runclub-status" role="status">Verificando acesso ao Run Club…</p>
+        : access === "unavailable" ? <p className="sports-v2-runclub-status" role="status">O Run Club está temporariamente indisponível.</p>
+        : access === "error" ? <p className="sports-v2-runclub-status" role="alert">Não foi possível verificar seu acesso. Atualize a página para tentar de novo.</p>
+        : gate ? (
+          <section className="sports-v2-runclub-gate" aria-label="Acesso ao Run Club">
+            <div><LockKeyhole size={17} aria-hidden="true"/><strong>{gate.title}</strong></div>
+            <Link href={gate.href} className="sports-v2-primary">{gate.cta}<ArrowRight size={16}/></Link>
+          </section>
+        ) : null}
+
+      <section className="sports-v2-runclub-destinations" aria-label="Run Club">
+        {destinations.map(({ label, detail, icon: Icon, href }) => {
+          const available = access === "ready" || gate !== null;
+          const content = (
+            <>
+              <span className="sports-v2-runclub-destination-icon"><Icon size={25} strokeWidth={1.7} aria-hidden="true"/></span>
+              <span className="sports-v2-runclub-destination-copy"><strong>{label}</strong><small>{detail}</small></span>
+              {available && (access === "ready" ? <ArrowRight size={19} aria-hidden="true"/> : <LockKeyhole size={17} aria-hidden="true"/>)}
+            </>
+          );
+          return available ? (
+            <Link key={label} href={access === "ready" ? href : gate!.href} className="sports-v2-runclub-destination">{content}</Link>
+          ) : (
+            <div key={label} className="sports-v2-runclub-destination sports-v2-runclub-destination-unavailable">{content}</div>
+          );
+        })}
+      </section>
     </main>
   );
 }
