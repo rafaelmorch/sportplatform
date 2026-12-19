@@ -57,6 +57,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
   if (variant === "agenda") {
     return (
       <article className="sports-v2-agenda-feature">
+        <div className="sports-v2-agenda-photo sports-v2-dark-only" role="img" aria-label="Imagem ilustrativa de corrida em comunidade" />
         <header className="sports-v2-agenda-feature-banner">
           <div className="sports-v2-agenda-feature-date" aria-label="3 de janeiro de 2027"><strong>03</strong><span>JAN</span></div>
           <div className="sports-v2-agenda-feature-title">
@@ -85,6 +86,17 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
 
   return (
     <article className="sports-v2-race">
+      <div className="sports-v2-cinematic-hero sports-v2-dark-only">
+        <span className="sports-v2-hero-credit">Imagem ilustrativa</span>
+        <div className="sports-v2-cinematic-copy">
+          <span className="sports-v2-cinematic-kicker">Próxima corrida</span>
+          <h1>Platform Sports<br/>Run 2027</h1>
+          <div className="sports-v2-cinematic-actions">
+            <span>03 JAN · 8H30</span>
+            <Link className="sports-v2-primary" href={race2027.registrationPath}>{action}<ArrowUpRight size={16}/></Link>
+          </div>
+        </div>
+      </div>
       <div className="sports-v2-race-art">
         <div className="sports-v2-race-art-copy">
           <span className="sports-v2-race-brand">PLATFORM SPORTS</span>
@@ -111,7 +123,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
             {status === "paid" ? <CheckCircle2 size={18} /> : <Ticket size={18} />}
             <div><strong>{statusText[status]}</strong>{mode && <small>Modalidade {mode}</small>}{paymentEnabled === false && status !== "paid" && status !== "processing" && <small>Pagamento em breve</small>}</div>
           </div>
-          <Link className="sports-v2-primary" href={race2027.registrationPath}>{action}<ArrowUpRight size={16} /></Link>
+          <Link className="sports-v2-primary sports-v2-race-light-cta" href={race2027.registrationPath}>{action}<ArrowUpRight size={16} /></Link>
         </div>
       </div>
     </article>

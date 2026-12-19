@@ -22,13 +22,21 @@ export default async function SportsHome() {
       )}
       {!featured && (!events || events.length === 0) && <section className="sports-v2-card"><p>{events ? "Novos eventos em breve." : "Não foi possível consultar os eventos agora."}</p></section>}
       {featured && events === null && <p className="sports-v2-small-note">Os demais eventos estão temporariamente indisponíveis.</p>}
+      <section className="sports-v2-home-community sports-v2-dark-only" aria-label="Sua comunidade">
+        <h2>Sua comunidade</h2>
+        <Link href="/sports-v2/community" className="sports-v2-community-feature">
+          <span className="sports-v2-community-photo" aria-hidden="true" />
+          <span className="sports-v2-community-feature-text"><strong>Corra junto.</strong><small>Grupos, treinos e feed</small></span>
+          <ArrowRight size={21} aria-hidden="true"/>
+        </Link>
+      </section>
       <section className="sports-v2-section">
         <div className="sports-v2-section-heading"><h2>Sua experiência</h2></div>
         <div className="sports-v2-quick-grid">
           <Link href="/sports-v2/ranking" className="sports-v2-quick-card">
             <span className="sports-v2-icon-box tone-green"><ChartNoAxesColumnIncreasing size={23} strokeWidth={1.7} /></span><div><strong>Ranking</strong><small>Acompanhe seus pontos</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
-          <Link href="/sports-v2/community" className="sports-v2-quick-card">
+          <Link href="/sports-v2/community" className="sports-v2-quick-card sports-v2-light-community-shortcut">
             <span className="sports-v2-icon-box tone-blue"><Users size={23} strokeWidth={1.7} /></span><div><strong>Comunidade</strong><small>Grupos e feed</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/integrations" className="sports-v2-quick-card">

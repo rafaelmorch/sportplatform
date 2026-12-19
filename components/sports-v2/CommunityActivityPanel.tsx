@@ -58,7 +58,7 @@ export default function CommunityActivityPanel({ communityId, userId }: { commun
   return (
     <div style={{ display: "grid", gap: 18, marginTop: 20 }}>
       {loading && <p role="status">Carregando treinos e comunicados...</p>}
-      {error && <p role="alert" style={{ color: "#b91c1c" }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "var(--sv2-danger, #b91c1c)" }}>{error}</p>}
       {!loading && (
         <>
           <section className="sports-v2-card">
@@ -72,9 +72,9 @@ export default function CommunityActivityPanel({ communityId, userId }: { commun
             <p><strong>{filtered.length}</strong> atividades · <strong>{distanceKm.toFixed(1)} km</strong> no período</p>
             {filtered.length === 0 ? <p>Nenhum treino encontrado neste período.</p> : (
               <div style={{ display: "grid", gap: 10 }}>
-                {filtered.slice(0, 15).map(a => <article key={a.id} style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}>
+                {filtered.slice(0, 15).map(a => <article key={a.id} style={{ borderTop: "1px solid var(--sv2-border, #e2e8f0)", paddingTop: 10 }}>
                   <strong>{a.name || a.sport_type || "Atividade"}</strong>
-                  <p style={{ color: "#64748b", margin: "6px 0" }}>{a.start_date ? new Date(a.start_date).toLocaleDateString("pt-BR") : "Sem data"} · {((Number(a.distance) || 0) / 1000).toFixed(2)} km</p>
+                  <p style={{ color: "var(--sv2-muted, #64748b)", margin: "6px 0" }}>{a.start_date ? new Date(a.start_date).toLocaleDateString("pt-BR") : "Sem data"} · {((Number(a.distance) || 0) / 1000).toFixed(2)} km</p>
                 </article>)}
                 {filtered.length > 15 && <p>Exibindo as 15 atividades mais recentes.</p>}
               </div>
@@ -83,9 +83,9 @@ export default function CommunityActivityPanel({ communityId, userId }: { commun
           <section className="sports-v2-card">
             <h2>Comunicados</h2>
             {highlights.length === 0 ? <p>Nenhum comunicado ativo neste grupo.</p> : highlights.map(item =>
-              <article key={item.id} style={{ borderTop: "1px solid #e2e8f0", padding: "12px 0" }}>
+              <article key={item.id} style={{ borderTop: "1px solid var(--sv2-border, #e2e8f0)", padding: "12px 0" }}>
                 <strong>{item.title}</strong>
-                {item.content && <p style={{ color: "#64748b", whiteSpace: "pre-wrap" }}>{item.content}</p>}
+                {item.content && <p style={{ color: "var(--sv2-muted, #64748b)", whiteSpace: "pre-wrap" }}>{item.content}</p>}
               </article>
             )}
           </section>

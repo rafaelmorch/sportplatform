@@ -640,7 +640,7 @@ export default function CommunityFeed({
               fontSize: 18,
               fontWeight: 700,
               margin: "0 0 4px 0",
-              color: "#0f172a",
+              color: "var(--ps-feed-text, #0f172a)",
             }}
           >
             Group Feed
@@ -648,7 +648,7 @@ export default function CommunityFeed({
 
           <div
             style={{
-              color: "#64748b",
+              color: "var(--ps-feed-muted, #64748b)",
               fontSize: 13,
             }}
           >
@@ -662,7 +662,7 @@ export default function CommunityFeed({
             textDecoration: "none",
             borderRadius: 999,
             padding: "10px 16px",
-            background: "#22c55e",
+            background: "var(--ps-feed-accent, #22c55e)",
             color: "#052e16",
             fontWeight: 700,
             fontSize: 12,
@@ -676,7 +676,7 @@ export default function CommunityFeed({
       {feedLoading ? (
         <div
           style={{
-            color: "#64748b",
+            color: "var(--ps-feed-muted, #64748b)",
             fontSize: 14,
           }}
         >
@@ -686,9 +686,9 @@ export default function CommunityFeed({
         <div
           style={{
             padding: 18,
-            background: "#f8fafc",
-            borderBottom: "1px solid #e2e8f0",
-            color: "#475569",
+            background: "var(--ps-feed-inset, #f8fafc)",
+            borderBottom: "1px solid var(--ps-feed-border, #e2e8f0)",
+            color: "var(--ps-feed-muted, #475569)",
             fontSize: 14,
             lineHeight: 1.7,
           }}
@@ -732,8 +732,8 @@ export default function CommunityFeed({
                   style={{
                     borderRadius: 0,
                     border: "none",
-                    borderBottom: "10px solid #f1f5f9",
-                    background: "#ffffff",
+                    borderBottom: "10px solid var(--ps-feed-border, #f1f5f9)",
+                    background: "var(--ps-feed-surface, #ffffff)",
                     padding: "18px 4px 20px",
                   }}
                 >
@@ -781,7 +781,7 @@ export default function CommunityFeed({
                           style={{
                             fontSize: 12,
                             fontWeight: 700,
-                            color: "#0f172a",
+                            color: "var(--ps-feed-text, #0f172a)",
                             whiteSpace: "nowrap",
                             overflow: "hidden",
                             textOverflow: "ellipsis",
@@ -793,7 +793,7 @@ export default function CommunityFeed({
                         <div
                           style={{
                             fontSize: 10,
-                            color: "#64748b",
+                            color: "var(--ps-feed-muted, #64748b)",
                           }}
                         >
                           {new Date(
@@ -844,7 +844,7 @@ export default function CommunityFeed({
                       style={{
                         fontSize: 14,
                         fontWeight: !post.image_url && !isExpanded ? 700 : 400,
-                        color: "#0f172a",
+                        color: "var(--ps-feed-text, #0f172a)",
                         margin: 0,
                         lineHeight: 1.6,
                         display: isExpanded
@@ -871,7 +871,7 @@ export default function CommunityFeed({
                           marginTop: 6,
                           border: "none",
                           background: "transparent",
-                          color: "#2563eb",
+                          color: "var(--ps-feed-link, #2563eb)",
                           fontSize: 12,
                           fontWeight: 700,
                           cursor: "pointer",
@@ -892,7 +892,7 @@ export default function CommunityFeed({
                         overflow: "hidden",
                         border: "none",
                         marginBottom: 8,
-                        background: "#f8fafc",
+                        background: "var(--ps-feed-inset, #f8fafc)",
                         padding: 0,
                       }}
                     >
@@ -918,7 +918,7 @@ export default function CommunityFeed({
                       fontSize: 12,
                       marginTop: 10,
                       paddingTop: 8,
-                      borderTop: "1px solid #e2e8f0",
+                      borderTop: "1px solid var(--ps-feed-border, #e2e8f0)",
                       gap: 12,
                       flexWrap: "wrap",
                     }}
@@ -943,8 +943,8 @@ export default function CommunityFeed({
                           border: "none",
                           background: "transparent",
                           color: isLiked
-                            ? "#16a34a"
-                            : "#334155",
+                            ? "var(--ps-feed-like, #16a34a)"
+                            : "var(--ps-feed-text, #334155)",
                           display: "flex",
                           alignItems: "center",
                           gap: 6,
@@ -967,7 +967,7 @@ export default function CommunityFeed({
 
                       <span
                         style={{
-                          color: "#64748b",
+                          color: "var(--ps-feed-muted, #64748b)",
                         }}
                       >
                         {post.likes} like
@@ -985,7 +985,7 @@ export default function CommunityFeed({
                       style={{
                         border: "none",
                         background: "transparent",
-                        color: "#64748b",
+                        color: "var(--ps-feed-muted, #64748b)",
                         fontSize: 12,
                         cursor: "pointer",
                         padding: "4px 6px",
@@ -1036,10 +1036,9 @@ export default function CommunityFeed({
                           padding: "8px 10px",
                           borderRadius: 999,
                           border:
-                            "1px solid #d6dbe4",
-                          backgroundColor:
-                            "#ffffff",
-                          color: "#0f172a",
+                            "1px solid var(--ps-feed-border, #d6dbe4)",
+                          backgroundColor: "var(--ps-feed-surface, #ffffff)",
+                          color: "var(--ps-feed-text, #0f172a)",
                         }}
                       />
 
@@ -1054,7 +1053,7 @@ export default function CommunityFeed({
                           padding: "8px 12px",
                           borderRadius: 999,
                           border: "none",
-                          background: "#0f172a",
+                          background: "var(--ps-feed-button, #0f172a)",
                           color: "#ffffff",
                           cursor: "pointer",
                         }}
@@ -1073,7 +1072,7 @@ export default function CommunityFeed({
                         marginTop: 10,
                         paddingTop: 10,
                         borderTop:
-                          "1px solid #e2e8f0",
+                          "1px solid var(--ps-feed-border, #e2e8f0)",
                         maxHeight: 220,
                         overflowY: "auto",
                       }}
@@ -1082,7 +1081,7 @@ export default function CommunityFeed({
                         <p
                           style={{
                             fontSize: 12,
-                            color: "#64748b",
+                            color: "var(--ps-feed-muted, #64748b)",
                             margin: 0,
                           }}
                         >
@@ -1153,7 +1152,7 @@ export default function CommunityFeed({
                                   >
                                     <div
                                       style={{
-                                        background: "#f1f5f9",
+                                        background: "var(--ps-feed-inset, #f1f5f9)",
                                         borderRadius: 14,
                                         padding: "8px 11px 9px",
                                       }}
@@ -1171,7 +1170,7 @@ export default function CommunityFeed({
                                           style={{
                                             fontSize: 12,
                                             fontWeight: 700,
-                                            color: "#0f172a",
+                                            color: "var(--ps-feed-text, #0f172a)",
                                           }}
                                         >
                                           {commentAuthor}
@@ -1180,7 +1179,7 @@ export default function CommunityFeed({
                                         <span
                                           style={{
                                             fontSize: 10,
-                                            color: "#94a3b8",
+                                            color: "var(--ps-feed-muted, #94a3b8)",
                                             flexShrink: 0,
                                           }}
                                         >
@@ -1199,7 +1198,7 @@ export default function CommunityFeed({
                                       <p
                                         style={{
                                           margin: "3px 0 0",
-                                          color: "#334155",
+                                          color: "var(--ps-feed-text, #334155)",
                                           fontSize: 12,
                                           lineHeight: 1.5,
                                           wordBreak: "break-word",
@@ -1228,7 +1227,7 @@ export default function CommunityFeed({
                                           border: "none",
                                           background:
                                             "transparent",
-                                          color: "#64748b",
+                                          color: "var(--ps-feed-muted, #64748b)",
                                           fontSize: 10,
                                           fontWeight: 600,
                                           cursor:

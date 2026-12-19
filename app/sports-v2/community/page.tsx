@@ -70,6 +70,7 @@ export default function CommunityPage() {
   return (
     <main className="sports-v2-community" style={{ paddingBottom: 26 }}>
       <div className="sports-v2-page-heading"><div><h1>Comunidade</h1><p>Corra junto, compartilhe e evolua.</p></div><span className="sports-v2-icon-box tone-green"><Users size={24}/></span></div>
+      <div className="sports-v2-community-hero sports-v2-dark-only" role="img" aria-label="Imagem ilustrativa de corredores celebrando juntos"/>
       <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Grupos</h2><Link href="/groups" className="sports-v2-link">Explorar <ArrowRight size={15}/></Link></div>
         {loading ? <p role="status">Carregando grupos...</p> : error ? (
           <div className="sports-v2-card"><p role="alert">{error}</p></div>
@@ -87,8 +88,8 @@ export default function CommunityPage() {
                     <img src={image} alt={group.name || "Grupo"} className="sports-v2-group-image" loading="lazy" />
                   ) : <div className="sports-v2-group-placeholder"><Users size={34} strokeWidth={1.5}/></div>}
                   <div className="sports-v2-group-body"><h3 style={{ marginTop: 0 }}>{group.name || "Grupo esportivo"}</h3>
-                  {group.short_description && <p style={{ color: "#64748b" }}>{group.short_description}</p>}
-                  <p style={{ fontSize: 12, color: "#64748b" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>
+                  {group.short_description && <p style={{ color: "var(--sv2-muted, #64748b)" }}>{group.short_description}</p>}
+                  <p style={{ fontSize: 12, color: "var(--sv2-muted, #64748b)" }}>{isMember ? "Sua comunidade" : "Conheça o grupo"}</p>
                   <Link href={isMember ? `/groups/${group.id}/inside` : `/groups/${group.id}`} className="sports-v2-primary">
                     {isMember ? "Entrar no grupo" : "Ver grupo"} <ArrowRight size={15}/>
                   </Link>
@@ -105,18 +106,18 @@ export default function CommunityPage() {
             })}
           </div>
         )}
-        {!signedIn && !loading && <p style={{ color: "#64748b" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
+        {!signedIn && !loading && <p style={{ color: "var(--sv2-muted, #64748b)" }}>Entre na sua conta para identificar os grupos dos quais participa.</p>}
       </section>
       <section className="sports-v2-section"><div className="sports-v2-section-heading"><h2>Atividades da comunidade</h2></div><div className="sports-v2-card">
         {userId && selectedGroupId && accessibleIds.includes(selectedGroupId) ? (
           <>
-            <p style={{ color: "#64748b" }}>Treinos, comunicados e feed do grupo selecionado.</p>
+            <p style={{ color: "var(--sv2-muted, #64748b)" }}>Treinos, comunicados e feed do grupo selecionado.</p>
             <CommunityActivityPanel communityId={selectedGroupId} userId={userId} />
-            <div style={{ color: "#111827", background: "#fff", borderRadius: 12, padding: 0 }}>
+            <div className="sports-v2-feed" style={{ color: "var(--ps-feed-text, #111827)", background: "var(--ps-feed-surface, #fff)", borderRadius: 12, padding: 0 }}>
               <CommunityFeed key={selectedGroupId} communityId={selectedGroupId} userId={userId} userName={null} mode="community" />
             </div>
           </>
-        ) : <p style={{ color: "#64748b" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
+        ) : <p style={{ color: "var(--sv2-muted, #64748b)" }}>Participe de um grupo para acompanhar o feed. Os comunicados completos permanecem na área do grupo.</p>}
       </div></section>
     </main>
   );

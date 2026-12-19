@@ -1,0 +1,341 @@
+
+/* Alternate, reversible visual treatment for the V2 preview only. */
+.sports-v2-dark-only { display:none; }
+.sports-v2-theme-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  min-width:36px;
+  padding:4px;
+  background:transparent;
+  border:0;
+  color:#102033;
+}
+.sports-v2-theme-toggle:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+
+html:has(.sports-v2-shell[data-sports-theme="dark"]),
+body:has(.sports-v2-shell[data-sports-theme="dark"]) {
+  background:#0b0e12;
+  color-scheme:dark;
+}
+.sports-v2-shell[data-sports-theme="dark"] {
+  --sv2-text:#f3f5f7;
+  --sv2-muted:#b0bac4;
+  --sv2-accent:#c1f62c;
+  --sv2-lime:#c1f62c;
+  --sv2-border:#384149;
+  --sv2-icon-bg:#20262d;
+  --sv2-ice:#e9edf1;
+  --sv2-section-surface:#1c2127;
+  --sv2-section-edge:#384149;
+  --sv2-section-rule:#4a555e;
+  --sv2-danger:#fda4af;
+  background:#0b0e12;
+  color:var(--sv2-text);
+  color-scheme:dark;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-dark-only { display:block; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-header {
+  background:#101419;
+  border-bottom:1px solid #303941;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-brand img {
+  filter:brightness(0) invert(1);
+}
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-header-actions a,.sports-v2-theme-toggle) {
+  color:#eef1f4;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-header-actions { gap:10px; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-nav { background:#11151a; border-color:#39444c; box-shadow:none; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-tab { color:#c1c9d0; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-tab[aria-current="page"] { color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-tab[aria-current="page"]::before { background:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-tab-coach { color:#f0c66c; border-left-color:#384149; }
+.sports-v2-shell[data-sports-theme="dark"] :is(a,button):focus-visible { outline-color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-page-heading h1,.sports-v2-section-heading h2,.sports-v2-home-community h2) {
+  font-weight:800;
+  font-style:italic;
+  letter-spacing:-.045em;
+  color:var(--sv2-text);
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-page-heading { margin-bottom:16px; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-page-heading p { color:var(--sv2-muted); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-primary,
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-agenda-action {
+  background:var(--sv2-lime);
+  border-color:var(--sv2-lime);
+  color:#11160b;
+  border-radius:3px;
+  font-weight:700;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-icon-box {
+  background:#252d35;
+  color:#e9edf1;
+  border-color:#3b4650;
+  border-radius:3px;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-icon-box.tone-green { color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-icon-box.tone-blue { color:#99c8f2; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-icon-box.tone-gold { color:#f0c66c; }
+
+ /* The same feature with editorial photography, not the light medal artwork. */
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-home .sports-v2-race-art,
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-race-light-cta { display:none; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-home:has(.sports-v2-cinematic-hero) > .sports-v2-page-heading { display:none; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-home .sports-v2-race {
+  background:#171c22;
+  border-bottom:1px solid #414a53;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-cinematic-hero {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  isolation:isolate;
+  min-height:390px;
+  width:100%;
+  color:#fff;
+  background:
+    linear-gradient(to bottom,rgba(10,14,18,0) 22%,rgba(10,14,18,.15) 43%,rgba(10,14,18,.78) 73%,#0b0e12 100%),
+    url("/sports-v2/run-hero-dark.webp") center 36% / cover no-repeat;
+}
+.sports-v2-hero-credit {
+  position:absolute;
+  right:10px;
+  top:9px;
+  padding:2px 6px;
+  background:#101419ad;
+  color:#f3f5f7;
+  font-size:9px;
+  border-radius:2px;
+}
+.sports-v2-cinematic-copy {
+  position:relative;
+  z-index:1;
+  width:100%;
+  padding:24px 22px 21px;
+}
+.sports-v2-cinematic-kicker {
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.035em;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-bottom:9px;
+  color:#fff;
+}
+.sports-v2-cinematic-kicker::before {
+  content:"";
+  display:block;
+  width:4px;
+  height:16px;
+  background:#c1f62c;
+  transform:skewX(-14deg);
+}
+.sports-v2-cinematic-copy h1 {
+  margin:0 0 14px;
+  font-size:clamp(34px,6.7vw,70px);
+  line-height:.98;
+  font-style:italic;
+  font-weight:800;
+  letter-spacing:-.06em;
+  color:#fff;
+  text-transform:uppercase;
+}
+.sports-v2-cinematic-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.sports-v2-cinematic-actions > span {
+  color:#fff;
+  font-size:clamp(14px,3.3vw,21px);
+  font-weight:700;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-cinematic-actions .sports-v2-primary {
+  min-height:41px;
+  padding:8px 13px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-home .sports-v2-race-body {
+  background:#181e24;
+  border-bottom:0;
+  padding-top:13px;
+}
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-race .sports-v2-race-types,.sports-v2-agenda-info .sports-v2-race-types) span {
+  color:#f2f4f7;
+  background:transparent;
+  border-color:#53606b;
+}
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-race-types svg,.sports-v2-race-details p svg,.sports-v2-participation-list > div > svg) { color:#a0c9ed; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-price strong { color:#f3f5f7; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-registration { color:var(--sv2-muted); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-registration.is-paid { color:#c1f62c; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-home .sports-v2-race-bottom { border-top-color:#414a53; padding:12px 0; margin-top:11px; }
+/* Editorial photo strip, then flat shortcuts. */
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-home-community {
+  margin-top:23px;
+}
+.sports-v2-home-community h2 {
+  margin:0 0 10px;
+  font-size:22px;
+  line-height:1.16;
+  letter-spacing:-.035em;
+}
+.sports-v2-community-feature {
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 24px;
+  align-items:center;
+  gap:13px;
+  background:#20262d;
+  border:1px solid #39444c;
+  color:#f3f5f7;
+  text-decoration:none;
+  padding-right:12px;
+  min-height:110px;
+  overflow:hidden;
+  border-radius:3px;
+}
+.sports-v2-community-photo {
+  display:block;
+  height:100%;
+  min-height:112px;
+  background:url("/sports-v2/community-dark.webp") center 42% / cover no-repeat;
+}
+.sports-v2-community-feature-text { min-width:0; display:flex; flex-direction:column; gap:6px; }
+.sports-v2-community-feature-text strong { font-size:clamp(18px,4vw,30px); font-weight:800; font-style:italic; line-height:1; letter-spacing:-.035em; }
+.sports-v2-community-feature-text small { font-size:11px; color:#b0bac4; line-height:1.3; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-light-community-shortcut { display:none; }
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-home,.sports-v2-events,.sports-v2-ranking,.sports-v2-community,.sports-v2-referrals) > .sports-v2-section {
+  background:#151a20;
+  border-top:1px solid #39444c;
+  border-bottom:1px solid #39444c;
+  border-radius:0;
+  margin:19px calc(-1 * var(--sv2-gutter)) 0;
+  padding:17px var(--sv2-gutter);
+}
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-home,.sports-v2-ranking,.sports-v2-community,.sports-v2-referrals) > .sports-v2-section:nth-of-type(odd) {
+  background:#1c2127;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-section-heading { border-bottom-color:#414a53; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-section-heading h2 { color:#f3f5f7; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-quick-card { color:#f3f5f7; border-color:#384149; background:transparent; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-quick-arrow { color:#a8b6c2; }
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-event-placeholder,.sports-v2-group-placeholder) { background:#252d35; color:#a8ccee; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-group-placeholder { background: url("/sports-v2/community-dark.webp") center 40% / cover no-repeat; min-height:126px; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-group-placeholder svg { display:none; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-choice { background:#262e36; color:#e9edf1; border-color:#4b5761; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-choice[aria-pressed="true"] { color:#11160b; background:var(--sv2-lime); border-color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-community-hero {
+  min-height:180px;
+  aspect-ratio: 21 / 8;
+  margin-inline:calc(-1 * var(--sv2-gutter));
+  background:url("/sports-v2/community-dark.webp") center 37% / cover no-repeat;
+  border-bottom:1px solid #39444c;
+}
+
+/* Chronological event agenda: a dark date band plus a compact photographic header. */
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-agenda-heading > svg { color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-month {
+  background:#1c2127;
+  border-color:#4a555e;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-month h2 {
+  background:#242b32;
+  color:#f3f5f7;
+  border-color:#43505a;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-agenda-photo {
+  height:clamp(112px,27vw,210px);
+  background:url("/sports-v2/run-hero-dark.webp") center 31% / cover no-repeat;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-feature-banner {
+  background:#20262d;
+  border-left-color:var(--sv2-lime);
+  border-bottom:1px solid #414a53;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-agenda-feature-date { border-right-color:#4b5761; color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-agenda-feature-title p { color:#c1c9d0; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-feature-body { background:#181e24; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-feature-body .sports-v2-agenda-side { border-color:#414a53; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-date { background:#2a333b; color:var(--sv2-lime); }
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-agenda-title,.sports-v2-agenda-side > strong) { color:#f3f5f7; }
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-agenda-registration,.sports-v2-agenda-side > small) { color:var(--sv2-muted); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-agenda-meta svg { color:#a0c9ed; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-feature + :is(.sports-v2-agenda-feature,.sports-v2-agenda-row),
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-events .sports-v2-agenda-row + :is(.sports-v2-agenda-feature,.sports-v2-agenda-row) { border-color:#4a555e; }
+
+/* Ranking and referrals: no gradients or faux relief; numbers carry the emphasis. */
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-segments { background:#242b32; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-segments button[aria-pressed="true"] { background:#c1f62c; color:#11160b; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-rank-summary,
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-ranking .sports-v2-rank-summary.sports-v2-performance {
+  background:#1c2127;
+  color:#f3f5f7;
+  border-top:3px solid #c1f62c;
+  border-bottom:1px solid #414a53;
+  box-shadow:none;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-rank-top { color:#c1f62c; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-rank-top h2 { color:#f3f5f7; }
+.sports-v2-shell[data-sports-theme="dark"] :is(.sports-v2-rank-caption,.sports-v2-rank-summary > p,.sports-v2-rank-metrics span) { color:var(--sv2-muted); }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-rank-metrics {
+  background:#11161b;
+  border-color:#414a53;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-ranking .sports-v2-performance .sports-v2-rank-metrics { background:#11161b; border-color:#414a53; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-rank-metrics div + div { border-color:#414a53; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-rank-metrics strong,
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-earned b { color:#c1f62c; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-level > svg { color:#a6b3bd; }
+
+/* The existing shared feed retains its original styles elsewhere. */
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-feed {
+  --ps-feed-text:#edf2f5;
+  --ps-feed-muted:#b0bac4;
+  --ps-feed-surface:#181e24;
+  --ps-feed-inset:#252d35;
+  --ps-feed-border:#414a53;
+  --ps-feed-link:#a1d1ff;
+  --ps-feed-accent:#c1f62c;
+  --ps-feed-like:#c1f62c;
+  --ps-feed-button:#303a43;
+  border-radius:0 !important;
+}
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-feed :is(button,input) { border-radius:3px !important; }
+.sports-v2-shell[data-sports-theme="dark"] .sports-v2-feed .community-feed-card { padding-inline:8px !important; }
+@media(min-width:641px) {
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-cinematic-hero {
+    min-height:clamp(420px,46vw,560px);
+  }
+  .sports-v2-community-feature { max-width:100%; min-height:158px; }
+  .sports-v2-community-photo { min-height:158px; }
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-home:has(.sports-v2-cinematic-hero) { margin-top:-24px; }
+}
+@media(max-width:640px) {
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-home:has(.sports-v2-cinematic-hero) { margin-top:-20px; }
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-cinematic-hero {
+    min-height:clamp(320px,92vw,430px);
+    margin-inline:calc(-1 * var(--sv2-gutter));
+    width:calc(100% + 2 * var(--sv2-gutter));
+    background-position:center 29%;
+  }
+  .sports-v2-cinematic-copy { padding:20px var(--sv2-gutter) 17px; }
+  .sports-v2-cinematic-copy h1 { font-size:clamp(29px,8.5vw,47px); margin-bottom:12px; }
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-home .sports-v2-race-body { padding-inline:var(--sv2-gutter); }
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-header-actions { gap:9px; }
+  .sports-v2-shell[data-sports-theme="dark"] .sports-v2-brand img { width:clamp(126px,40vw,185px); }
+  .sports-v2-theme-toggle { min-width:29px; }
+  .sports-v2-community-feature { gap:10px; }
+}
+@media(max-width:355px) {
+  .sports-v2-shell .sports-v2-header-actions { gap:6px; }
+  .sports-v2-shell .sports-v2-brand img { width:124px; }
+}

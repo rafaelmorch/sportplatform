@@ -48,7 +48,7 @@ export default function ReferralsPage() {
   }, []);
 
   return (
-    <main>
+    <main className="sports-v2-referrals">
       <div className="sports-v2-page-heading"><div><h1>Minhas indicações</h1><p>Acompanhe sua rede de indicações dos eventos.</p></div><span className="sports-v2-icon-box tone-green"><Network size={23}/></span></div>
       {state === "loading" && <div className="sports-v2-card" role="status">Verificando sua conta…</div>}
       {state === "error" && <div className="sports-v2-card" role="alert">Não foi possível verificar sua conta. Tente novamente.</div>}
