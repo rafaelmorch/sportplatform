@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Activity, Megaphone, LockKeyhole } from "lucide-react";
+import { ArrowRight, MessageCircle, Activity, CalendarDays, LockKeyhole } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
+import RunClubFeed from "@/components/sports-v2/RunClubFeed";
+import RunClubTrainings, { type Workout } from "@/components/sports-v2/RunClubTrainings";
+import RunClubTrainingPlans from "@/components/sports-v2/RunClubTrainingPlans";
+import RunClubComposer from "@/components/sports-v2/RunClubComposer";
 
 // The existing active Run Club (also used by the original FreeRunClubPage).
 // The V2 preview does not change community records or legacy routes.
@@ -11,14 +15,20 @@ const RUN_CLUB_ID = "a6dcbf1d-b7d3-4f70-a048-6f73bb46d1a1";
 const RUN_CLUB_PATH = `/groups/${RUN_CLUB_ID}`;
 type Access = "loading" | "signed-out" | "join" | "health" | "ready" | "unavailable" | "error";
 
-const destinations = [
-  { label: "Feed", detail: "Compartilhe sua corrida", icon: MessageCircle, href: `${RUN_CLUB_PATH}/inside/feed` },
-  { label: "Meus treinos", detail: "Acompanhe seu histórico", icon: Activity, href: `${RUN_CLUB_PATH}/inside/my-trainings` },
-  { label: "Comunicados", detail: "Avisos do Run Club", icon: Megaphone, href: `${RUN_CLUB_PATH}/inside` },
-];
+const tabs = [
+  { id: "feed", label: "Feed", icon: MessageCircle },
+  { id: "trainings", label: "Meus treinos", icon: Activity },
+  { id: "plans", label: "Training Plan", icon: CalendarDays },
+] as const;
+type Tab = typeof tabs[number]["id"];
 
 export default function CommunityPage() {
   const [access, setAccess] = useState<Access>("loading");
+  const [member, setMember] = useState<{id:string; name:string} | null>(null);
+  const [tab, setTab] = useState<Tab>("feed");
+  const [composer, setComposer] = useState<{workout:Workout | null} | null>(null);
+  const [feedRevision, setFeedRevision] = useState(0);
+  const [published, setPublished] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -43,10 +53,11 @@ export default function CommunityPage() {
 
         const { data: profile, error: profileError } = await supabaseBrowser
           .from("profiles")
-          .select("is_admin")
+          .select("is_admin,full_name")
           .eq("id", user.id)
           .maybeSingle();
         if (profileError) throw profileError;
+        if (!cancelled) setMember({id:user.id,name:profile?.full_name?.trim() || "Atleta"});
         if (club.created_by === user.id || profile?.is_admin === true) {
           update("ready");
           return;
@@ -82,6 +93,8 @@ export default function CommunityPage() {
     const { data: { subscription } } = supabaseBrowser.auth.onAuthStateChange(event => {
       if (event === "SIGNED_OUT") {
         cancelled = true;
+        setMember(null);
+        setComposer(null);
         setAccess("signed-out");
       }
     });
@@ -112,23 +125,26 @@ export default function CommunityPage() {
           </section>
         ) : null}
 
-      <section className="sports-v2-runclub-destinations" aria-label="Run Club">
-        {destinations.map(({ label, detail, icon: Icon, href }) => {
-          const available = access === "ready" || gate !== null;
-          const content = (
-            <>
-              <span className="sports-v2-runclub-destination-icon"><Icon size={25} strokeWidth={1.7} aria-hidden="true"/></span>
-              <span className="sports-v2-runclub-destination-copy"><strong>{label}</strong><small>{detail}</small></span>
-              {available && (access === "ready" ? <ArrowRight size={19} aria-hidden="true"/> : <LockKeyhole size={17} aria-hidden="true"/>)}
-            </>
-          );
-          return available ? (
-            <Link key={label} href={access === "ready" ? href : gate!.href} className="sports-v2-runclub-destination">{content}</Link>
-          ) : (
-            <div key={label} className="sports-v2-runclub-destination sports-v2-runclub-destination-unavailable">{content}</div>
-          );
-        })}
-      </section>
+      <nav className="rc-tabs" aria-label="Seções do Run Club">
+        {tabs.map(({id,label,icon:Icon}) => (
+          <button type="button" key={id} aria-pressed={tab===id} disabled={!!composer}
+            onClick={()=>{setTab(id);setPublished(false)}}><Icon size={19} strokeWidth={1.7} aria-hidden="true"/>{label}</button>
+        ))}
+      </nav>
+      {access === "ready" && member && (
+        <div className="rc-panel">
+          {composer ? <RunClubComposer communityId={RUN_CLUB_ID} userId={member.id} userName={member.name}
+            workout={composer.workout} onCancel={()=>setComposer(null)}
+            onPublished={()=>{setComposer(null);setTab("feed");setPublished(true);setFeedRevision(v=>v+1)}} />
+          : tab === "feed" ? <div className="sports-v2-feed">
+            {published && <p className="rc-success" role="status">Publicação compartilhada com o Run Club!</p>}
+            <RunClubFeed key={feedRevision} communityId={RUN_CLUB_ID} userId={member.id} userName={member.name}
+              onCompose={()=>{setPublished(false);setComposer({workout:null})}} />
+          </div>
+          : tab === "trainings" ? <RunClubTrainings userId={member.id} onShare={workout=>setComposer({workout})}/>
+          : <RunClubTrainingPlans userId={member.id} communityId={RUN_CLUB_ID}/>}
+        </div>
+      )}
     </main>
   );
 }
