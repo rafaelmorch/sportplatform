@@ -180,3 +180,14 @@
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-history > .rc-workout {background:var(--rc-card);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-workout-row .rc-record {color:#aec6da;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-workout-info > svg:first-child {color:#a4bacb;}
+
+/* Subtle personal-record badges: outlined, darker than the card, no bright fill. */
+.rc-inside .rc-workout-row .rc-records {display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;}
+.rc-inside .rc-workout-row .rc-records .rc-record {
+ display:inline-flex;align-items:center;min-width:0;max-width:100%;padding:3px 7px;
+ border:1px solid #6e9766;border-radius:3px;background:#edf1eb;
+ color:#466d8b;font-size:10.5px;font-weight:600;line-height:1.3;
+}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-workout-row .rc-records .rc-record {
+ background:#242c33;border-color:#8cae51;color:#aec6da;
+}

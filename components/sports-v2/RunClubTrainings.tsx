@@ -36,7 +36,7 @@ export default function RunClubTrainings({userId,onShare,demoWorkouts}:{userId:s
  <h3 className="rc-section-title">Histórico de atividades</h3>
  {!filtered.length?<p className="rc-muted">Nenhum treino encontrado neste período.</p>:<div className="rc-history">{filtered.map(a=><article key={a.id} className={"rc-workout"+(open===a.id?" rc-workout-expanded":"")}>
  <div className="rc-workout-row rc-workout-info">
-  <Activity size={23} strokeWidth={1.7} aria-hidden="true"/><span><strong>{workoutName(a)}</strong><small>{workoutDate(a)}{a.provider?" · "+(sources[a.provider]||a.provider):""}</small><small>{distance(a.distance_m)} · {duration(a.moving_time_s)}</small>{records.has(a.id)&&<small className="rc-record">{records.get(a.id)?.join(" · ")}</small>}</span>
+  <Activity size={23} strokeWidth={1.7} aria-hidden="true"/><span><strong>{workoutName(a)}</strong><small>{workoutDate(a)}{a.provider?" · "+(sources[a.provider]||a.provider):""}</small><small>{distance(a.distance_m)} · {duration(a.moving_time_s)}</small>{records.has(a.id)&&<span className="rc-records" aria-label="Conquistas do treino">{records.get(a.id)?.map(record=><small className="rc-record" key={record}>{record}</small>)}</span>}</span>
  </div>
  <div className="rc-workout-actions">
   <button type="button" className="rc-workout-action rc-workout-share" onClick={()=>onShare(a)} aria-label={"Compartilhar treino: "+workoutName(a)}><Share2 size={17} strokeWidth={1.8} aria-hidden="true"/>Compartilhar</button>
