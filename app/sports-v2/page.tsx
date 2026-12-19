@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChartNoAxesColumnIncreasing, Users, Watch, Speech } from "lucide-react";
+import { ArrowRight, ChartNoAxesColumnIncreasing, Users, Watch, Dumbbell } from "lucide-react";
 import { getUpcomingSportsEvents, raceIsUpcoming } from "@/lib/sports-v2-events";
 import RaceRegistrationCard from "@/components/sports-v2/RaceRegistrationCard";
 import CatalogEventCard from "@/components/sports-v2/CatalogEventCard";
@@ -46,7 +46,7 @@ export default async function SportsHome() {
             <span className="sports-v2-icon-box tone-blue"><Watch size={23} strokeWidth={1.7} /></span><div><strong>Meus dispositivos</strong><small>Conecte seu relógio</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/performance-ai" className="sports-v2-quick-card">
-            <span className="sports-v2-icon-box tone-gold"><Speech size={23} strokeWidth={1.7} /></span><div><strong>PS AI Coach</strong><small>Seu plano de corrida</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
+            <span className="sports-v2-icon-box tone-gold"><Dumbbell size={23} strokeWidth={1.7} /></span><div><strong>PS AI Coach</strong><small>Seu plano de corrida</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
         </div>
       </section>

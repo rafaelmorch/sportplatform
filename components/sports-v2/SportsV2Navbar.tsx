@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, CalendarDays, ChartNoAxesColumnIncreasing, Users, Speech } from "lucide-react";
+import { House, CalendarDays, ChartNoAxesColumnIncreasing, Users, Dumbbell } from "lucide-react";
 
 const tabs = [
   { label: "Início", href: "/sports-v2", icon: House },
   { label: "Eventos", href: "/sports-v2/events", icon: CalendarDays },
   { label: "Ranking", href: "/sports-v2/ranking", icon: ChartNoAxesColumnIncreasing },
   { label: "Comunidade", href: "/sports-v2/community", icon: Users },
-  { label: "PS AI Coach", href: "/performance-ai", icon: Speech, coach: true },
+  { label: "PS AI Coach", href: "/performance-ai", icon: Dumbbell, coach: true },
 ];
 
 export default function SportsV2Navbar() {
