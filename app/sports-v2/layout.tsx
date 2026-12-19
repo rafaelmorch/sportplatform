@@ -18,19 +18,29 @@ export default function SportsV2Layout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isRunClub = pathname === "/sports-v2/community" || pathname.startsWith("/sports-v2/community/");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [runClubTone,setRunClubTone] = useState<"charcoal" | "light">("charcoal");
+  const displayedTheme = isRunClub ? (runClubTone === "charcoal" ? "dark" : "light") : theme;
   useEffect(() => {
     try {
       const saved = localStorage.getItem("sports-v2-appearance");
       if (saved === "light" || saved === "dark") setTheme(saved);
+      const savedClubTone = localStorage.getItem("sports-v2-runclub-tone");
+      if (savedClubTone === "charcoal" || savedClubTone === "light") setRunClubTone(savedClubTone);
     } catch { /* Preview theme still works without persistent storage. */ }
   }, []);
   const toggleTheme = () => {
+    if(isRunClub) {
+      const next = runClubTone === "charcoal" ? "light" : "charcoal";
+      setRunClubTone(next);
+      try { localStorage.setItem("sports-v2-runclub-tone", next); } catch { /* optional */ }
+      return;
+    }
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     try { localStorage.setItem("sports-v2-appearance", next); } catch { /* optional */ }
   };
   return (
-    <div className="sports-v2-shell" data-sports-theme={isRunClub?"light":theme} data-sports-section={isRunClub?"runclub":undefined}>
+    <div className="sports-v2-shell" data-sports-theme={displayedTheme} data-sports-section={isRunClub?"runclub":undefined} data-runclub-tone={isRunClub?runClubTone:undefined}>
       <header className="sports-v2-header">
         <div className="sports-v2-header-inner">
           <Link href="/sports-v2" className="sports-v2-brand" aria-label="Platform Sports — Início">
@@ -38,11 +48,11 @@ export default function SportsV2Layout({ children }: { children: ReactNode }) {
             <img src="/logo-sports-platform.png" alt="Platform Sports" width={258} height={64} />
           </Link>
           <div className="sports-v2-header-actions">
-            {!isRunClub && <button type="button" className="sports-v2-theme-toggle" onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
-              title={theme === "dark" ? "Tema claro" : "Tema escuro"}>
-              {theme === "dark" ? <Sun size={19} strokeWidth={1.7}/> : <Moon size={19} strokeWidth={1.7}/>}
-            </button>}
+            <button type="button" className="sports-v2-theme-toggle" onClick={toggleTheme}
+              aria-label={displayedTheme === "dark" ? "Ativar tema claro" : (isRunClub?"Ativar tema chumbo":"Ativar tema escuro")}
+              title={displayedTheme === "dark" ? "Tema claro" : (isRunClub?"Tema chumbo":"Tema escuro")}>
+              {displayedTheme === "dark" ? <Sun size={19} strokeWidth={1.7}/> : <Moon size={19} strokeWidth={1.7}/>}
+            </button>
             <Link href="/sports-v2/referrals" aria-label="Minhas Indicações">
               <Network size={19} strokeWidth={1.8} /><span>Indicações</span>
             </Link>

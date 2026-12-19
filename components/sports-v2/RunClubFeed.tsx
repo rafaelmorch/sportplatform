@@ -48,7 +48,7 @@ function getInitials(name: string | null): string {
 
 function getAvatarBackground(seed:string):string {
   const palettes=["#e4ebe6","#e5e9ec","#e9e7df","#e6e9e1"];
-  return palettes[Array.from(seed).reduce((n,c)=>n+c.charCodeAt(0),0)%palettes.length];
+  return "var(--rc-avatar-bg, "+palettes[Array.from(seed).reduce((n,c)=>n+c.charCodeAt(0),0)%palettes.length]+")";
 }
 
 function SharedWorkout({content}:{content:string}) {
@@ -727,7 +727,7 @@ export default function RunClubFeed({
                           justifyContent: "center",
                           fontSize: 14,
                           fontWeight: 700,
-                          color: "#30443d",
+                          color: "var(--rc-avatar-text, #30443d)",
                           flexShrink: 0,
                         }}
                       >
@@ -1097,7 +1097,7 @@ export default function RunClubFeed({
                                         "center",
                                       fontSize: 11,
                                       fontWeight: 700,
-                                      color: "#30443d",
+                                      color: "var(--rc-avatar-text, #30443d)",
                                       flexShrink: 0,
                                     }}
                                   >
