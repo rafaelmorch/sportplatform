@@ -34,7 +34,7 @@ export default function RunClubTrainings({userId,onShare,demoWorkouts}:{userId:s
  {totals.calCount<filtered.length&&<p className="rc-muted">Todas as calorias disponíveis foram somadas; alguns treinos não têm esse dado.</p>}
  {chart.length>0&&<section className="rc-chart"><h3>Evolução da distância</h3><div className="rc-chart-scroll" tabIndex={0}><div className="rc-chart-bars">{chart.map(([date,km])=><div key={date} title={date+": "+km.toFixed(2)+" km"}><span>{km.toFixed(1)}</span><i style={{height:Math.max(2,Math.round(km/Math.max(1,...chart.map(x=>x[1]))*60))}}/><small>{date.length===10?date.slice(8)+"/"+date.slice(5,7):date.slice(5)+"/"+date.slice(2,4)}</small></div>)}</div></div></section>}
  <h3 className="rc-section-title">Histórico de atividades</h3>
- {!filtered.length?<p className="rc-muted">Nenhum treino encontrado neste período.</p>:<div className="rc-history">{filtered.map(a=><article key={a.id} className="rc-workout">
+ {!filtered.length?<p className="rc-muted">Nenhum treino encontrado neste período.</p>:<div className="rc-history">{filtered.map(a=><article key={a.id} className={"rc-workout"+(open===a.id?" rc-workout-expanded":"")}>
  <div className="rc-workout-row rc-workout-info">
   <Activity size={23} strokeWidth={1.7} aria-hidden="true"/><span><strong>{workoutName(a)}</strong><small>{workoutDate(a)}{a.provider?" · "+(sources[a.provider]||a.provider):""}</small><small>{distance(a.distance_m)} · {duration(a.moving_time_s)}</small>{records.has(a.id)&&<small className="rc-record">{records.get(a.id)?.join(" · ")}</small>}</span>
  </div>
