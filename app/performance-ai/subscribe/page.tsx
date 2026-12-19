@@ -5,17 +5,17 @@ import "@fontsource/montserrat/700.css";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Activity, ArrowLeft, ArrowRight, CalendarDays, Camera, Dumbbell, HeartPulse, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { restoreCoachApple, useCoachOffer } from "./useCoachOffer";
 import styles from "./subscription.module.css";
 
 const features = [
-  { Icon: MessageCircle, title: "Coach IA", description: "Converse com a Ashley e receba orientações personalizadas para seus objetivos, sua rotina e seu desempenho." },
-  { Icon: CalendarDays, title: "Plano de treinamento", description: "Treinos organizados de acordo com seus objetivos, disponibilidade e evolução." },
-  { Icon: Camera, title: "Nutrição", description: "Registre suas refeições e acompanhe seus hábitos alimentares." },
-  { Icon: HeartPulse, title: "Saúde e composição", description: "Reúna medidas, exames e registros de bem-estar em um só lugar." },
-  { Icon: Activity, title: "Meus treinos", description: "Explore seu histórico e os dados dos dispositivos conectados." },
+  { image: "/performance-ai/subscribe/coach-chat.png", title: "Converse com a Ashley", description: "Receba orientações personalizadas para seus objetivos, sua rotina e seu desempenho.", position: "top" },
+  { image: "/performance-ai/subscribe/plan-calendar.png", title: "Plano de treinamento", description: "Treinos organizados de acordo com seus objetivos, disponibilidade e evolução.", position: "top" },
+  { image: "/performance-ai/subscribe/nutrition-ai.png", title: "Nutrição", description: "Registre suas refeições e acompanhe seus hábitos alimentares.", position: "20%" },
+  { image: "/performance-ai/subscribe/exames.png", title: "Saúde e composição", description: "Acompanhe medidas, exames e registros de bem-estar em um só lugar.", position: "70%" },
+  { image: "/performance-ai/subscribe/performance.png", title: "Seu desempenho", description: "Explore seu histórico de treinos e os dados dos dispositivos conectados.", position: "top" },
 ];
 export default function CoachSubscribe() {
   const router = useRouter(), params = useSearchParams();
@@ -43,12 +43,16 @@ export default function CoachSubscribe() {
         <div className={styles.wordmark}>ASHLAI<span> COACH</span></div>
       </header>
       <section className={styles.hero}>
-        <Dumbbell className={styles.heroMark} strokeWidth={1} aria-hidden="true"/>
-        <div className={styles.eyebrow}>Plataforma Sports</div>
-        <h1>Seu objetivo.<br/><span>Mais inteligente.</span></h1>
-        <p className={styles.lead}>Vá além de registrar treinos. Tenha um coach pessoal para conectar treinamento, alimentação, saúde e desempenho.</p>
+        <div className={styles.heroVisual}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/sports-v2/run-hero-dark.webp" alt="Atletas correndo ao ar livre" className={styles.heroPhoto} fetchPriority="high"/>
+        </div>
+        <div className={styles.heroCopy}>
+        <div className={styles.eyebrow}>Treinamento com IA</div>
+        <h1>Seu próximo nível<br/><span>começa aqui.</span></h1>
+        <p className={styles.lead}>Conheça a Ashley, sua treinadora pessoal com inteligência artificial. Treinamento, alimentação, saúde e desempenho em uma só experiência.</p>
         <div className={styles.priceBox}>
-          <div className={styles.price}>{price ?? (loading ? "Carregando…" : "Preço indisponível")}{price && <small>/ mês</small>}</div>
+          <div className={styles.price}>{price ?? (loading ? "Consultando valor…" : offer?.preview ? "Plano mensal" : "Preço indisponível")}{price && <small>/ mês</small>}</div>
           {pending === "cancelled" && <p className={styles.notice}>Pagamento cancelado.</p>}
           {pending === "processing" && <p className={styles.notice}>Estamos verificando sua assinatura.</p>}
           {offer?.restoreRequired && <p className={styles.notice}>Já existe uma assinatura Run Club. Restaure-a no app iOS antes de contratar novamente.</p>}
@@ -63,11 +67,16 @@ export default function CoachSubscribe() {
           {ios && <button className={styles.restore} type="button" disabled={restoring || Boolean(offer?.preview)} onClick={() => void restore()}>{restoring ? "Restaurando…" : "Restaurar compras"}</button>}
           {restoreError && <p className={styles.error} role="alert">{restoreError}</p>}
         </div>
+        </div>
       </section>
       <section className={styles.section}>
-        <h2>Tudo o que seu treino precisa.</h2>
-        <div className={styles.features}>{features.map(({ Icon,title,description }) => <article key={title} className={styles.feature}>
-          <span className={styles.featureIcon}><Icon size={21} strokeWidth={1.6}/></span><h3>{title}</h3><p>{description}</p>
+        <h2>Conheça seu <span>coach.</span></h2>
+        <div className={styles.features}>{features.map(({ image,title,description,position }) => <article key={title} className={styles.feature}>
+          <div className={styles.featureImage}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image} alt={`Tela do ASHLAI Coach: ${title}`} loading="lazy" style={{objectPosition: "center " + position}}/>
+          </div>
+          <div className={styles.featureCopy}><h3>{title}</h3><p>{description}</p></div>
         </article>)}</div>
       </section>
       <footer className={styles.foot}><Link href="/privacy">Política de Privacidade</Link><Link href="/terms">Termos de Serviço</Link></footer>
