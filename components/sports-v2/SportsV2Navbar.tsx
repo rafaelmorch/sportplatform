@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import styles from "./coach-navigation.module.css";
 import { House, CalendarDays, ChartNoAxesColumnIncreasing, Users, Dumbbell } from "lucide-react";
 
 const tabs = [
@@ -12,10 +13,10 @@ const tabs = [
   { label: "ASHLAI Coach", href: "/performance-ai", icon: Dumbbell, coach: true },
 ];
 
-export default function SportsV2Navbar() {
+export default function SportsV2Navbar({ coachAppearance = false }: { coachAppearance?: boolean }) {
   const pathname = usePathname();
   return (
-    <nav className="sports-v2-nav" aria-label="Navegação nova versão">
+    <nav className={`sports-v2-nav${coachAppearance ? " " + styles.coachNav : ""}`} aria-label="Navegação nova versão">
       <div className="sports-v2-nav-inner">
         {tabs.map(({ label, href, icon: Icon, coach }) => {
           const active = pathname === href || (href !== "/sports-v2" && pathname.startsWith(href + "/"));

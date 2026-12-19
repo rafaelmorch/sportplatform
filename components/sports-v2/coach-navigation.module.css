@@ -1,0 +1,21 @@
+.coachNav:global(.sports-v2-nav) {
+  position:fixed; left:0; right:0; bottom:0; z-index:90;
+  box-sizing:border-box; background:#11151a; border-top:1px solid #39444c; box-shadow:none;
+  color:#c1c9d0; padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));
+  font-family:Montserrat,Arial,sans-serif;
+}
+.coachNav :global(.sports-v2-nav-inner) {max-width:1064px; margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.coachNav :global(.sports-v2-tab) {
+  position:relative;box-sizing:border-box;min-width:0;height:54px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px 1px;
+  color:#c1c9d0;text-decoration:none;text-align:center;font-size:clamp(9px,2.55vw,11px);
+  line-height:1.1;font-weight:500;border:0;border-radius:0;background:transparent
+}
+.coachNav :global(.sports-v2-tab svg) {background:transparent;box-sizing:border-box;padding:0;margin:0;border-radius:0;flex-shrink:0}
+.coachNav :global(.sports-v2-tab-coach) {color:#ffc21c;border-left:1px solid #384149}
+.coachNav :global(.sports-v2-tab-coach[aria-current="page"]) {color:#ffc21c;font-weight:700}
+.coachNav :global(.sports-v2-tab[aria-current="page"]::before) {
+  content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:36px;height:3px;
+  border-radius:0;background:#ffc21c
+}
+.coachNav :global(.sports-v2-tab:focus-visible) {outline:2px solid #ffc21c;outline-offset:-2px}

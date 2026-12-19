@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body style={{ background: "#ffffff" }}>
-        <AppShell>{children}</AppShell>
+        <AppShell previewCoach={process.env.VERCEL_ENV === "preview"}>{children}</AppShell>
       </body>
     </html>
   );

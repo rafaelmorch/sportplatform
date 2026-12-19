@@ -4,6 +4,9 @@ import { Capacitor } from "@capacitor/core";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { APPLE_PERFORMANCE_AI_PRODUCT_ID, isAppleCoachProduct } from "@/lib/apple-iap-products";
 
+// Only for non-billable design previews. Real charges always use the provider's live price.
+export const COACH_PREVIEW_PRICE = "US$ 9,99";
+
 export type CoachOffer = { active: boolean; healthCompleted: boolean; existing: boolean; restoreRequired: boolean; preview: boolean; webPrice: string | null };
 
 export async function getCoachOffer(ios: boolean, token?: string): Promise<CoachOffer> {
