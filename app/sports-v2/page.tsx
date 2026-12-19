@@ -46,7 +46,7 @@ export default async function SportsHome() {
             <span className="sports-v2-icon-box tone-blue"><Watch size={23} strokeWidth={1.7} /></span><div><strong>Meus dispositivos</strong><small>Conecte seu relógio</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
           <Link href="/performance-ai" className="sports-v2-quick-card">
-            <span className="sports-v2-icon-box tone-gold"><Dumbbell size={23} strokeWidth={1.7} /></span><div><strong>PS AI Coach</strong><small>Seu plano de corrida</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
+            <span className="sports-v2-icon-box tone-gold"><Dumbbell size={23} strokeWidth={1.7} /></span><div><strong>ASHLAI Coach</strong><small>Seu plano de corrida</small></div><ArrowRight size={17} className="sports-v2-quick-arrow" />
           </Link>
         </div>
       </section>

@@ -41,7 +41,7 @@ export default function PerformanceAiSubscriptionGate({
     useState<string | null>(null);
 
   const isSubscriptionPage =
-    pathname === "/performance-ai/subscribe";
+    pathname === "/performance-ai/subscribe" || pathname.startsWith("/performance-ai/subscribe/");
 
   const isHealthPage =
     pathname === "/performance-ai/health";

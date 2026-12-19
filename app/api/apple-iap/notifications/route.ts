@@ -7,13 +7,17 @@ import {
 import { APPLE_ROOT_CERTIFICATES } from "@/lib/apple-root-certificates";
 import {
   APPLE_COMMUNITY_PRODUCTS,
-  APPLE_PERFORMANCE_AI_PRODUCT_ID,
+  APPLE_PERFORMANCE_AI_PRODUCT_IDS,
+  APPLE_RUN_CLUB_PRODUCT_ID,
 } from "@/lib/apple-iap-products";
+
+import { syncExistingRunClubCoach } from "@/lib/apple-runclub-coach";
 
 const BUNDLE_ID = "com.platformsports.app";
 const APPLE_APP_ID = 6758588667;
 
 export async function POST(req: Request) {
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ error: "Notifications disabled in preview" }, { status: 403 });
   let signedPayload: string | undefined;
 
   try {
@@ -108,7 +112,7 @@ export async function POST(req: Request) {
         !transaction.productId ||
         ![
           ...Object.values(APPLE_COMMUNITY_PRODUCTS),
-          APPLE_PERFORMANCE_AI_PRODUCT_ID,
+          ...APPLE_PERFORMANCE_AI_PRODUCT_IDS,
         ].includes(transaction.productId) ||
         transaction.environment !== notification.data.environment
       ) {
@@ -238,6 +242,13 @@ export async function POST(req: Request) {
       );
     }
 
+    // Older Run Club purchases can have both a community and a Coach record.
+    // Retry on failure even when the original notification was already processed.
+    if (verifiedTransaction?.productId === APPLE_RUN_CLUB_PRODUCT_ID &&
+        verifiedTransaction.originalTransactionId && verifiedTransaction.environment &&
+        subscriptionEvents.includes(notification.notificationType ?? "")) {
+      await syncExistingRunClubCoach(supabase, verifiedTransaction.originalTransactionId, verifiedTransaction.environment);
+    }
     return NextResponse.json({ received: true }, { status: 200 });
   } catch (error) {
     console.error(

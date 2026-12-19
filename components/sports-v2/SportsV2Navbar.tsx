@@ -9,7 +9,7 @@ const tabs = [
   { label: "Eventos", href: "/sports-v2/events", icon: CalendarDays },
   { label: "Ranking", href: "/sports-v2/ranking", icon: ChartNoAxesColumnIncreasing },
   { label: "Comunidade", href: "/sports-v2/community", icon: Users },
-  { label: "PS AI Coach", href: "/performance-ai", icon: Dumbbell, coach: true },
+  { label: "ASHLAI Coach", href: "/performance-ai", icon: Dumbbell, coach: true },
 ];
 
 export default function SportsV2Navbar() {

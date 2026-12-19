@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
+import { APPLE_RUN_CLUB_COMMUNITY_ID, APPLE_RUN_CLUB_PRODUCT_ID } from "@/lib/apple-iap-products";
 
 export async function POST(req: Request) {
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.json({ error: "Pagamento desativado na prévia." }, { status: 403 });
   try {
     const stripeSecretKey =
       process.env.STRIPE_SECRET_KEY?.trim();
@@ -83,7 +85,7 @@ export async function POST(req: Request) {
 
     const user = authData.user;
 
-    const { data: existingSubscription } =
+    const { data: existingSubscription, error: subscriptionError } =
       await supabase
         .from("performance_ai_subscriptions")
         .select(
@@ -102,10 +104,15 @@ export async function POST(req: Request) {
         .limit(1)
         .maybeSingle();
 
-    if (
-      existingSubscription?.status === "active" ||
-      existingSubscription?.status === "trialing"
-    ) {
+    if (subscriptionError) return NextResponse.json({ error: "Não foi possível verificar a assinatura." }, { status: 503 });
+    const { data: existingRunClub, error: runClubError } = await supabase.from("app_membership_requests").select("id")
+      .eq("user_id", user.id).eq("community_id", APPLE_RUN_CLUB_COMMUNITY_ID).eq("payment_provider", "apple")
+      .eq("apple_product_id", APPLE_RUN_CLUB_PRODUCT_ID).eq("status", "active").eq("subscription_status", "active")
+      .gt("current_period_end", new Date().toISOString()).limit(1).maybeSingle();
+    if (runClubError) return NextResponse.json({ error: "Não foi possível verificar a assinatura." }, { status: 503 });
+    if (existingRunClub) return NextResponse.json({ error: "Você já possui uma assinatura Run Club. Restaure-a no app iOS antes de contratar outro plano." }, { status: 409 });
+
+    if (existingSubscription && ["active", "trialing", "past_due", "incomplete"].includes(existingSubscription.status)) {
       return NextResponse.json(
         {
           error:
