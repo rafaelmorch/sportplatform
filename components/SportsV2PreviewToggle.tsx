@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isSportsV2Admin } from "@/lib/features/sports-v2-preview";
+import { isSportsV2Admin, rememberSportsV2Mode } from "@/lib/features/sports-v2-preview";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
 export default function SportsV2PreviewToggle() {
@@ -51,6 +51,7 @@ export default function SportsV2PreviewToggle() {
       setBusy(false);
       return;
     }
+    rememberSportsV2Mode(next);
     setEnabled(next);
     setBusy(false);
     window.location.replace(next ? "/sports-v2" : "/intro");
