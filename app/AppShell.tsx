@@ -103,7 +103,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/activities/") ||
     pathname.startsWith("/events/") || isSportsV2;
 
-  const needsDecision = protectedPage || Boolean(legacyDestination) || isPerformanceAI || pathname === "/login";
+  const needsDecision = protectedPage || Boolean(legacyDestination) || isPerformanceAI || pathname === "/login" || pathname === "/";
   const waiting = Boolean(redirect) || (needsDecision && globalEnabled === null);
   const v2Navigation = globalEnabled === true;
 

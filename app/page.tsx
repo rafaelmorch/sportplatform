@@ -1,26 +1,11 @@
 "use client";
-
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { CoachV2NavigationContext } from "@/lib/features/coach-navigation";
 
 export default function Home() {
-  useEffect(() => {
-    window.location.replace("/intro");
-  }, []);
-
-  return (
-    <main
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#ffffff",
-        fontFamily: "Montserrat, Arial, sans-serif",
-        color: "#64748b",
-        fontSize: 14,
-      }}
-    >
-      Loading...
-    </main>
-  );
+  const router = useRouter();
+  const newMode = useContext(CoachV2NavigationContext);
+  useEffect(() => { router.replace(newMode ? "/sports-v2" : "/intro"); }, [router, newMode]);
+  return <main style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748b" }}>Carregando...</main>;
 }

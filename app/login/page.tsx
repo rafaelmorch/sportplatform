@@ -36,7 +36,7 @@ const [isIOS, setIsIOS] = useState(false);
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" && session) {
-        router.replace("/intro");
+        router.replace("/");
       }
     });
 
@@ -126,7 +126,7 @@ const [isIOS, setIsIOS] = useState(false);
         throw error;
       }
 
-      router.replace("/intro");
+      router.replace("/");
     } catch (error: unknown) {
       setErrorMsg(
         error instanceof Error

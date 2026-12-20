@@ -86,7 +86,7 @@ export default function MobileAuthCallbackPage() {
           "/mobile/auth/callback"
         );
 
-        router.replace("/intro");
+        router.replace("/");
       } catch (error: unknown) {
         console.error("Erro no login móvel:", error);
 
