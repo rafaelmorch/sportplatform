@@ -1,4 +1,4 @@
-import { isSportsV2PreviewEnabled } from "@/lib/features/sports-v2-preview";
+import { isSportsV2Enabled } from "@/lib/features/sports-v2";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { COACH_CHAT_CONSENT_VERSION } from "@/lib/coach-chat-consent-version";
@@ -135,7 +135,7 @@ export async function POST(req: Request) {
     const supabase=createClient(url,key,{global:{headers:{Authorization:`Bearer ${token}`}},auth:{persistSession:false,autoRefreshToken:false}});
     const {data:{user},error:authError}=await supabase.auth.getUser(token);
     if(authError||!user)return NextResponse.json({error:"Sua sessão expirou. Entre novamente."},{status:401});
-    if(!await isSportsV2PreviewEnabled(supabase,user))return NextResponse.json({error:"Prévia indisponível."},{status:403});
+    if(!await isSportsV2Enabled(supabase))return NextResponse.json({error:"Prévia indisponível."},{status:403});
     const {data:membership,error:subscriptionError}=await supabase.from("performance_ai_subscriptions")
       .select("id").eq("user_id",user.id).eq("status","active").gt("current_period_end",new Date().toISOString())
       .eq("answers_certified",true).eq("waiver_accepted",true).not("health_form_completed_at","is",null).limit(1).maybeSingle();

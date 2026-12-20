@@ -1,4 +1,4 @@
-import { isSportsV2PreviewEnabled } from "@/lib/features/sports-v2-preview";
+import { isSportsV2Enabled } from "@/lib/features/sports-v2";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import Stripe from "stripe";
@@ -35,7 +35,7 @@ export async function GET(req: Request) {
     const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: { user }, error: authError } = await db.auth.getUser(token);
     if (authError || !user) return NextResponse.json({ error: "Sessão inválida." }, { status: 401 });
-    if (!await isSportsV2PreviewEnabled(db,user)) return NextResponse.json({ error: "Prévia indisponível." }, { status: 403 });
+    if (!await isSportsV2Enabled(db)) return NextResponse.json({ error: "Prévia indisponível." }, { status: 403 });
     const { data: subscriptions, error: subError } = await db.from("performance_ai_subscriptions")
       .select("status,current_period_end,answers_certified,waiver_accepted,health_form_completed_at")
       .eq("user_id", user.id).in("status", ["active", "trialing", "past_due", "incomplete"]).order("created_at", { ascending: false });

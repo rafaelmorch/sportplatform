@@ -4,7 +4,8 @@ import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
 import "@fontsource/montserrat/700.css";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { CoachV2NavigationContext } from "@/lib/features/coach-navigation";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabaseBrowser as supabase } from "@/lib/supabase-browser";
@@ -13,6 +14,7 @@ import BottomNavbar from "@/components/BottomNavbar";
 
 export default function LoginPage() {
   const router = useRouter();
+  const newMode = useContext(CoachV2NavigationContext);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -182,8 +184,8 @@ const [isIOS, setIsIOS] = useState(false);
         }}
       >
         <img
-          src="/logo-run-club.png"
-          alt="Run Club"
+          src={newMode ? "/logo-sports-platform.png" : "/logo-run-club.png"}
+          alt={newMode ? "Plataforma Sports" : "Run Club"}
           style={{ width: 520, maxWidth: "92vw", marginBottom: 24 }}
         />
 

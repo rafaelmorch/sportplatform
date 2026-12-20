@@ -29,6 +29,7 @@ export default function CommunityInsidePage() {
   const [composer, setComposer] = useState<{workout:Workout | null} | null>(null);
   const [feedRevision, setFeedRevision] = useState(0);
   const [published, setPublished] = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("tab") === "trainings") setTab("trainings"); }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,7 +102,7 @@ export default function CommunityInsidePage() {
     return () => { cancelled = true; subscription.unsubscribe(); };
   }, []);
 
-  const gate = access === "signed-out" ? { title: "Entre para participar", cta: "Entrar", href: "/sports-v2/community/login" }
+  const gate = access === "signed-out" ? { title: "Entre para participar", cta: "Entrar", href: "/login" }
     : access === "join" ? { title: "Faça parte do Run Club", cta: "Participar", href: RUN_CLUB_PATH }
     : access === "health" ? { title: "Conclua seu cadastro no Run Club", cta: "Continuar cadastro", href: `${RUN_CLUB_PATH}/health` }
     : null;
