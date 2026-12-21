@@ -1,7 +1,9 @@
 // app/profile/page.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import Link from "next/link";
+import { CoachV2NavigationContext } from "@/lib/features/coach-navigation";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import UserAvatar from "@/components/UserAvatar";
@@ -65,6 +67,7 @@ function formatDate(value: string | null) {
 
 export default function ProfilePage() {
   const router = useRouter();
+  const newMode = useContext(CoachV2NavigationContext);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState<string | null>(null);
@@ -654,6 +657,20 @@ export default function ProfilePage() {
               </div>
             )}
           </header>
+
+          {newMode && (
+            <section className="section">
+              <h2 className="section-label">Minha Plataforma</h2>
+              <Link href="/integrations" className="row" style={{ color: "inherit", textDecoration: "none" }}>
+                <div><p className="row-title">Meus dispositivos</p><p className="row-detail">Conecte e gerencie seu relógio.</p></div>
+                <span className="chevron" aria-hidden="true">›</span>
+              </Link>
+              <Link href="/sports-v2/referrals" className="row" style={{ color: "inherit", textDecoration: "none" }}>
+                <div><p className="row-title">Minhas indicações</p><p className="row-detail">Acompanhe suas indicações.</p></div>
+                <span className="chevron" aria-hidden="true">›</span>
+              </Link>
+            </section>
+          )}
 
           {/* PERSONAL INFORMATION */}
           <section className="section">

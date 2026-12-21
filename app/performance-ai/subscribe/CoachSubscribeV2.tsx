@@ -37,7 +37,7 @@ export default function CoachSubscribe() {
   return <main className={styles.page}>
     <div className={styles.wrap}>
       <header className={styles.header}>
-        <Link href={newNav ? "/sports-v2" : "/"} className={styles.back}><ArrowLeft size={15}/> Voltar ao app</Link>
+        <Link href={newNav ? "/sports-v2/events" : "/"} className={styles.back}><ArrowLeft size={15}/> Voltar ao app</Link>
         <div className={styles.wordmark}>ASHLAI<span> COACH</span></div>
       </header>
       <section className={styles.hero}>

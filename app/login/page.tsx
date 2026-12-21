@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabaseBrowser as supabase } from "@/lib/supabase-browser";
 import BottomNavbar from "@/components/BottomNavbar";
+import SportsV2Navbar from "@/components/sports-v2/SportsV2Navbar";
 
 
 export default function LoginPage() {
@@ -373,7 +374,7 @@ const [isIOS, setIsIOS] = useState(false);
       </main>
 
       <div style={{ position: "fixed", left: 0, right: 0, bottom: 0 }}>
-        <div style={{ background: "#000" }}><BottomNavbar /></div>
+        <div style={{ background: "#000" }}>{newMode ? <SportsV2Navbar coachAppearance /> : <BottomNavbar />}</div>
       </div>
     </>
   );

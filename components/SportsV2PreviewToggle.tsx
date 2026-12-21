@@ -46,7 +46,7 @@ export default function SportsV2PreviewToggle() {
       setEnabled(next);
       cacheSportsV2GlobalFlag(next);
       window.dispatchEvent(new Event(SPORTS_V2_GLOBAL_CHANGED_EVENT));
-      window.location.replace(next ? "/sports-v2" : "/intro");
+      window.location.replace(next ? "/sports-v2/events" : "/intro");
     } catch (err) { setError(err instanceof Error ? err.message : "Não foi possível atualizar. Tente novamente."); }
     finally { setBusy(false); }
   }

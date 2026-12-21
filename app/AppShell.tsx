@@ -13,7 +13,7 @@ import CapacitorAndroidFix from "./CapacitorAndroidFix";
 import CapacitorDeepLinkHandler from "./CapacitorDeepLinkHandler";
 
 const LEGACY_DESTINATIONS: Record<string, string> = {
-  "/intro": "/sports-v2",
+  "/intro": "/sports-v2/events",
   "/events": "/sports-v2/events",
   "/feed": "/sports-v2/community/inside",
   "/groups": "/sports-v2/community",
@@ -103,7 +103,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/activities/") ||
     pathname.startsWith("/events/") || isSportsV2;
 
-  const needsDecision = protectedPage || Boolean(legacyDestination) || isPerformanceAI || pathname === "/login" || pathname === "/";
+  const needsDecision = protectedPage || Boolean(legacyDestination) || isPerformanceAI || pathname === "/login" || pathname === "/profile" || pathname === "/";
   const waiting = Boolean(redirect) || (needsDecision && globalEnabled === null);
   const v2Navigation = globalEnabled === true;
 
