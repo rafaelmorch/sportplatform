@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { brandPositioning } from "@/lib/brand-positioning";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import type { User } from "@supabase/supabase-js";
 
@@ -322,6 +323,19 @@ export default function RunningEventPage() {
           <p className="small">Seus dados serão utilizados para o gerenciamento deste evento. Consulte a <Link href="/privacy">política de privacidade</Link>.</p>
         </div>
       </div></section>
+      <section className="content dark" id="posicionamento" aria-labelledby="posicionamento-title">
+        <div className="wrap">
+          <p className="label">Nosso posicionamento para o futuro</p>
+          <h2 id="posicionamento-title">{brandPositioning.tagline}</h2>
+          <p className="sub">Uma identidade, diferentes modalidades. Nossa visão é levar essa proposta a mais esportes no futuro.</p>
+          <ul className="steps" style={{listStyle:"none",padding:0,margin:"0 0 24px"}}>
+            {brandPositioning.sports.map(phrase => <li className="step" key={phrase}><h3>{phrase}</h3></li>)}
+          </ul>
+          <p className="label">Nossa grande promessa</p>
+          <h3 style={{fontSize:"clamp(21px,3vw,30px)",lineHeight:1.25,margin:"0 0 12px"}}>{brandPositioning.promise}</h3>
+          <p className="sub" style={{marginBottom:0}}>{brandPositioning.commercialNotice}</p>
+        </div>
+      </section>
       <section id="baixar-app" className="download-section"><div className="wrap">
         <div><p className="label" style={{color:"#b8f527"}}>LET’S GO · RUN CLUB</p><h2>Baixe agora. Corra com a gente.</h2><p>Disponível para iPhone e Android. Baixe gratuitamente, entre com a mesma conta da inscrição e conecte seu dispositivo pela área de integrações no app. Conexão obrigatória para a modalidade virtual e opcional para a presencial.</p></div>
         <DownloadBadges/>

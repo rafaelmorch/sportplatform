@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { brandPositioning } from "@/lib/brand-positioning";
 import { Network, Users, Ticket, Wallet, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
@@ -72,6 +73,15 @@ export default function ReferralsPage() {
           </section>
         </>
       )}
+      <section className="sports-v2-section" aria-labelledby="future-positioning-title">
+        <div className="sports-v2-section-heading"><h2 id="future-positioning-title">Nosso posicionamento para o futuro</h2></div>
+        <div className="sports-v2-card">
+          <h3>{brandPositioning.tagline}</h3>
+          <p><strong>{brandPositioning.sports[0]}</strong></p>
+          <p>{brandPositioning.promise}</p>
+          <p>{brandPositioning.commercialNotice}</p>
+        </div>
+      </section>
     </main>
   );
 }

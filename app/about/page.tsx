@@ -1,4 +1,5 @@
 import BackButton from "@/components/BackButton";
+import { brandPositioning } from "@/lib/brand-positioning";
 
 export default function AboutPage() {
   return (
@@ -73,6 +74,16 @@ export default function AboutPage() {
         creating experiences that motivate you to move more, feel better and
         stay engaged with a community that shares the same goals.
       </p>
+
+      <section lang="pt-BR" aria-labelledby="brand-future-title" style={{ margin: "24px 0" }}>
+        <h2 id="brand-future-title" style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Nosso posicionamento para o futuro</h2>
+        <p style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.4, marginBottom: 12 }}>{brandPositioning.tagline}</p>
+        <ul style={{ marginLeft: 18, marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>
+          {brandPositioning.sports.map(phrase => <li key={phrase}>{phrase}</li>)}
+        </ul>
+        <p style={{ fontWeight: 700, marginBottom: 12, lineHeight: 1.7, fontSize: 15 }}>{brandPositioning.promise}</p>
+        <p style={{ marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>{brandPositioning.commercialNotice}</p>
+      </section>
 
       <p style={{ lineHeight: 1.7, fontSize: 15 }}>
         If you have ideas, questions or would like to collaborate with us, feel
