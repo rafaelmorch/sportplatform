@@ -185,9 +185,9 @@ const [isIOS, setIsIOS] = useState(false);
         }}
       >
         <img
-          src={newMode ? "/logo-sports-platform.png" : "/logo-run-club.png"}
-          alt={newMode ? "Plataforma Sports" : "Run Club"}
-          style={{ width: 520, maxWidth: "92vw", marginBottom: 24 }}
+          src={newMode ? "/logo-lets-go.png" : "/logo-run-club.png"}
+          alt={newMode ? "LET’S GO" : "Run Club"}
+          style={{ width: newMode ? 300 : 520, maxWidth: "82vw", marginBottom: 16 }}
         />
 
         <div
@@ -210,7 +210,7 @@ const [isIOS, setIsIOS] = useState(false);
               marginBottom: 16,
             }}
           >
-            Sign in
+            {newMode ? "Seu próximo desafio começa agora." : "Sign in"}
           </h1>
 
           {errorMsg && (
@@ -299,8 +299,8 @@ const [isIOS, setIsIOS] = useState(false);
                 height: 44,
                 borderRadius: 999,
                 border: "none",
-                background: "#22c55e",
-                color: "#fff",
+                background: newMode ? "#FFD600" : "#22c55e",
+                color: newMode ? "#111111" : "#fff",
                 fontWeight: 700,
                 marginTop: 6,
                 cursor: "pointer",

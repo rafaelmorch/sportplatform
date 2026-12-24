@@ -1,5 +1,5 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: lib/integrations/health-connect.ts
  * Criado em: 2026-08-21 16:30 ET
  * Última alteração: 2026-08-21 16:30 ET

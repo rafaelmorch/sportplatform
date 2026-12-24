@@ -63,7 +63,7 @@ export default function TermsPage() {
         <h3 style={sectionTitleStyle}>1. Acceptance</h3>
         <p style={paragraphStyle}>
           By creating an account, joining a community, starting a free trial or
-          using Platform Sports, you confirm that you have read and accepted
+          using LET’S GO, you confirm that you have read and accepted
           these Terms & Conditions and our Privacy Policy.
         </p>
 
@@ -78,7 +78,7 @@ export default function TermsPage() {
 
         <h3 style={sectionTitleStyle}>3. Billing and automatic renewal</h3>
         <p style={paragraphStyle}>
-          Paid memberships may be processed by Platform Sports or by third-party
+          Paid memberships may be processed by LET’S GO or by third-party
           payment platforms, including Stripe, Apple App Store or Google Play,
           depending on the platform through which the subscription is
           purchased. The applicable price, billing frequency and trial terms
@@ -88,7 +88,7 @@ export default function TermsPage() {
         <h3 style={sectionTitleStyle}>4. Cancellation</h3>
         <p style={paragraphStyle}>
           You may cancel your membership at any time through the membership
-          area of the Platform Sports app. If you cancel during the free trial,
+          area of the LET’S GO app. If you cancel during the free trial,
           you will not be charged. If you cancel after the trial has converted
           into a paid subscription, your cancellation will prevent future
           renewals. Any remaining access will follow the cancellation
@@ -99,7 +99,7 @@ export default function TermsPage() {
         <p style={paragraphStyle}>
           <strong>Your health comes first.</strong> Participation in running,
           training, challenges, events and other physical activities involves
-          inherent risks. Platform Sports does not provide medical advice.
+          inherent risks. LET’S GO does not provide medical advice.
         </p>
 
         <p style={paragraphStyle}>
@@ -130,14 +130,13 @@ export default function TermsPage() {
         <h3 style={sectionTitleStyle}>8. Community conduct</h3>
         <p style={paragraphStyle}>
           Members must treat others respectfully and must not publish unlawful,
-          abusive, discriminatory, fraudulent or harmful content. Platform
-          Sports may remove content or restrict accounts that violate these
+          abusive, discriminatory, fraudulent or harmful content. LET’S GO may remove content or restrict accounts that violate these
           Terms or place other users at risk.
         </p>
 
         <h3 style={sectionTitleStyle}>9. Third-party services</h3>
         <p style={paragraphStyle}>
-          Platform Sports may integrate with third-party services such as
+          LET’S GO may integrate with third-party services such as
           Garmin Connect, Strava, Stripe, Supabase, Apple and Google. When you
           choose to connect or use a third-party service, your use of that
           service may also be subject to that provider's terms and privacy
@@ -149,12 +148,12 @@ export default function TermsPage() {
         </h3>
         <p style={paragraphStyle}>
           If you choose to connect services such as Garmin Connect or Strava,
-          Platform Sports may receive activity, fitness and health data
+          LET’S GO may receive activity, fitness and health data
           authorized by you, including workouts, distance, duration, heart
           rate, steps, sleep and other available metrics. This information is
           used to provide features such as activity history, performance
           analysis, community features and personalized Performance AI
-          insights. Platform Sports does not sell Garmin or Strava activity or
+          insights. LET’S GO does not sell Garmin or Strava activity or
           health data to third parties. Additional information about
           collection, use, retention and deletion is provided in our Privacy
           Policy.
@@ -209,7 +208,7 @@ export default function TermsPage() {
         <p style={paragraphStyle}>
           Canceling prevents future renewals but does not ordinarily create a
           refund for amounts already charged, except where required by law or
-          expressly stated by Platform Sports. Access after cancellation will
+          expressly stated by LET’S GO. Access after cancellation will
           follow the subscription status and period displayed in the app.
         </p>
 

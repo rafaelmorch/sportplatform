@@ -31,7 +31,7 @@ export default function SportsV2PreviewToggle() {
     if (busy || enabled === null) return;
     const next = !enabled;
     const message = next
-      ? "Ativar a Nova Plataforma Sports para TODOS os usuários? Essa mudança afeta o app inteiro. A nova cobrança do Coach ainda está em validação."
+      ? "Ativar a nova versão da LET’S GO para TODOS os usuários? Essa mudança afeta o app inteiro. A nova cobrança do Coach ainda está em validação."
       : "Retornar TODOS os usuários ao aplicativo anterior?";
     if (!window.confirm(message)) return;
     setBusy(true);

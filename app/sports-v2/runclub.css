@@ -73,7 +73,7 @@
    The top and bottom bars share the main application's dark identity;
    reading surfaces are softer graphite than the rest of Sports V2. */
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] {
- --sv2-text:#eef0f2;--sv2-muted:#bac2c9;--sv2-accent:#c1f62c;--sv2-lime:#c1f62c;--sv2-border:#4b535b;
+ --sv2-text:#eef0f2;--sv2-muted:#bac2c9;--sv2-accent:#FFD600;--sv2-lime:#FFD600;--sv2-border:#4b535b;
  --rc-page:#181d22;--rc-card:#30373e;--rc-secondary:#353d45;--rc-line:#4b535b;--rc-reading:#e9edf0;--rc-dim:#bac2c9;
  background:var(--rc-page);color:var(--sv2-text);color-scheme:dark;
 }
@@ -86,13 +86,13 @@
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .sports-v2-tab[aria-current="page"]::before {background:var(--sv2-lime);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .sports-v2-tab-coach {color:#f0c66c;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .sports-v2-runclub {
- --rc-surface:var(--rc-card);--rc-inset:var(--rc-secondary);--rc-accent:#c1f62c;
- --rc-success:#c1f62c;--rc-error:#ffc0c0;
+ --rc-surface:var(--rc-card);--rc-inset:var(--rc-secondary);--rc-accent:#FFD600;
+ --rc-success:#FFD600;--rc-error:#ffc0c0;
  --rc-avatar-bg:#4b575f;--rc-avatar-text:#f3f5f7;
 }
-.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .sports-v2-primary {background:#c1f62c;border-color:#c1f62c;color:#1c2513;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .sports-v2-primary {background:#FFD600;border-color:#FFD600;color:#1c2513;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .sports-v2-primary:hover {background:#d1fa65;border-color:#d1fa65;}
-.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] :is(a,button,textarea,select):focus-visible {outline-color:#c1f62c;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] :is(a,button,textarea,select):focus-visible {outline-color:#FFD600;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome {background:var(--rc-card);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-image {background:var(--rc-secondary);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-copy h1 {color:var(--sv2-text);}
@@ -100,15 +100,15 @@
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-copy h2 {color:var(--sv2-text);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] :is(.rc-welcome-copy p,.rc-welcome-note,.rc-welcome-features p,.rc-inside-heading p,.rc-demo-label) {color:var(--rc-dim);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-benefits {background:var(--rc-page);border-top-color:var(--rc-line);}
-.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-features>div>svg {color:#c1f62c;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-features>div>svg {color:#FFD600;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-welcome-features>div+div {border-color:var(--rc-line);}
-.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside-back {color:#c1f62c;}
+.sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside-back {color:#FFD600;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-tabs {background:var(--rc-page);border-bottom-color:var(--rc-line);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-tabs button {color:var(--rc-dim);}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-tabs button[aria-pressed="true"] {color:var(--sv2-lime);border-bottom-color:var(--sv2-lime);background:transparent;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .sports-v2-feed {
  --ps-feed-text:var(--rc-reading);--ps-feed-muted:var(--rc-dim);--ps-feed-surface:var(--rc-card);--ps-feed-inset:var(--rc-secondary);
- --ps-feed-border:var(--rc-line);--ps-feed-link:#c7e989;--ps-feed-accent:#c1f62c;--ps-feed-like:#c1f62c;--ps-feed-button:#49545e;
+ --ps-feed-border:var(--rc-line);--ps-feed-link:#c7e989;--ps-feed-accent:#FFD600;--ps-feed-like:#FFD600;--ps-feed-button:#49545e;
 }
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .community-feed-card {background:var(--rc-card)!important;padding:20px 13px 22px!important;}
 .sports-v2-shell[data-sports-section="runclub"][data-runclub-tone="charcoal"] .rc-inside .rc-shared-workout .rc-stats {background:var(--rc-secondary);border-color:var(--rc-line);}

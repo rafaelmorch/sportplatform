@@ -193,7 +193,7 @@ export default function EventsPage() {
               <p style={{ fontSize: 13, color: "#374151", fontFamily: "Montserrat, sans-serif", margin: "8px 0 0 0" }}>Official platform events.</p>
             </div>
 
-            {/* Platform Sports Logo (2x) */}
+            {/* LET’S GO Logo (2x) */}
            
           </header>
 

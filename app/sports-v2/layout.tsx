@@ -21,9 +21,9 @@ export default function SportsV2Layout({ children }: { children: ReactNode }) {
     <div className="sports-v2-shell" data-sports-theme="dark" data-sports-section={isRunClub ? "runclub" : undefined} data-runclub-tone={isRunClub ? "charcoal" : undefined}>
       <header className="sports-v2-header">
         <div className="sports-v2-header-inner">
-          <Link href="/sports-v2/events" className="sports-v2-brand" aria-label="Platform Sports — Eventos">
+          <Link href="/sports-v2/events" className="sports-v2-brand" aria-label="LET’S GO — Eventos">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-sports-platform.png" alt="Platform Sports" width={258} height={64} />
+            <img src="/logo-lets-go.png" alt="LET’S GO" width={258} height={64} />
           </Link>
           <div className="sports-v2-header-actions">
             <Link href="/sports-v2/referrals" aria-label="Minhas Indicações">

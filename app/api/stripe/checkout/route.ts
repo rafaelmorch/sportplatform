@@ -73,7 +73,7 @@ export async function POST(req: Request) {
           price_data: {
             currency,
             unit_amount: priceCents,
-            product_data: { name: `${title} (Sports Platform)` },
+            product_data: { name: `${title} (LET’S GO)` },
           },
         },
       ],

@@ -24,7 +24,7 @@ export default function RunClubWelcome({ demo = false }: { demo?: boolean }) {
         </div>
       </section>
       <section className="rc-welcome-copy" aria-labelledby="rc-intro-title">
-        <h2 id="rc-intro-title">Seu ritmo. Nossa comunidade.</h2>
+        <h2 id="rc-intro-title">Juntos, vamos mais longe.</h2>
         <p>Compartilhe conquistas e evolua com outros corredores.</p>
         <Link href={demo ? "/sports-v2/community/demo/inside" : "/sports-v2/community/inside"} className="sports-v2-primary rc-enter">
           Entrar no Run Club <ArrowRight size={20} strokeWidth={2} />

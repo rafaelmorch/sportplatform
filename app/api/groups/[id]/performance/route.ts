@@ -1,5 +1,5 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/api/groups/[id]/performance/route.ts
  * Criado em: 2026-08-21 20:17 ET
  * Última alteração: 2026-08-21 20:17 ET

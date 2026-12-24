@@ -31,11 +31,11 @@ export default function LoginTopMenu() {
           style={{
             fontSize: 18,
             fontWeight: 600,
-            color: "#e5e7eb",
+            color: "#FFD600",
             letterSpacing: 0.5,
           }}
         >
-          SportsPlatform
+          LET’S GO
         </div>
 
         <div

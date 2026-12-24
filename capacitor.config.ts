@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.platformsports.app',
-  appName: 'Platform Sports',
+  appName: 'LET’S GO',
   webDir: 'public',
   server: {
     url: 'https://www.sportsplatform.app',

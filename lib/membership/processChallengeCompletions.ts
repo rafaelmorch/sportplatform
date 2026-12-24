@@ -272,7 +272,7 @@ async function processAutomaticBadges({
       community_id: badge.community_id,
       challenge_id: badge.id,
       user_id: userId,
-      author_name: "Platform Sports",
+      author_name: "LET’S GO",
       comment: "Automatically earned from activity history.",
       did_challenge: true,
     });
@@ -321,7 +321,7 @@ async function processAutomaticBadges({
         community_id: triathleteBadge.community_id,
         challenge_id: triathleteBadge.id,
         user_id: userId,
-        author_name: "Platform Sports",
+        author_name: "LET’S GO",
         comment:
           "Automatically earned after completing Swim, Bike, and Run distance badges.",
         did_challenge: true,
@@ -567,7 +567,7 @@ export async function processChallengeCompletions({
         checkinsToInsert.push({
           community_id: challenge.community_id,
           user_id: userId,
-          author_name: "Platform Sports",
+          author_name: "LET’S GO",
           activity_type: "run",
           comment: `Auto check-in: ${
             challenge.title ?? "Cumulative challenge completed"
@@ -607,7 +607,7 @@ export async function processChallengeCompletions({
         checkinsToInsert.push({
           community_id: challenge.community_id,
           user_id: userId,
-          author_name: "Platform Sports",
+          author_name: "LET’S GO",
           activity_type: "run",
           comment: `Auto check-in: ${
             challenge.title ?? "Active days challenge completed"
@@ -639,7 +639,7 @@ export async function processChallengeCompletions({
       checkinsToInsert.push({
         community_id: challenge.community_id,
         user_id: userId,
-        author_name: "Platform Sports",
+        author_name: "LET’S GO",
         activity_type:
           importedActivity.sport_type ?? null,
         comment: `Auto check-in: ${

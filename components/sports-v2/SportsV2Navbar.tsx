@@ -16,7 +16,7 @@ const tabs = [
 export default function SportsV2Navbar({ coachAppearance = false }: { coachAppearance?: boolean }) {
   const pathname = usePathname();
   return (
-    <nav className={`sports-v2-nav${coachAppearance ? " " + styles.coachNav : ""}`} aria-label="Navegação nova versão">
+    <nav className={`sports-v2-nav${coachAppearance ? " " + styles.coachNav : ""}`} aria-label="Navegação LET’S GO">
       <div className="sports-v2-nav-inner">
         {tabs.map(({ label, href, icon: Icon, coach }) => {
           const active = (coachAppearance && coach && pathname === "/coach-chat-demo") || pathname === href || pathname.startsWith(href + "/");

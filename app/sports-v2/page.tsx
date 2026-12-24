@@ -10,7 +10,7 @@ export default async function SportsHome() {
   return (
     <main className="sports-v2-home">
       <div className="sports-v2-page-heading">
-        <div><h1>Próximo desafio</h1><p>Escolha sua corrida. Conquiste sua medalha.</p></div>
+        <div><h1>Próximo desafio</h1><p>Corra. Conquiste. Inspire.</p></div>
         <Link href="/sports-v2/events" className="sports-v2-link">Ver agenda <ArrowRight size={16} /></Link>
       </div>
       {featured && <RaceRegistrationCard />}

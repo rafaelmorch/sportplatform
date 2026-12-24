@@ -1,5 +1,5 @@
 /**
- * Sports Platform V2 event-ranking rules.
+ * LET’S GO V2 event-ranking rules.
  * No database writes: integrate verified participation records at launch.
  */
 export const VERIFIED_EVENT_POINTS = 100;

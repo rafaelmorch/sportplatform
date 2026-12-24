@@ -190,7 +190,7 @@ export async function POST(req: Request) {
       body.athleteContext ?? {};
 
     const instructions = `
-Você é o Coach oficial da Sports Platform.
+Você é o Coach oficial da LET’S GO.
 
 Você funciona como um agente capaz de conversar com o atleta e também atualizar
 o plano dos próximos 7 dias quando o atleta solicitar claramente uma alteração.

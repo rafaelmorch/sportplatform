@@ -14,10 +14,10 @@ export async function POST(req: Request) {
   if (!raceConfig().enabled) return NextResponse.json({error:"As inscrições pagas ainda não estão abertas."},{status:503});
   try {
     const token=req.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
-    if (!token) return NextResponse.json({error:"Entre com sua conta Sports."},{status:401});
+    if (!token) return NextResponse.json({error:"Entre com sua conta LET’S GO."},{status:401});
     const {c,stripe,db}=raceClients();
     const {data:{user},error:authError}=await db.auth.getUser(token);
-    if(authError || !user) return NextResponse.json({error:"Entre novamente com sua conta Sports."},{status:401});
+    if(authError || !user) return NextResponse.json({error:"Entre novamente com sua conta LET’S GO."},{status:401});
     const body=await req.json().catch(()=>null);
     const mode:RaceMode=body?.mode;
     if(!c.modes.includes(mode)) return NextResponse.json({error:"Pagamento ainda indisponível para esta modalidade."},{status:400});

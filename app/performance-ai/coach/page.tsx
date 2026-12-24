@@ -1642,7 +1642,7 @@ export default function PerformanceAIPage() {
               textTransform: "uppercase",
             }}
           >
-            Sports Platform
+            LET’S GO
           </div>
 
           <h1

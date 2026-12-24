@@ -94,7 +94,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
         <span className="sports-v2-hero-credit">Imagem ilustrativa</span>
         <div className="sports-v2-cinematic-copy">
           <span className="sports-v2-cinematic-kicker">Próxima corrida</span>
-          <h1>Platform Sports<br/>Run 2027</h1>
+          <h1>LET’S GO<br/>Run 2027</h1>
           <div className="sports-v2-cinematic-actions">
             <span>03 JAN · 8H30</span>
             <Link className="sports-v2-primary" href={race2027.registrationPath}>{action}<ArrowUpRight size={16}/></Link>
@@ -103,7 +103,7 @@ export default function RaceRegistrationCard({ variant = "featured" }: { variant
       </div>
       <div className="sports-v2-race-art">
         <div className="sports-v2-race-art-copy">
-          <span className="sports-v2-race-brand">PLATFORM SPORTS</span>
+          <span className="sports-v2-race-brand">LET’S GO</span>
           <h2>RUN<br /><em>2027.</em></h2>
           <span className="sports-v2-race-date">03 JAN · 8H30</span>
         </div>

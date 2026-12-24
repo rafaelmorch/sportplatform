@@ -49,10 +49,10 @@ export default function ReferralsPage() {
 
   return (
     <main className="sports-v2-referrals">
-      <div className="sports-v2-page-heading"><div><h1>Minhas indicações</h1><p>Acompanhe sua rede de indicações dos eventos.</p></div><span className="sports-v2-icon-box tone-green"><Network size={23}/></span></div>
+      <div className="sports-v2-page-heading"><div><h1>Minhas indicações</h1><p>Construa seu time. Acompanhe suas inscrições indicadas.</p></div><span className="sports-v2-icon-box tone-green"><Network size={23}/></span></div>
       {state === "loading" && <div className="sports-v2-card" role="status">Verificando sua conta…</div>}
       {state === "error" && <div className="sports-v2-card" role="alert">Não foi possível verificar sua conta. Tente novamente.</div>}
-      {state === "signed-out" && <section className="sports-v2-card sports-v2-empty"><span className="sports-v2-icon-box tone-green"><Users size={26}/></span><h2>Sua rede em um só lugar</h2><p>Entre para acompanhar suas indicações e inscrições atribuídas.</p><Link href="/login" className="sports-v2-primary">Entrar <ArrowRight size={16}/></Link></section>}
+      {state === "signed-out" && <section className="sports-v2-card sports-v2-empty"><span className="sports-v2-icon-box tone-green"><Users size={26}/></span><h2>Sua comunidade começa com uma conexão</h2><p>Entre para acompanhar suas indicações e inscrições atribuídas.</p><Link href="/login" className="sports-v2-primary">Entrar <ArrowRight size={16}/></Link></section>}
       {state === "ready" && (
         <>
           <section className="sports-v2-rank-summary">

@@ -150,7 +150,7 @@ export default function StravaIntegrationPage() {
             marginBottom: "22px",
           }}
         >
-          Conecte sua conta do Strava ao SportPlatform para visualizar seu
+          Conecte sua conta do Strava ao LET’S GO para visualizar seu
           histórico de atividades, métricas e dashboards personalizados em um
           só lugar.
         </p>
@@ -217,7 +217,7 @@ export default function StravaIntegrationPage() {
               2
             </span>
             <span>
-              Após autorizar, voltará automaticamente para o SportPlatform.
+              Após autorizar, voltará automaticamente para o LET’S GO.
             </span>
           </div>
         </div>

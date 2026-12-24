@@ -91,11 +91,11 @@ export default function RunningEventPage() {
     return ()=>{active=false;window.clearInterval(timer)};
   },[user?.id]);
   async function startCheckout(){
-    if(!appAcknowledged){setError("Confirme que utilizará o aplicativo com sua conta Platform Sports.");return;}
+    if(!appAcknowledged){setError("Confirme que utilizará o aplicativo com sua conta LET’S GO.");return;}
     setPaymentBusy(true);setError("");setMessage("");
     try{
       const {data:{session}}=await supabaseBrowser.auth.getSession();
-      if(!session) throw new Error("Entre novamente com sua conta Platform Sports.");
+      if(!session) throw new Error("Entre novamente com sua conta LET’S GO.");
       const res=await fetch("/api/race-2027/checkout",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({mode})});
       const data=await res.json();
       if(!res.ok) throw new Error(data.error||"Não foi possível abrir o pagamento.");
@@ -121,7 +121,7 @@ export default function RunningEventPage() {
     setBusy(true); setError(""); setMessage("");
     try {
       const { data, error: authError } = await supabaseBrowser.auth.getUser();
-      if (authError || !data.user) throw new Error("Entre novamente com sua conta Platform Sports.");
+      if (authError || !data.user) throw new Error("Entre novamente com sua conta LET’S GO.");
       const { error: err } = await supabaseBrowser.from("running_event_interest")
         .upsert({ event_slug: slug, user_id: data.user.id, participation_mode: mode }, { onConflict: "event_slug,user_id" });
       if (err) throw new Error("Não foi possível salvar. Tente novamente em instantes.");
@@ -134,7 +134,7 @@ export default function RunningEventPage() {
     <main className="race27">
       <style>{`
       html:has(.race27),body:has(.race27){margin:0;padding:0;width:100%;max-width:100%;background:#000!important;overflow-x:hidden}
-      .race27{width:100%;max-width:100%;overflow-x:clip;--ink:#071629;--blue:#0b4c89;--bright:#b8f527;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
+      .race27{width:100%;max-width:100%;overflow-x:clip;--ink:#071629;--blue:#0b4c89;--bright:#FFD600;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
       .race27 *{box-sizing:border-box}
       @media(prefers-reduced-motion:no-preference){html:has(.race27){scroll-behavior:smooth}}
       .race27 a{color:inherit;text-decoration:none}
@@ -150,7 +150,7 @@ export default function RunningEventPage() {
       .race27 .nav-links a:hover{color:var(--bright)}
       .race27 .nav-links .nav-cta{background:var(--bright);color:#071629;padding:12px 18px;border-radius:5px;font-weight:900}
       .race27 .nav-links .nav-cta:hover{color:#071629;filter:brightness(.92)}
-      .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c31;color:#fff;min-height:590px;display:flex;align-items:center}
+      .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#111111;color:#fff;min-height:590px;display:flex;align-items:center}
       .race27 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/groups/run-club-header.png') center 43%/cover no-repeat;opacity:.64}
       .race27 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#071629 0%,rgba(7,22,41,.88) 27%,#071420 48%,#090b08 74%,#090b08 100%)}
       .race27 .hero-inner{padding-top:60px;padding-bottom:70px;width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:20px}
@@ -160,7 +160,7 @@ export default function RunningEventPage() {
       .race27 .hero-medal figcaption{color:#e4c17a;font-size:14px;font-weight:800;letter-spacing:.06em;margin-top:10px}
       .race27 .hero-medal figcaption span{display:block;color:#d0cfc5;font-size:11px;letter-spacing:normal;font-weight:400;margin-top:4px}
       @media(max-width:840px){.race27 .hero-inner{grid-template-columns:1fr;gap:30px}.race27 .hero:after{background:linear-gradient(180deg,#071629e8 0%,#071629d4 32%,#090b08 70%,#090b08 100%)}.race27 .hero-medal{width:min(100%,650px);margin:0 auto}.race27 .hero-medal figcaption{margin-top:6px}}
-      .race27 .eyebrow{color:#b8f527;text-transform:uppercase;font-size:12px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;gap:10px}
+      .race27 .eyebrow{color:#FFD600;text-transform:uppercase;font-size:12px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;gap:10px}
       .race27 .eyebrow:before{content:"";width:27px;height:3px;background:currentColor}
       .race27 h1{font-size:clamp(58px,7vw,96px);font-weight:950;letter-spacing:-.085em;line-height:.82;margin:26px 0 24px;text-transform:uppercase}
       .race27 h1 span{color:var(--bright)}
@@ -172,7 +172,7 @@ export default function RunningEventPage() {
       .race27 .cta:hover{filter:brightness(.91)}
       .race27 button:disabled{opacity:.6;cursor:wait}
       .race27 .note{font-size:12px;color:#dbe5ec;margin:12px 0 0}
-      .race27 .strip{background:#b8f527;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
+      .race27 .strip{background:#FFD600;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
       .race27 .strip .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
       .race27 section.content{padding:70px 0}
       .race27 .label{font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#0b608c;margin:0 0 12px}
@@ -242,15 +242,15 @@ export default function RunningEventPage() {
       @media(max-width:680px){.race27 .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}.race27 .nav{min-height:0;align-items:center;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:17px}.race27 .brand img{width:min(228px,76vw);max-height:none}.race27 .nav-links{width:100%;justify-content:center;gap:12px 17px;font-size:12px}.race27 .nav-links .nav-cta{padding:9px 12px}.race27 .hero{min-height:560px}.race27 .hero-inner{padding-top:45px;padding-bottom:36px;gap:26px}.race27 .hero-medal{width:calc(100% + 24px);max-width:650px;margin:0 -12px}.race27 .hero-medal img{filter:none}.race27 h1{font-size:clamp(52px,15vw,88px)}.race27 section.content{padding:48px 0}.race27 .choices,.race27 .steps,.race27 .reg-grid{grid-template-columns:1fr}.race27 .reg-grid{gap:22px}.race27 .form-card{padding:20px}.race27 .strip{font-size:11px}.race27 .action-row .cta{width:100%}}
       `}</style>
       <header className="site-header"><div className="wrap nav">
-        <Link href="/intro" className="brand" aria-label="Abrir Platform Sports"><img src="/logo-sports-platform.png" alt="Platform Sports" /></Link>
-        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#baixar-app">Baixar app</a><Link href="/performance-ai/coach">PS AI Coach</Link><a className="nav-cta" href="#inscricao">Pré-inscrição ↗</a></nav>
+        <Link href="/intro" className="brand" aria-label="Abrir LET’S GO"><img src="/logo-lets-go.png" alt="LET’S GO" /></Link>
+        <nav className="nav-links" aria-label="Navegação"><a href="#evento">O evento</a><a href="#baixar-app">Baixar app</a><Link href="/performance-ai/coach">ASHLAI Coach</Link><a className="nav-cta" href="#inscricao">Pré-inscrição ↗</a></nav>
       </div></header>
       <div className="hero">
         <div className="wrap hero-inner">
           <div className="hero-copy">
-          <p className="eyebrow">Running event • 2027</p>
-          <h1><span className="event-brand">Platform Sports</span><span>Run 2027.</span></h1>
-          <p className="lead">Comece o ano em movimento. Corra com a nossa comunidade em Orlando ou participe de onde estiver.</p>
+          <p className="eyebrow">Uma nova era do esporte começa aqui</p>
+          <h1><span className="event-brand">LET’S GO</span><span>Run 2027.</span></h1>
+          <p className="lead">Corra. Conquiste. Inspire. Comece o ano em movimento com a nossa comunidade em Orlando ou de onde estiver.</p>
           <div className="hero-details"><span className="tag">3 de janeiro de 2027</span><a className="tag" href="#local">8h30 · {VENUE} ↗</a><span className="tag">Presencial + virtual</span></div>
           <a className="cta" href="#inscricao">Quero participar <span aria-hidden="true">↗</span></a>
           <p className="note">{paymentModes.length ? "Inscrição: US$ 89,90 (imposto incluído). Consulte as modalidades disponíveis." : "Pré-inscrição gratuita. Inscrição: US$ 89,90 (imposto incluído). Pagamento em breve."}</p>
@@ -261,13 +261,13 @@ export default function RunningEventPage() {
           </figure>
         </div>
       </div>
-      <div className="strip"><div className="wrap"><span>01 / CORRIDA</span><span>02 / COMUNIDADE</span><span>03 / CONQUISTAS</span></div></div>
+      <div className="strip"><div className="wrap"><span>CORRA</span><span>CONQUISTE</span><span>INSPIRE</span></div></div>
       <section className="content" id="evento">
         <div className="wrap">
           <p className="label">Escolha seu desafio</p><h2>Duas formas de correr.<br/>Uma só comunidade.</h2>
           <p className="sub">O evento é para quem quer se movimentar, encontrar outras pessoas e começar 2027 com um novo objetivo.</p>
           <div className="choices">
-            <article className="choice"><span className="num">01 / ORLANDO</span><h3>Presencial</h3><p>Encontre a comunidade Sports no Lakeside Village Park, em Windermere. Conectar seu relógio ou aplicativo esportivo será opcional.</p><a href="#inscricao" onClick={()=>setMode("presencial")}>Tenho interesse no presencial ↗</a></article>
+            <article className="choice"><span className="num">01 / ORLANDO</span><h3>Presencial</h3><p>Encontre a comunidade LET’S GO no Lakeside Village Park, em Windermere. Conectar seu relógio ou aplicativo esportivo será opcional.</p><a href="#inscricao" onClick={()=>setMode("presencial")}>Tenho interesse no presencial ↗</a></article>
             <article className="choice"><span className="num">02 / EM QUALQUER LUGAR</span><h3>Virtual</h3><p>Corra no seu próprio percurso. A proposta é usar as atividades sincronizadas para validar a conclusão do desafio.</p><a href="#inscricao" onClick={()=>setMode("virtual")}>Tenho interesse no virtual ↗</a></article>
           </div>
           <section className="location-panel" id="local" aria-labelledby="location-title">
@@ -285,12 +285,12 @@ export default function RunningEventPage() {
         </div>
       </section>
       <section className="content dark" id="experiencia"><div className="wrap">
-        <p className="label">A experiência Sports</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da Platform Sports para continuar conectado à comunidade. Conheça também o PS AI Coach, seu parceiro de treinamento com inteligência artificial.</p>
-        <div className="steps"><div className="step"><b>01</b><h3>Baixe o app e entre na sua conta</h3><p>Instale o aplicativo Platform Sports e crie sua conta ou entre com a mesma conta utilizada na inscrição.</p></div><div className="step"><b>02</b><h3>Conecte seu dispositivo pelo app</h3><p>Após fazer login, abra a área de integrações no aplicativo e conecte Garmin, Strava, Apple Health ou Health Connect, conforme disponibilidade. A conexão é necessária para validar a corrida virtual e opcional para o evento presencial.</p></div></div>
-        <div className="action-row"><a className="cta" href="#baixar-app">Baixar o aplicativo agora ↗</a><Link className="cta secondary" href="/performance-ai/coach">Conhecer o PS AI Coach ↗</Link></div>
+        <p className="label">A experiência LET’S GO</p><h2>Seu evento, no seu app.</h2><p className="sub">Use a mesma conta da LET’S GO para continuar conectado à comunidade. Conheça também o ASHLAI Coach, seu parceiro de treinamento com inteligência artificial.</p>
+        <div className="steps"><div className="step"><b>01</b><h3>Baixe o app e entre na sua conta</h3><p>Instale o aplicativo LET’S GO e crie sua conta ou entre com a mesma conta utilizada na inscrição.</p></div><div className="step"><b>02</b><h3>Conecte seu dispositivo pelo app</h3><p>Após fazer login, abra a área de integrações no aplicativo e conecte Garmin, Strava, Apple Health ou Health Connect, conforme disponibilidade. A conexão é necessária para validar a corrida virtual e opcional para o evento presencial.</p></div></div>
+        <div className="action-row"><a className="cta" href="#baixar-app">Baixar o aplicativo agora ↗</a><Link className="cta secondary" href="/performance-ai/coach">Conhecer o ASHLAI Coach ↗</Link></div>
       </div></section>
       <section className="content" id="inscricao"><div className="wrap reg-grid">
-        <div><p className="label">Reserve seu interesse</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta Platform Sports. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
+        <div><p className="label">Seu próximo desafio</p><h2>Vamos correr juntos?</h2><p className="sub">Registre seu interesse com sua conta LET’S GO. A inscrição oficial será aberta após a divulgação dos detalhes.</p>
           <div className="facts"><div className="fact"><span>Data prevista</span><strong>03/01/2027</strong></div><div className="fact"><span>Horário previsto</span><strong>8h30 · Windermere, FL</strong></div><div className="fact"><span>Local</span><strong className="venue-fact"><a href={VENUE_MAP_URL} target="_blank" rel="noopener noreferrer">{VENUE}</a><br/>{VENUE_ADDRESS}</strong></div><div className="fact"><span>Distância</span><strong>Em definição</strong></div><div className="fact"><span>Valor da inscrição</span><strong>US$ 89,90 (imposto incluído)</strong></div></div>
           <p className="small">{paymentModes.length?"A inscrição é confirmada após o pagamento. Confira os detalhes e condições do evento antes de pagar.":"Registrar interesse não garante vaga, pagamento ou medalha. O regulamento e as condições do evento serão divulgados antes da abertura das inscrições."}</p>
         </div>
@@ -303,16 +303,16 @@ export default function RunningEventPage() {
             {paymentStatus==="paid" ? <p className="alert" role="status"><strong>Pagamento confirmado.</strong> Inscrição {paymentMode==="virtual"?"virtual":"presencial"} confirmada — US$ 89,90.</p> : paymentStatus==="processing" || (checkoutReturn==="success" && paymentStatus!=="failed" && paymentStatus!=="expired") ? <p className="alert" role="status">Aguardando a confirmação do pagamento pelo Stripe. Não pague novamente.</p> : paymentModes.includes(mode) ? <>
               <div className="facts"><div className="fact"><span>Inscrição (sem imposto)</span><strong>US$ 84,41</strong></div><div className="fact"><span>Sales tax (6,5%)</span><strong>US$ 5,49</strong></div><div className="fact"><span>Total (imposto incluído)</span><strong>US$ 89,90</strong></div></div>
               <p className="small"><strong>1. <a href="#baixar-app">Baixe o aplicativo ↗</a></strong> e entre com a mesma conta da inscrição antes de finalizar.</p>
-              <label className="app-consent"><input type="checkbox" checked={appAcknowledged} onChange={e=>setAppAcknowledged(e.target.checked)} />Confirmo que vou utilizar o aplicativo Platform Sports com a mesma conta da inscrição.</label>
+              <label className="app-consent"><input type="checkbox" checked={appAcknowledged} onChange={e=>setAppAcknowledged(e.target.checked)} />Confirmo que vou utilizar o aplicativo LET’S GO com a mesma conta da inscrição.</label>
               <button type="button" className="cta" onClick={startCheckout} disabled={paymentBusy||!appAcknowledged}>{paymentBusy?"Abrindo Stripe…":"2. Pagar inscrição com Stripe"} ↗</button>
               <p className="small">Pagamento único, em ambiente seguro do Stripe. A inscrição será confirmada somente após o pagamento.</p>
             </> : <button type="button" className="cta" onClick={saveInterest} disabled={busy}>{busy?"Salvando…":saved?"Atualizar interesse":"Registrar interesse"} ↗</button>}
             <p className="small"><button type="button" onClick={async()=>{await supabaseBrowser.auth.signOut();setMessage("");setError("");}} style={{background:"none",border:0,padding:0,color:"#075485",textDecoration:"underline",cursor:"pointer"}}>Trocar de conta</button></p>
           </> : <form onSubmit={signIn}>
-            <p className="small">Entre com sua conta Platform Sports para registrar seu interesse.</p>
+            <p className="small">Entre com sua conta LET’S GO para registrar seu interesse.</p>
             <label htmlFor="race-email">E-mail</label><input id="race-email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} />
             <label htmlFor="race-password">Senha</label><input id="race-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} />
-            <button className="cta" type="submit" disabled={busy}>{busy?"Entrando…":"Connect Platform Sports"} ↗</button>
+            <button className="cta" type="submit" disabled={busy}>{busy?"Entrando…":"Entrar na LET’S GO"} ↗</button>
             <p className="small">Ainda não tem conta? <Link href="/signup">Criar conta</Link>.</p>
             <p className="small"><Link href="/forgot-password">Esqueci minha senha</Link> · <Link href="/login">Outras opções de login</Link></p>
             <p className="small">Depois do cadastro, volte a esta página para registrar seu interesse.</p>
@@ -323,10 +323,10 @@ export default function RunningEventPage() {
         </div>
       </div></section>
       <section id="baixar-app" className="download-section"><div className="wrap">
-        <div><p className="label" style={{color:"#b8f527"}}>PLATFORM SPORTS · RUN CLUB</p><h2>Baixe agora. Corra com a gente.</h2><p>Disponível para iPhone e Android. Baixe gratuitamente, entre com a mesma conta da inscrição e conecte seu dispositivo pela área de integrações no app. Conexão obrigatória para a modalidade virtual e opcional para a presencial.</p></div>
+        <div><p className="label" style={{color:"#FFD600"}}>LET’S GO · RUN CLUB</p><h2>Baixe agora. Corra com a gente.</h2><p>Disponível para iPhone e Android. Baixe gratuitamente, entre com a mesma conta da inscrição e conecte seu dispositivo pela área de integrações no app. Conexão obrigatória para a modalidade virtual e opcional para a presencial.</p></div>
         <DownloadBadges/>
       </div></section>
-      <footer><div className="wrap"><strong>PLATFORM SPORTS · 2027</strong><span><Link href="/intro">Platform Sports</Link> · <Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
+      <footer><div className="wrap"><strong>LET’S GO · 2027</strong><span><Link href="/intro">LET’S GO</Link> · <Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>
     </main>
   );
 }
