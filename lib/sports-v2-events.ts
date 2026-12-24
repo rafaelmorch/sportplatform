@@ -1,7 +1,7 @@
 // Published race landing and event catalog; no database changes.
 export const race2027 = {
   slug: "corrida-2027",
-  title: "Platform Sports Run 2027",
+  title: "LET’S GO Run 2027",
   date: "2027-01-03T13:30:00Z",
   venue: "Lakeside Village Park",
   city: "Windermere, FL",

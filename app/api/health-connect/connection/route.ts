@@ -1,15 +1,15 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/api/health-connect/connection/route.ts
  * Criado em: 2026-08-24 20:08 ET
  *
  * Função:
  * Registrar e remover o Health Connect como fonte ativa
- * da Platform Sports.
+ * da LET’S GO.
  *
  * Regras:
  * - POST marca Health Connect como conectado.
- * - DELETE desconecta Health Connect da Platform Sports.
+ * - DELETE desconecta Health Connect da LET’S GO.
  * - Não apaga atividades ou métricas históricas.
  * - Não revoga permissões no Android.
  */

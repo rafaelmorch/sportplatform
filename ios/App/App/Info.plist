@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Platform Sports</string>
+	<string>LET’S GO</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -40,13 +40,13 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-        <string>Platform Sports reads your Apple Health workouts to track your training, rankings, and challenges.</string>
+        <string>LET’S GO reads your Apple Health workouts to track your training, rankings, and challenges.</string>
         <key>NSLocationWhenInUseUsageDescription</key>
         <string>Run Club uses your location to show nearby activities and events.</string>
         <key>NSCameraUsageDescription</key>
-	<string>Platform Sports needs access to your camera to take profile photos.</string>
+	<string>LET’S GO needs access to your camera to take profile photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Platform Sports needs access to your camera to your photo library to select images.</string>
+	<string>LET’S GO needs access to your photo library to select images.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

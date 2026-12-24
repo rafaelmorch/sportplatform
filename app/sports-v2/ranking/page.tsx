@@ -22,7 +22,7 @@ export default function Ranking() {
 
   return (
     <main className="sports-v2-ranking">
-      <div className="sports-v2-page-heading"><div><h1>Ranking</h1><p>Cada participação conta.</p></div><span className="sports-v2-icon-box tone-green"><ChartNoAxesColumnIncreasing size={24}/></span></div>
+      <div className="sports-v2-page-heading"><div><h1>Ranking</h1><p>Supere seus limites. Deixe sua marca.</p></div><span className="sports-v2-icon-box tone-green"><ChartNoAxesColumnIncreasing size={24}/></span></div>
       <div role="group" aria-label="Período do ranking" className="sports-v2-segments">
         <button type="button" aria-pressed={period === "month"} onClick={() => setPeriod("month")}>Este mês</button>
         <button type="button" aria-pressed={period === "all"} onClick={() => setPeriod("all")}>Geral</button>

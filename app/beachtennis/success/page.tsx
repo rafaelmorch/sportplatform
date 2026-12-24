@@ -53,8 +53,8 @@ export default async function BeachTennisSuccessPage({
       <div style={cardStyle}>
         <div style={darkHeroStyle}>
           <img
-            src="/logo-sports-platform.png"
-            alt="Platform Sports"
+            src="/logo-lets-go.png"
+            alt="LET’S GO"
             style={{
               width: "100%",
               maxWidth: "100%",

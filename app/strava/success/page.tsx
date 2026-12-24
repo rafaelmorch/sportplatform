@@ -21,7 +21,7 @@ export default function StravaSuccessPage({ searchParams }: PageProps) {
     const runImport = async () => {
       try {
         setState("running");
-        setMessage("Sincronizando suas atividades com o SportPlatform...");
+        setMessage("Sincronizando suas atividades com o LET’S GO...");
 
         const res = await fetch("/api/strava/import");
 

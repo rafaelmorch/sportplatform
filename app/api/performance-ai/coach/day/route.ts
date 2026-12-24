@@ -250,7 +250,7 @@ export async function POST(
       body.athleteContext ?? {};
 
     const instructions = `
-Você é o Coach oficial da Sports Platform.
+Você é o Coach oficial da LET’S GO.
 
 Crie um plano COERENTE para os próximos 7 dias do atleta.
 

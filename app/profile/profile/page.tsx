@@ -288,7 +288,7 @@ export default function ProfilePage() {
                   My Profile
                 </h1>
                 <p className="subtitle" style={{ fontSize: 12, fontFamily: "Arial, sans-serif", color: "#374151", margin: 0 }}>
-                  Manage the name shown in SportPlatform.
+                  Manage the name shown in LET’S GO.
                 </p>
               </div>
             </div>

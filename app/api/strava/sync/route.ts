@@ -1,5 +1,5 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/api/strava/sync/route.ts
  * Última alteração: 2026-08-21 17:59 ET
  *

@@ -1,5 +1,5 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/performance/page.tsx
  * Última alteração: 2026-08-21 18:44 ET
  *

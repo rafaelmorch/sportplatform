@@ -32,7 +32,7 @@ export default function PerformanceOverviewHero({
       <div className={styles.intro}>
         <div className={styles.brand}>
           <span className={styles.brandLine} />
-          <span>Sports Platform</span>
+          <span>LET’S GO</span>
         </div>
 
         <h1 className={styles.title}>
@@ -91,8 +91,7 @@ export default function PerformanceOverviewHero({
           <p className={styles.insight}>{insight}</p>
 
           <p className={styles.disclaimer}>
-            Orientação baseada nos dados disponíveis na Sports
-            Platform.
+            Orientação baseada nos dados disponíveis na LET’S GO.
           </p>
 
           <div className={styles.actions}>

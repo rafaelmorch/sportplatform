@@ -24,11 +24,11 @@ export default function AboutPage() {
           letterSpacing: "-0.03em",
         }}
       >
-        About SportsPlatform
+        About LET’S GO
       </h1>
 
       <p style={{ marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>
-        SportsPlatform was created with a simple idea: make training, movement
+        LET’S GO was created with a simple idea: make training, movement
         and healthy competition easier to access for everyone. We connect
         runners, multi-sport athletes, coaches and local communities in a single
         environment where training, data and events live together.
@@ -43,7 +43,7 @@ export default function AboutPage() {
       </p>
 
       <p style={{ marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>
-        SportsPlatform is being built step-by-step together with real athletes
+        LET’S GO is being built step-by-step together with real athletes
         and families in the Orlando area and beyond. We focus on:
       </p>
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
       <p style={{ marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>
         We believe that sport is one of the most powerful tools to build
         discipline, confidence and connection between people. That is why
-        SportsPlatform is not just about numbers on a screen; it is about
+        LET’S GO is not just about numbers on a screen; it is about
         creating experiences that motivate you to move more, feel better and
         stay engaged with a community that shares the same goals.
       </p>
@@ -78,7 +78,7 @@ export default function AboutPage() {
         If you have ideas, questions or would like to collaborate with us, feel
         free to reach out at{" "}
         <strong>rafael.morch@sportsplatform.app</strong>. Your feedback helps
-        shape the future of SportsPlatform.
+        shape the future of LET’S GO.
       </p>
     </main>
   );

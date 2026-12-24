@@ -1,10 +1,10 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/integrations/page.tsx
  * Última alteração: 2026-08-21 16:49 ET
  *
  * Função:
- * Gerenciar integrações de atividades e saúde da Platform Sports.
+ * Gerenciar integrações de atividades e saúde da LET’S GO.
  *
  * Arquitetura:
  * Providers específicos ficam em lib/integrations.
@@ -312,7 +312,7 @@ export default function IntegrationsPage() {
       }));
 
       setSuccessMsg(
-        "Garmin disconnected successfully. Your Garmin data will be removed from Platform Sports."
+        "Garmin disconnected successfully. Your Garmin data will be removed from LET’S GO."
       );
 
       window.history.replaceState(
@@ -761,7 +761,7 @@ export default function IntegrationsPage() {
         </div>
 
         <p style={{ fontSize: "21px", lineHeight: 1.6, color: "#475569", marginBottom: "18px" }}>
-          Connect your training apps to Platform Sports to bring your activities, health metrics, and performance data together in one place.
+          Connect your training apps to LET’S GO to bring your activities, health metrics, and performance data together in one place.
         </p>
 
         {errorMsg && (

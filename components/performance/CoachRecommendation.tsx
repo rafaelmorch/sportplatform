@@ -110,7 +110,7 @@ export default function CoachRecommendation({
           }}
         >
           Orientação gerada a partir dos dados atualmente disponíveis na
-          Sports Platform. Ela não substitui avaliação médica ou orientação de
+          LET’S GO. Ela não substitui avaliação médica ou orientação de
           um profissional.
         </div>
       </div>

@@ -136,7 +136,7 @@ export default async function PublicDashboardPage() {
               margin: 0,
             }}
           >
-            SportPlatform · Visão pública
+            LET’S GO · Visão pública
           </p>
           <h1
             style={{
@@ -154,7 +154,7 @@ export default async function PublicDashboardPage() {
               margin: 0,
             }}
           >
-            Estatísticas gerais do grupo de atletas conectados ao SportPlatform
+            Estatísticas gerais do grupo de atletas conectados ao LET’S GO
             via Strava. Ideal para apresentar o potencial da plataforma em
             eventos, reuniões ou para investidores.
           </p>
@@ -313,7 +313,7 @@ export default async function PublicDashboardPage() {
                 color: "#6b7280",
               }}
             >
-              Perfis Strava vinculados ao SportPlatform.
+              Perfis Strava vinculados ao LET’S GO.
             </p>
           </div>
         </section>

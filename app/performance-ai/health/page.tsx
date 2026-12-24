@@ -89,7 +89,7 @@ const COPY = {
       "Uma ou mais respostas foram marcadas como Sim. Recomendamos que você consulte um profissional de saúde qualificado antes de iniciar ou continuar a prática de atividade física.",
     waiverTitle: "Termo de Assunção de Risco e Isenção de Responsabilidade",
     waiver:
-      "Declaro estar ciente de que a participação em esportes, exercícios, desafios, treinamentos e atividades relacionadas envolve riscos inerentes, incluindo lesões, doenças, incapacidade ou morte. Escolho participar voluntariamente e assumo a responsabilidade por avaliar minha própria saúde e condição física. Isento a Platform Sports, suas comunidades, organizadores, treinadores, parceiros, funcionários e representantes de reclamações decorrentes da minha participação, na máxima extensão permitida pela legislação aplicável.",
+      "Declaro estar ciente de que a participação em esportes, exercícios, desafios, treinamentos e atividades relacionadas envolve riscos inerentes, incluindo lesões, doenças, incapacidade ou morte. Escolho participar voluntariamente e assumo a responsabilidade por avaliar minha própria saúde e condição física. Isento a LET’S GO, suas comunidades, organizadores, treinadores, parceiros, funcionários e representantes de reclamações decorrentes da minha participação, na máxima extensão permitida pela legislação aplicável.",
     certify:
       "Declaro que minhas respostas são completas, verdadeiras e precisas.",
     accept:
@@ -119,7 +119,7 @@ const COPY = {
       "One or more answers were marked Yes. We recommend consulting a qualified healthcare professional before beginning or continuing physical activity.",
     waiverTitle: "Assumption of Risk & Liability Waiver",
     waiver:
-      "I understand that participation in sports, exercise, challenges, training sessions, and related activities involves inherent risks, including injury, illness, disability, or death. I voluntarily choose to participate and accept responsibility for evaluating my own health and physical condition. I release Platform Sports, its communities, organizers, coaches, partners, employees, and representatives from claims arising from my participation, to the fullest extent permitted by applicable law.",
+      "I understand that participation in sports, exercise, challenges, training sessions, and related activities involves inherent risks, including injury, illness, disability, or death. I voluntarily choose to participate and accept responsibility for evaluating my own health and physical condition. I release LET’S GO, its communities, organizers, coaches, partners, employees, and representatives from claims arising from my participation, to the fullest extent permitted by applicable law.",
     certify: "I certify that my answers are complete, truthful, and accurate.",
     accept:
       "I understand the inherent risks of physical activity and accept this Assumption of Risk and Liability Waiver.",

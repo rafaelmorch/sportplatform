@@ -28,12 +28,12 @@ export default function GarminPrivacyPolicy() {
       </h1>
 
       <p style={{ marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>
-        This Privacy Policy explains how SportsPlatform (&quot;we&quot;,
+        This Privacy Policy explains how LET’S GO (&quot;we&quot;,
         &quot;us&quot;, &quot;our&quot;) handles data received from Garmin
         Connect when you authorize the integration with your account.
         We are committed to protecting your privacy, handling your information
         responsibly and being transparent about how activity data is used
-        within SportsPlatform.
+        within LET’S GO.
       </p>
 
       <h2 style={{ fontSize: 18, fontWeight: 600, marginTop: 22 }}>
@@ -41,7 +41,7 @@ export default function GarminPrivacyPolicy() {
       </h2>
 
       <p style={{ lineHeight: 1.7, fontSize: 15, marginBottom: 16 }}>
-        When you connect your Garmin account to SportsPlatform, we may receive
+        When you connect your Garmin account to LET’S GO, we may receive
         the following data types, depending on your permissions:
       </p>
 
@@ -65,7 +65,7 @@ export default function GarminPrivacyPolicy() {
       </h2>
 
       <p style={{ marginBottom: 16, lineHeight: 1.7, fontSize: 15 }}>
-        Garmin data is used exclusively to provide and improve SportsPlatform
+        Garmin data is used exclusively to provide and improve LET’S GO
         features, including:
       </p>
 
@@ -146,7 +146,7 @@ export default function GarminPrivacyPolicy() {
           fontSize: 15,
         }}
       >
-        <li>Deletion of Garmin data stored in SportsPlatform.</li>
+        <li>Deletion of Garmin data stored in LET’S GO.</li>
         <li>Disconnection of your Garmin account.</li>
         <li>Information on how your data is being used.</li>
       </ul>

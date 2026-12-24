@@ -403,8 +403,8 @@ export default function IntroPage() {
           />
 
           <img
-            src="/logo-run-club.png"
-            alt="Run Club"
+            src="/logo-lets-go.png"
+            alt="LET’S GO"
             style={{
               position: "absolute",
               top: "calc(80px + env(safe-area-inset-top))",
@@ -442,9 +442,9 @@ export default function IntroPage() {
               letterSpacing: "-0.03em",
             }}
           >
-            Transform your life
+            Uma nova era do esporte
             <br />
-            through sports.
+            começa aqui.
           </h1>
 
           <div
@@ -453,7 +453,7 @@ export default function IntroPage() {
               width: 48,
               height: 3,
               borderRadius: 999,
-              background: "#2f80ff",
+              background: "#FFD600",
               marginTop: 8,
               boxShadow: "0 0 10px rgba(47,128,255,.45)",
             }}
@@ -468,8 +468,7 @@ export default function IntroPage() {
               maxWidth: 450,
             }}
           >
-            Community, challenges, performance, and smart tools to support
-            every step of your progress.
+            Desafios, comunidade e conquistas. Supere seus limites a cada passo.
           </p>
 
           {/* LOGIN / GREETING */}

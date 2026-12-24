@@ -1,5 +1,5 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/api/health-connect/sync/route.ts
  * Criado em: 2026-08-21 15:23 ET
  * Última alteração: 2026-08-21 15:25 ET

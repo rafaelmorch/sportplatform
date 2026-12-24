@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Invalid or expired Platform Sports session.",
+        error: "Invalid or expired LET’S GO session.",
       },
       { status: 401 }
     );

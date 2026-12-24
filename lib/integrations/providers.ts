@@ -1,12 +1,12 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: lib/integrations/providers.ts
  * Criado em: 2026-08-21 16:23 ET
  * Última alteração: 2026-08-21 16:23 ET
  *
  * Função:
  * Registro central dos providers de atividades e saúde suportados
- * pela Platform Sports.
+ * pela LET’S GO.
  *
  * Novas integrações devem ser cadastradas aqui para evitar
  * lógica espalhada pelas páginas da aplicação.

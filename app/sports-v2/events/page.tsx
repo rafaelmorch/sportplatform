@@ -24,7 +24,7 @@ export default async function Events() {
 
   return (
     <main className="sports-v2-events">
-      <div className="sports-v2-page-heading sports-v2-agenda-heading"><div><h1>Agenda de eventos</h1><p>Consulte as datas, modalidades e inscrições.</p></div><CalendarDays size={28} strokeWidth={1.65}/></div>
+      <div className="sports-v2-page-heading sports-v2-agenda-heading"><div><h1>Agenda de desafios</h1><p>Todo mês, um novo desafio. Uma nova conquista.</p></div><CalendarDays size={28} strokeWidth={1.65}/></div>
       {agenda.length > 0 ? (
         <section className="sports-v2-agenda" aria-label="Próximos eventos">
           {Array.from(months.entries()).map(([month,entries])=>(

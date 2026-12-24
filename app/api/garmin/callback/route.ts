@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
       {
         ok: false,
         stage: "user_link",
-        error: "Platform Sports user cookie is missing.",
+        error: "LET’S GO user cookie is missing.",
       },
       { status: 400 }
     );

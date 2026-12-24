@@ -395,7 +395,7 @@ export default function PlanDetailPage() {
                   marginBottom: 6,
                 }}
               >
-                Integrado ao Strava e ao SportPlatform
+                Integrado ao Strava e ao LET’S GO
               </h3>
               <p
                 style={{

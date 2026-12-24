@@ -1,12 +1,12 @@
 /**
- * PLATFORM SPORTS
+ * LET’S GO
  * Arquivo: app/health-connect-test/page.tsx
  * Criado em: 2026-08-21
  * Última alteração: 2026-08-21 15:51 ET
  *
  * Função:
  * Testar autorização, leitura e sincronização do Android Health Connect
- * com a Platform Sports / Supabase.
+ * com a LET’S GO / Supabase.
  *
  * Alteração 2026-08-21 15:51 ET:
  * - Paginação completa de workouts usando anchor.
@@ -314,7 +314,7 @@ export default function HealthConnectTestPage() {
             healthSamplesSent:
               samples.length,
             message:
-              "Health Connect sincronizado com a Platform Sports.",
+              "Health Connect sincronizado com a LET’S GO.",
           },
           null,
           2
@@ -401,7 +401,7 @@ export default function HealthConnectTestPage() {
       >
         {syncing
           ? "Sincronizando..."
-          : "Sincronizar com Platform Sports"}
+          : "Sincronizar com LET’S GO"}
       </button>
 
       <pre

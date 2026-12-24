@@ -94,7 +94,7 @@ export default function CoachHero({
               color: "#fff1a8",
             }}
           >
-            Sports Platform
+            LET’S GO
           </span>
         </div>
 
