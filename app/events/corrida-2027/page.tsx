@@ -134,7 +134,7 @@ export default function RunningEventPage() {
     <main className="race27">
       <style>{`
       html:has(.race27),body:has(.race27){margin:0;padding:0;width:100%;max-width:100%;background:#000!important;overflow-x:hidden}
-      .race27{width:100%;max-width:100%;overflow-x:clip;--ink:#071629;--blue:#0b4c89;--bright:#FFD600;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
+      .race27{width:100%;max-width:100%;overflow-x:clip;--ink:#071629;--blue:#0b4c89;--bright:#b8f527;--muted:#506176;background:#f4f6f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;color-scheme:light;line-height:1.5}
       .race27 *{box-sizing:border-box}
       @media(prefers-reduced-motion:no-preference){html:has(.race27){scroll-behavior:smooth}}
       .race27 a{color:inherit;text-decoration:none}
@@ -150,7 +150,7 @@ export default function RunningEventPage() {
       .race27 .nav-links a:hover{color:var(--bright)}
       .race27 .nav-links .nav-cta{background:var(--bright);color:#071629;padding:12px 18px;border-radius:5px;font-weight:900}
       .race27 .nav-links .nav-cta:hover{color:#071629;filter:brightness(.92)}
-      .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#111111;color:#fff;min-height:590px;display:flex;align-items:center}
+      .race27 .hero{position:relative;isolation:isolate;overflow:hidden;background:#081c31;color:#fff;min-height:590px;display:flex;align-items:center}
       .race27 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/groups/run-club-header.png') center 43%/cover no-repeat;opacity:.64}
       .race27 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#071629 0%,rgba(7,22,41,.88) 27%,#071420 48%,#090b08 74%,#090b08 100%)}
       .race27 .hero-inner{padding-top:60px;padding-bottom:70px;width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:20px}
@@ -160,7 +160,7 @@ export default function RunningEventPage() {
       .race27 .hero-medal figcaption{color:#e4c17a;font-size:14px;font-weight:800;letter-spacing:.06em;margin-top:10px}
       .race27 .hero-medal figcaption span{display:block;color:#d0cfc5;font-size:11px;letter-spacing:normal;font-weight:400;margin-top:4px}
       @media(max-width:840px){.race27 .hero-inner{grid-template-columns:1fr;gap:30px}.race27 .hero:after{background:linear-gradient(180deg,#071629e8 0%,#071629d4 32%,#090b08 70%,#090b08 100%)}.race27 .hero-medal{width:min(100%,650px);margin:0 auto}.race27 .hero-medal figcaption{margin-top:6px}}
-      .race27 .eyebrow{color:#FFD600;text-transform:uppercase;font-size:12px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;gap:10px}
+      .race27 .eyebrow{color:#b8f527;text-transform:uppercase;font-size:12px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;gap:10px}
       .race27 .eyebrow:before{content:"";width:27px;height:3px;background:currentColor}
       .race27 h1{font-size:clamp(58px,7vw,96px);font-weight:950;letter-spacing:-.085em;line-height:.82;margin:26px 0 24px;text-transform:uppercase}
       .race27 h1 span{color:var(--bright)}
@@ -172,7 +172,7 @@ export default function RunningEventPage() {
       .race27 .cta:hover{filter:brightness(.91)}
       .race27 button:disabled{opacity:.6;cursor:wait}
       .race27 .note{font-size:12px;color:#dbe5ec;margin:12px 0 0}
-      .race27 .strip{background:#FFD600;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
+      .race27 .strip{background:#b8f527;padding:18px 0;color:#122118;font-weight:900;font-size:13px;letter-spacing:.06em}
       .race27 .strip .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
       .race27 section.content{padding:70px 0}
       .race27 .label{font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:#0b608c;margin:0 0 12px}
@@ -323,7 +323,7 @@ export default function RunningEventPage() {
         </div>
       </div></section>
       <section id="baixar-app" className="download-section"><div className="wrap">
-        <div><p className="label" style={{color:"#FFD600"}}>LET’S GO · RUN CLUB</p><h2>Baixe agora. Corra com a gente.</h2><p>Disponível para iPhone e Android. Baixe gratuitamente, entre com a mesma conta da inscrição e conecte seu dispositivo pela área de integrações no app. Conexão obrigatória para a modalidade virtual e opcional para a presencial.</p></div>
+        <div><p className="label" style={{color:"#b8f527"}}>LET’S GO · RUN CLUB</p><h2>Baixe agora. Corra com a gente.</h2><p>Disponível para iPhone e Android. Baixe gratuitamente, entre com a mesma conta da inscrição e conecte seu dispositivo pela área de integrações no app. Conexão obrigatória para a modalidade virtual e opcional para a presencial.</p></div>
         <DownloadBadges/>
       </div></section>
       <footer><div className="wrap"><strong>LET’S GO · 2027</strong><span><Link href="/intro">LET’S GO</Link> · <Link href="/privacy">Privacidade</Link> · <Link href="/terms">Termos</Link></span></div></footer>

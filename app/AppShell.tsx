@@ -9,6 +9,7 @@ import { CoachV2NavigationContext } from "@/lib/features/coach-navigation";
 import BottomNavbar from "@/components/BottomNavbar";
 import Header from "@/components/Header";
 import RouteLoading from "@/components/RouteLoading";
+import BrandLoading from "@/components/BrandLoading";
 import CapacitorAndroidFix from "./CapacitorAndroidFix";
 import CapacitorDeepLinkHandler from "./CapacitorDeepLinkHandler";
 
@@ -116,7 +117,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {showHeader && <Header />}
 
       <CoachV2NavigationContext.Provider value={v2Navigation}>
-        {waiting ? <main style={{ padding: 24, textAlign: "center", color: isPerformanceAI || isCoachDemo ? "#fff" : "#333" }}>Carregando...</main> : children}
+        {waiting ? <BrandLoading dark={isPerformanceAI || isCoachDemo} /> : children}
       </CoachV2NavigationContext.Provider>
 
       {!hideBottomNav && !waiting && (v2Navigation ? <SportsV2Navbar coachAppearance /> : <BottomNavbar />)}

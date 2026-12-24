@@ -155,7 +155,7 @@
   --sv2-muted: #506176;
   --sv2-accent: #0b4c89;
   --sv2-border: #dce5e0;
-  --sv2-lime: #FFD600;
+  --sv2-lime: #b8f527;
   background: #f5f7f5;
   color: var(--sv2-text);
   line-height: 1.55;
@@ -331,7 +331,7 @@
   box-shadow: none;
 }
 .sports-v2-icon-box svg { stroke-width: 1.65; }
-.sports-v2-icon-box.tone-green { background: var(--sv2-icon-bg); color: #FFD600; }
+.sports-v2-icon-box.tone-green { background: var(--sv2-icon-bg); color: #b8f527; }
 .sports-v2-icon-box.tone-blue { background: var(--sv2-icon-bg); color: #8cd0ff; }
 .sports-v2-icon-box.tone-gold { background: #101820; color: #f3c96b; border-color: #27303a; }
 .sports-v2-race { border: 0; border-radius: 0; box-shadow: none; background: #fff; overflow: visible; }
@@ -497,7 +497,7 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
   right: -2px;
   height: 27%;
   bottom: 0;
-  background: #FFD600;
+  background: #b8f527;
   z-index: -1;
 }
 .sports-v2-home .sports-v2-race-date {
@@ -581,7 +581,7 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
 .sports-v2-agenda-side > small { font-size:10px; line-height:1.3; color:#506176; }
 .sports-v2-agenda-action {
   text-decoration:none;
-  background:#FFD600;
+  background:#b8f527;
   color:#102033;
   min-height:36px;
   border-radius:2px;
@@ -679,7 +679,7 @@ html:has(.sports-v2-shell), body:has(.sports-v2-shell) {
   gap:15px;
   color:#fff;
   background:#286298;
-  border-left:4px solid #FFD600;
+  border-left:4px solid #b8f527;
 }
 .sports-v2-agenda-feature-date {
   display:flex;

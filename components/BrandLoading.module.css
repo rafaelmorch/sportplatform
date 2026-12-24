@@ -1,0 +1,62 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #ffffff;
+  color: #075485;
+  font-family: Montserrat, Arial, Helvetica, sans-serif;
+}
+.dark { background: #050506; color: #f3f5f7; }
+.routeOverlay { z-index: 99999; }
+.content { width: min(100%, 340px); text-align: center; }
+.wordmark {
+  font-size: clamp(40px, 12vw, 64px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -.055em;
+  animation: enter .35s ease-out both;
+}
+.slogan {
+  margin-top: 14px;
+  color: #333333;
+  font-size: clamp(11px, 3.3vw, 14px);
+  font-weight: 700;
+  letter-spacing: .10em;
+  animation: enter .4s .08s ease-out both;
+}
+.dark .slogan { color: #f3f5f7; }
+.track {
+  position: relative;
+  width: 132px;
+  height: 3px;
+  margin: 28px auto 12px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: #075485;
+  animation: move 1s ease-in-out infinite;
+}
+.dark .track { background: #39444c; }
+.dark .track span { background: #c1f62c; }
+.status { color: #58675f; font-size: 12px; }
+.dark .status { color: #b0bac4; }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes move {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(225%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .slogan, .track span { animation: none; }
+  .track span { left: 27.5%; }
+}

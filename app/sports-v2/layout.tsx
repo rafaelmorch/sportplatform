@@ -23,7 +23,7 @@ export default function SportsV2Layout({ children }: { children: ReactNode }) {
         <div className="sports-v2-header-inner">
           <Link href="/sports-v2/events" className="sports-v2-brand" aria-label="LET’S GO — Eventos">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-lets-go.png" alt="LET’S GO" width={258} height={64} />
+            <img src="/logo-lets-go.png" alt="LET’S GO" width={258} height={52} />
           </Link>
           <div className="sports-v2-header-actions">
             <Link href="/sports-v2/referrals" aria-label="Minhas Indicações">

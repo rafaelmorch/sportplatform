@@ -453,7 +453,7 @@ export default function IntroPage() {
               width: 48,
               height: 3,
               borderRadius: 999,
-              background: "#FFD600",
+              background: "#2f80ff",
               marginTop: 8,
               boxShadow: "0 0 10px rgba(47,128,255,.45)",
             }}

@@ -187,7 +187,7 @@ const [isIOS, setIsIOS] = useState(false);
         <img
           src={newMode ? "/logo-lets-go.png" : "/logo-run-club.png"}
           alt={newMode ? "LET’S GO" : "Run Club"}
-          style={{ width: newMode ? 300 : 520, maxWidth: "82vw", marginBottom: 16 }}
+          style={{ width: 520, maxWidth: "92vw", marginBottom: 24 }}
         />
 
         <div
@@ -299,8 +299,8 @@ const [isIOS, setIsIOS] = useState(false);
                 height: 44,
                 borderRadius: 999,
                 border: "none",
-                background: newMode ? "#FFD600" : "#22c55e",
-                color: newMode ? "#111111" : "#fff",
+                background: "#22c55e",
+                color: "#fff",
                 fontWeight: 700,
                 marginTop: 6,
                 cursor: "pointer",

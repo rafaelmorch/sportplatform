@@ -31,7 +31,7 @@ export default function LoginTopMenu() {
           style={{
             fontSize: 18,
             fontWeight: 600,
-            color: "#FFD600",
+            color: "#e5e7eb",
             letterSpacing: 0.5,
           }}
         >
